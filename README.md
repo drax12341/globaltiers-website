@@ -8,8 +8,8 @@ A Minecraft PvP leaderboard built for GitHub Pages, with a live Discord tier fee
 
 ## Features
 
-- An original panoramic arena, layered aurora and mist, star field, multi-pass meteor trails, pointer parallax and orbital details.
-- Full, calm and off effects, three atmosphere palettes, reduced-motion support and visibility-aware canvas rendering.
+- A clean graphite background with a fine grid, registration marks, subtle surface texture and slow canvas traces. No generated scene artwork.
+- Full, calm and off effects, three surface tones, reduced-motion support and visibility-aware canvas rendering.
 - Overall rankings and eight gamemodes, tier-board/list views, search, region filters and shareable URL state.
 - Player profiles with a lazily loaded 3D Minecraft skin, current/peak tiers and public change history.
 - Two-player comparison, a device-local watchlist, keyboard search (`/`) and command palette (`Ctrl/Cmd K`).
@@ -48,10 +48,10 @@ Browser tests use installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PAT
 
 `npm run build` emits a verified static build into `docs/`, including `.nojekyll`. The repository's GitHub Pages source is `main` / `docs`. Commit the source and generated `docs/` output, then push `main`; GitHub publishes the new build automatically. The build preserves the previous generated Pages directory under ignored `artifacts/` and produces a clean replacement, so old bundle hashes do not accumulate in publication.
 
-The frontend is React + TypeScript + Vite. Its initial application script is approximately 77 KB gzipped. The optional 3D skin renderer is split into a separate approximately 131 KB gzipped chunk and loads only when a player profile opens. The scene image is approximately 156 KB WebP. Fonts are self-hosted with their OFL licences in `public/fonts/`.
+The frontend is React + TypeScript + Vite. Its initial application script is approximately 77 KB gzipped. The optional 3D skin renderer is split into a separate approximately 131 KB gzipped chunk and loads only when a player profile opens. Fonts are self-hosted with their OFL licences in `public/fonts/`.
 
 ## Visual sources
 
-The arena artwork and vector item icons are original GlobalTiers assets. Interaction and atmosphere research used [tiery.pl](https://tiery.pl/), [Eclipse](https://tatnatyt.github.io/eclipse-website/), [MCTiers](https://mctiers.net/rankings/overall) and [Hutier](https://hutier.hu/). No reference branding, proprietary page code or ranking records were copied.
+The gamemode SVG icons match the user-supplied reference and are self-hosted from MCTiers; their original URLs and mode mapping are recorded in `public/icons/SOURCES.txt`. The background is CSS and canvas, with no AI-generated imagery. Interaction research used [tiery.pl](https://tiery.pl/), [Eclipse](https://tatnatyt.github.io/eclipse-website/), [MCTiers](https://mctiers.net/rankings/overall) and [Hutier](https://hutier.hu/). No reference page code or ranking records were copied.
 
 Minecraft skins are loaded from MC-Heads using the public Minecraft UUID. A failed skin preview falls back without blocking the profile. This is not an official Minecraft service and is not approved by or associated with Mojang or Microsoft.

@@ -43,6 +43,52 @@ async function feed(page: Page, populated = false) {
     }),
   );
 }
+test("supplied gamemode icons load with a code-only background", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(request.url()));
+  await feed(page);
+  await page.goto("./");
+  const icons = page.locator(".mode-nav img.mode-icon");
+  await expect(icons).toHaveCount(9);
+  await expect
+    .poll(() =>
+      icons.evaluateAll((images) =>
+        images.every(
+          (image) =>
+            image instanceof HTMLImageElement &&
+            image.complete &&
+            image.naturalWidth > 0,
+        ),
+      ),
+    )
+    .toBe(true);
+  expect(
+    await icons.evaluateAll((images) =>
+      images.map((image) => image.getAttribute("src")),
+    ),
+  ).toEqual(
+    [
+      "overall",
+      "crystal",
+      "sword",
+      "axe",
+      "mace",
+      "netpot",
+      "diapot",
+      "uhc",
+      "smp",
+    ].map((mode) => `/globaltiers-website/icons/${mode}.svg`),
+  );
+  await expect(page.locator(".backdrop-grid")).toHaveCount(1);
+  await expect(
+    page.locator(
+      ".arena-image, .aurora, .mist, .floating-crystal, .hero-orbit",
+    ),
+  ).toHaveCount(0);
+  expect(requests.some((url) => url.includes("arena.webp"))).toBe(false);
+});
 test("real-data empty state and gamemode navigation work", async ({ page }) => {
   await feed(page);
   await page.goto("./");
@@ -268,8 +314,12 @@ test("3D skin controls and profile accessibility work with a valid skin texture"
   page,
 }) => {
   const rendererWarnings: string[] = [];
-  page.on("console", message => {
-    if (["warning", "error"].includes(message.type()) && /THREE|WebGLProgram/.test(message.text())) rendererWarnings.push(message.text());
+  page.on("console", (message) => {
+    if (
+      ["warning", "error"].includes(message.type()) &&
+      /THREE|WebGLProgram/.test(message.text())
+    )
+      rendererWarnings.push(message.text());
   });
   await feed(page, true);
   await page.goto("./");

@@ -1,0 +1,11 @@
+Gamemode icons supplied by user reference.
+Source: https://mctiers.net/tier_icons/
+Overall: overall.svg
+Crystal: vanilla.svg
+UHC: uhc.svg
+DiaPot: pot.svg
+NethPot: nethop.svg
+SMP: smp.svg
+Sword: sword.svg
+Axe: axe.svg
+Mace: mace.svg

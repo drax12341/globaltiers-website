@@ -6,7 +6,7 @@ GitHub Pages frontend at drax12341/globaltiers-website. Real data only; no fabri
 
 ## Visual contract
 
-An original rift arena inspired by tiery.pl's layered atmosphere and Eclipse's orbital motion and command palette. Navy #090c19, surface #11172a, violet #a18aff, cyan #83e7e5, white #eef1ff and podium gold #edc676. Barlow Condensed for the competitive wordmark; Manrope for reading. A panoramic voxel arena, separate aurora and mist, pointer parallax and multi-layer meteor trails make the backdrop memorable. Ranking text stays stable and calm.
+A clean graphite surface, following the revised user direction. Graphite #0d1117, panels #141a22, slate #1b232e, white #f1f4f8, with colour from the supplied-reference gamemode icons. Barlow Condensed for the competitive wordmark; Manrope for reading. A faint 72px grid, registration marks, restrained light and slow canvas traces add detail. No generated scenery, aurora, mist, meteor field or floating crystals. Ranking text stays stable.
 
 Desktop: floating navigation, a compact immersive hero, horizontal gamemode rail, searchable ranking board with recent activity beside it. Mobile: compact navigation, horizontal mode controls, readable player cards and full-width dialogs. Dialogs handle focus and Escape. Reduced motion is respected; full, calm and off effects persist locally.
 

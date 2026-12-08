@@ -140,7 +140,10 @@ function Skin({ player }: { player: Player }) {
           });
           // FXAA's legacy -100 texture bias exceeds ANGLE's supported range.
           created.fxaaPass.material.fragmentShader =
-            created.fxaaPass.material.fragmentShader.replaceAll("-100.0", "-2.0");
+            created.fxaaPass.material.fragmentShader.replaceAll(
+              "-100.0",
+              "-2.0",
+            );
           created.fxaaPass.material.needsUpdate = true;
           viewer.current = created;
           created.zoom = 0.85;
@@ -482,10 +485,12 @@ export function SettingsDialog({
       title="Visual settings"
       className="settings-modal"
     >
-      <p className="subtle">Make it your arena</p>
-      <h2>Set the atmosphere.</h2>
-      <p className="dialog-lead">The same leaderboard. Your kind of night.</p>
-      <h3>Background</h3>
+      <p className="subtle">Display preferences</p>
+      <h2>Make it comfortable.</h2>
+      <p className="dialog-lead">
+        Choose a background tone and the amount of motion.
+      </p>
+      <h3>Surface tone</h3>
       <div className="scene-options">
         {(["rift", "midnight", "ember"] as const).map((s) => (
           <button
@@ -496,7 +501,7 @@ export function SettingsDialog({
             <span className={`scene-preview preview-${s}`} />
             <b>
               {s === "rift"
-                ? "The rift"
+                ? "Graphite"
                 : s === "midnight"
                   ? "Midnight"
                   : "Afterglow"}
@@ -522,10 +527,10 @@ export function SettingsDialog({
             </b>
             <span>
               {q === "full"
-                ? "Meteors, aurora, mist and parallax"
+                ? "Slow grid traces and subtle lighting"
                 : q === "calm"
-                  ? "Quiet stars and a still landscape"
-                  : "Static background only"}
+                  ? "Static grid with fine surface texture"
+                  : "Clean surface without animated details"}
             </span>
             {effects === q && <Check size={18} />}
           </button>

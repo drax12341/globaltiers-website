@@ -155,12 +155,10 @@ export default function App() {
       ) {
         e.preventDefault();
         search.current?.focus();
-        document
-          .getElementById("rankings")
-          ?.scrollIntoView({
-            behavior: effects === "full" ? "smooth" : "instant",
-            block: "start",
-          });
+        document.getElementById("rankings")?.scrollIntoView({
+          behavior: effects === "full" ? "smooth" : "instant",
+          block: "start",
+        });
       }
     };
     addEventListener("keydown", key);
@@ -340,31 +338,15 @@ export default function App() {
       </header>
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="floating-crystal crystal-left" aria-hidden="true">
-            <Mark />
-          </div>
-          <div className="floating-crystal crystal-right" aria-hidden="true">
-            <Mark />
-          </div>
-          <div className="hero-orbit" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
           <div className="hero-content">
             <div className="hero-kicker">
               <span className="tiny-prism" />
               Minecraft PvP. Earn your place.
             </div>
-            <h1 id="hero-title">
-              GlobalTiers
-              <span className="title-spark" aria-hidden="true">
-                ✦
-              </span>
-            </h1>
+            <h1 id="hero-title">GlobalTiers</h1>
             <p>
-              Every arena. Every challenger.
-              <br className="mobile-break" /> One place to prove it.
+              Competitive Minecraft rankings.
+              <br className="mobile-break" /> Every placement verified.
             </p>
             <div className="hero-actions">
               <button className="button primary" onClick={scrollRanks}>
@@ -729,18 +711,7 @@ export default function App() {
                   ) : (
                     <div className="empty-rankings">
                       <div className="empty-art" aria-hidden="true">
-                        <div className="empty-orbit" />
-                        <div className="empty-orbit orbit-two" />
-                        <div className="rank-pedestal">
-                          <div />
-                          <div />
-                          <div />
-                        </div>
-                        <div className="empty-trophy">
-                          <Trophy size={42} strokeWidth={1.2} />
-                        </div>
-                        <i className="spark-one">✦</i>
-                        <i className="spark-two">✧</i>
+                        <ModeIcon mode="overall" />
                       </div>
                       <h3>
                         {error && !data
