@@ -50,6 +50,11 @@ import {
   CommandDialog,
   DISCORD,
 } from "./Dialogs";
+import {
+  RankingTools,
+  CommunityInsights,
+  ScrollTools,
+} from "./CompetitiveTools";
 import { useFeed } from "./useFeed";
 function stored<T>(key: string, fallback: T): T {
   try {
@@ -270,6 +275,7 @@ export default function App() {
       <a className="skip-link" href="#rankings">
         Skip to rankings
       </a>
+      <ScrollTools />
       <Scene effects={effects} scene={scene} />
       <header className="site-nav">
         <a className="brand" href="#top" aria-label="GlobalTiers home">
@@ -517,7 +523,15 @@ export default function App() {
                   )}
                 </div>
               </div>
-              {(filters.query ||
+              <RankingTools
+                filters={filters}
+                update={update}
+                results={results}
+                notify={notify}
+              />
+              {(filters.tier !== "all" ||
+                filters.sort !== "rank" ||
+                filters.query ||
                 filters.region !== "all" ||
                 filters.watchlist) && (
                 <div className="active-filters">
@@ -633,7 +647,10 @@ export default function App() {
                       <p>Connecting to the arena…</p>
                     </div>
                   ) : visible.length ? (
-                    <div className="ranking-rows">
+                    <div
+                      className="ranking-rows"
+                      key={`${filters.mode}:${filters.tier}:${filters.sort}`}
+                    >
                       {visible.map((p) => (
                         <div
                           className={`player-row ${p.rank <= 3 ? "podium-row podium-" + p.rank : ""}`}
@@ -912,6 +929,14 @@ export default function App() {
               Understand the ranking system <ArrowUpRight size={14} />
             </button>
           </div>
+          <CommunityInsights
+            data={data}
+            error={!!error}
+            onMode={(mode) => {
+              changeMode(mode);
+              scrollRanks();
+            }}
+          />
           <section className="community-strip" aria-label="Community">
             <div className="community-symbol">
               <Mark />

@@ -22,3 +22,7 @@ Capabilities: overall/mode rankings, region/search filters, URL state, player pr
 ## Verification floor
 
 No secrets in public source/build. No mock data in the production feed. No skipped tests or disabled type checks. Keyboard navigation, small screens and reduced motion must work. Browser fixtures may supply fictional players exclusively inside test interception.
+
+## Competitive tools update
+
+Keep the graphite surface and actual reference icons. Add restrained metallic sheen, travelling edge highlights and action-driven icon/row transitions. Add URL-safe tier filtering and sorting without changing rank semantics; export the filtered view as escaped CSV. Show real participation and queue slot counts only. Keep the eight-mode points planner isolated from published data. Preserve mobile, keyboard, reduced-motion and calm/off support.

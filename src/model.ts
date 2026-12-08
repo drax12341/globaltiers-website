@@ -96,11 +96,19 @@ export function ranked(
         (!filters.query ||
           p.name.toLowerCase().includes(filters.query.trim().toLowerCase())) &&
         (!filters.watchlist || saved.includes(p.uuid)) &&
-        (filters.tier === "all" || (filters.mode === "overall" ? Object.values(p.tiers).some(t => t?.tier === filters.tier) : p.tiers[filters.mode]?.tier === filters.tier)),
+        (filters.tier === "all" ||
+          (filters.mode === "overall"
+            ? Object.values(p.tiers).some((t) => t?.tier === filters.tier)
+            : p.tiers[filters.mode]?.tier === filters.tier)),
     );
-  const latest = (p: Player) => filters.mode === "overall" ? Math.max(0, ...Object.values(p.tiers).map(t => t?.updatedAt || 0)) : p.tiers[filters.mode]?.updatedAt || 0;
-  if (filters.sort === "name") filtered.sort((a,b) => a.name.localeCompare(b.name) || a.rank-b.rank);
-  if (filters.sort === "recent") filtered.sort((a,b) => latest(b)-latest(a) || a.rank-b.rank);
+  const latest = (p: Player) =>
+    filters.mode === "overall"
+      ? Math.max(0, ...Object.values(p.tiers).map((t) => t?.updatedAt || 0))
+      : p.tiers[filters.mode]?.updatedAt || 0;
+  if (filters.sort === "name")
+    filtered.sort((a, b) => a.name.localeCompare(b.name) || a.rank - b.rank);
+  if (filters.sort === "recent")
+    filtered.sort((a, b) => latest(b) - latest(a) || a.rank - b.rank);
   return filtered;
 }
 export function readFilters(search: string): Filters {
@@ -112,8 +120,13 @@ export function readFilters(search: string): Filters {
     region: region === "NA" || region === "EU" ? region : "all",
     query: (q.get("q") || "").slice(0, 32),
     watchlist: q.get("saved") === "1",
-    tier: TIERS.includes(q.get("tier") as Tier) ? q.get("tier") as Tier : "all",
-    sort: q.get("sort") === "name" || q.get("sort") === "recent" ? q.get("sort") as "name" | "recent" : "rank",
+    tier: TIERS.includes(q.get("tier") as Tier)
+      ? (q.get("tier") as Tier)
+      : "all",
+    sort:
+      q.get("sort") === "name" || q.get("sort") === "recent"
+        ? (q.get("sort") as "name" | "recent")
+        : "rank",
   };
 }
 export function filterSearch(filters: Filters, player?: string): string {

@@ -527,7 +527,7 @@ export function SettingsDialog({
             </b>
             <span>
               {q === "full"
-                ? "Slow grid traces and subtle lighting"
+                ? "Moving traces, shine and smooth transitions"
                 : q === "calm"
                   ? "Static grid with fine surface texture"
                   : "Clean surface without animated details"}

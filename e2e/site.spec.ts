@@ -348,3 +348,129 @@ test("3D skin controls and profile accessibility work with a valid skin texture"
   ).toEqual([]);
   expect(rendererWarnings).toEqual([]);
 });
+
+test("advanced ranking tools filter, share URL state and export real rows", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  await page
+    .getByRole("combobox", { name: "Sort rankings" })
+    .selectOption("name");
+  await expect(page).toHaveURL(/sort=name/);
+  await page
+    .getByRole("combobox", { name: "Filter by tier" })
+    .selectOption("HT3");
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await expect(page.locator(".player-identity")).toContainText("CobaltTest");
+  await expect(page.locator(".rank-number")).toHaveText("2");
+  await page.reload();
+  await expect(
+    page.getByRole("combobox", { name: "Filter by tier" }),
+  ).toHaveValue("HT3");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download rankings CSV" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("globaltiers-overall.csv");
+  const { readFile } = await import("node:fs/promises");
+  const csv = await readFile((await file.path())!, "utf8");
+  expect(csv).toContain("CobaltTest");
+  expect(csv).not.toContain("AstraTest");
+  await page.getByRole("button", { name: "Compact", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+  await page
+    .getByRole("button", { name: "Clear filters", exact: true })
+    .click();
+  await expect(page.locator(".player-row")).toHaveCount(2);
+});
+test("live insights navigate modes and points planner never changes published data", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  await expect(page.locator(".insight-totals")).toContainText(
+    "2 ranked players",
+  );
+  await expect(page.locator(".insight-totals")).toContainText("3 placements");
+  await page
+    .getByRole("button", { name: "Points planner", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", { name: "Points planner" });
+  await expect(dialog).toBeVisible();
+  await dialog
+    .getByRole("combobox", { name: "Sword planned tier" })
+    .selectOption("HT1");
+  await dialog
+    .getByRole("combobox", { name: "Mace planned tier" })
+    .selectOption("HT3");
+  await expect(dialog.locator(".planner-score strong")).toHaveText("70");
+  await expect(dialog.locator("progress")).toHaveAttribute("value", "70");
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    result.violations.map((v) => ({
+      id: v.id,
+      nodes: v.nodes.map((n) => n.failureSummary),
+    })),
+  ).toEqual([]);
+  await dialog.getByRole("button", { name: "Reset plan" }).click();
+  await expect(dialog.locator(".planner-score strong")).toHaveText("0");
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".player-row")).toHaveCount(2);
+  await page.getByRole("button", { name: "Explore Sword rankings" }).click();
+  await expect(
+    page.getByRole("tab", { name: "Sword", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+});
+test("new surfaces remain accessible at mobile size and motion can be disabled", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await feed(page);
+  await page.goto("./");
+  await page
+    .getByRole("button", { name: "Points planner", exact: true })
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "Points planner" }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.keyboard.press("Escape");
+  await page
+    .getByRole("banner")
+    .getByRole("button", { name: "Visual settings", exact: true })
+    .click();
+  await page.getByRole("button", { name: /Effects off/ }).click();
+  await page.keyboard.press("Escape");
+  expect(
+    await page
+      .locator(".hero h1")
+      .evaluate((el) => getComputedStyle(el).animationName),
+  ).toBe("none");
+});
+
+test("testing desk filters live queue counts by region", async ({ page }) => {
+  await feed(page);
+  await page.route("**/public/rankings", (route) =>
+    route.fulfill({
+      json: {
+        ...empty,
+        queues: [
+          { mode: "sword", region: "EU", testers: 2, waiting: 3 },
+          { mode: "mace", region: "NA", testers: 1, waiting: 5 },
+        ],
+      },
+    }),
+  );
+  await page.goto("./");
+  await expect(page.locator(".queue-numbers b")).toHaveText(["3", "8"]);
+  await page.getByRole("combobox", { name: "Queue region" }).selectOption("EU");
+  await expect(page.locator(".queue-numbers b")).toHaveText(["2", "3"]);
+  await page.getByRole("combobox", { name: "Queue region" }).selectOption("NA");
+  await expect(page.locator(".queue-numbers b")).toHaveText(["1", "5"]);
+});
