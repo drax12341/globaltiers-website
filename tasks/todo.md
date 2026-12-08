@@ -1,0 +1,5 @@
+- [ ] Data model, scoring, filtering and URL state tested.
+- [ ] Visual interface and interactive features complete.
+- [ ] Live Discord tiers and bot award synchronization verified.
+- [ ] Browser, type, unit, accessibility and build checks pass.
+- [ ] GitHub Pages deployed and final live checks pass.

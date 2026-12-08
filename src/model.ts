@@ -1,0 +1,174 @@
+export const MODES = [
+  { id: "overall", name: "Overall", short: "All", color: "#b8a1ff" },
+  { id: "crystal", name: "Crystal", short: "Crystal", color: "#db9aee" },
+  { id: "sword", name: "Sword", short: "Sword", color: "#9bdedf" },
+  { id: "axe", name: "Axe", short: "Axe", color: "#78b5f0" },
+  { id: "mace", name: "Mace", short: "Mace", color: "#a9a4f8" },
+  { id: "netpot", name: "NethPot", short: "NethPot", color: "#ed9cac" },
+  { id: "diapot", name: "DiaPot", short: "DiaPot", color: "#91d5f3" },
+  { id: "uhc", name: "UHC", short: "UHC", color: "#e4c47c" },
+  { id: "smp", name: "SMP", short: "SMP", color: "#9adb9f" },
+] as const;
+export type Mode = (typeof MODES)[number]["id"];
+export type Tier =
+  "HT1" | "LT1" | "HT2" | "LT2" | "HT3" | "LT3" | "HT4" | "LT4" | "HT5" | "LT5";
+export const POINTS: Record<Tier, number> = {
+  HT1: 60,
+  LT1: 40,
+  HT2: 28,
+  LT2: 16,
+  HT3: 10,
+  LT3: 6,
+  HT4: 4,
+  LT4: 3,
+  HT5: 2,
+  LT5: 1,
+};
+export const TIERS = Object.keys(POINTS) as Tier[];
+export type Placement = { tier: Tier; peak: Tier; updatedAt: number };
+export type Player = {
+  uuid: string;
+  name: string;
+  region: "NA" | "EU";
+  tiers: Partial<Record<Exclude<Mode, "overall">, Placement>>;
+};
+export type RankEvent = {
+  id: string;
+  uuid: string;
+  name: string;
+  region: string;
+  mode: Exclude<Mode, "overall">;
+  tier: Tier | null;
+  at: number;
+};
+export type Feed = {
+  players: Player[];
+  events: RankEvent[];
+  updatedAt: number;
+  sync: {
+    intervalSeconds: number;
+    roleCheckSeconds: number;
+    status: "ready" | "syncing";
+    checkedAt: number;
+  };
+  queues: { mode: string; region: string; testers: number; waiting: number }[];
+};
+export type Filters = {
+  mode: Mode;
+  region: "all" | "NA" | "EU";
+  query: string;
+  watchlist: boolean;
+};
+export const DEFAULT_FILTERS: Filters = {
+  mode: "overall",
+  region: "all",
+  query: "",
+  watchlist: false,
+};
+export function points(player: Player, mode: Mode = "overall"): number {
+  return mode === "overall"
+    ? Object.values(player.tiers).reduce((sum, p) => sum + POINTS[p!.tier], 0)
+    : POINTS[player.tiers[mode]?.tier as Tier] || 0;
+}
+export function ranked(
+  players: Player[],
+  filters: Filters,
+  saved: string[] = [],
+): (Player & { rank: number; points: number })[] {
+  const sorted = players
+    .filter((p) => filters.mode === "overall" || p.tiers[filters.mode])
+    .map((p) => ({ ...p, points: points(p, filters.mode) }))
+    .sort(
+      (a, b) =>
+        b.points - a.points ||
+        a.name.toLowerCase().localeCompare(b.name.toLowerCase()) ||
+        a.uuid.localeCompare(b.uuid),
+    );
+  return sorted
+    .map((p, i) => ({ ...p, rank: i + 1 }))
+    .filter(
+      (p) =>
+        (filters.region === "all" || p.region === filters.region) &&
+        (!filters.query ||
+          p.name.toLowerCase().includes(filters.query.trim().toLowerCase())) &&
+        (!filters.watchlist || saved.includes(p.uuid)),
+    );
+}
+export function readFilters(search: string): Filters {
+  const q = new URLSearchParams(search),
+    mode = q.get("mode"),
+    region = q.get("region");
+  return {
+    mode: MODES.some((m) => m.id === mode) ? (mode as Mode) : "overall",
+    region: region === "NA" || region === "EU" ? region : "all",
+    query: (q.get("q") || "").slice(0, 32),
+    watchlist: q.get("saved") === "1",
+  };
+}
+export function filterSearch(filters: Filters, player?: string): string {
+  const p = new URLSearchParams();
+  if (filters.mode !== "overall") p.set("mode", filters.mode);
+  if (filters.region !== "all") p.set("region", filters.region);
+  if (filters.query) p.set("q", filters.query);
+  if (filters.watchlist) p.set("saved", "1");
+  if (player) p.set("player", player);
+  return p.size ? "?" + p.toString() : "";
+}
+export function combatTitle(score: number): string {
+  return score >= 250
+    ? "Grandmaster"
+    : score >= 150
+      ? "Combat master"
+      : score >= 80
+        ? "Combat ace"
+        : score >= 30
+          ? "Specialist"
+          : score > 0
+            ? "Challenger"
+            : "Unranked";
+}
+export function relativeTime(timestamp: number, now = Date.now()): string {
+  const s = Math.max(0, Math.floor((now - timestamp) / 1000));
+  return s < 60
+    ? "Just now"
+    : s < 3600
+      ? `${Math.floor(s / 60)}m ago`
+      : s < 86400
+        ? `${Math.floor(s / 3600)}h ago`
+        : `${Math.floor(s / 86400)}d ago`;
+}
+export function validateFeed(value: unknown): value is Feed {
+  if (!value || typeof value !== "object") return false;
+  const v = value as Feed;
+  return (
+    Array.isArray(v.players) &&
+    v.players.every(
+      (p) =>
+        /^[a-f0-9]{32}$/i.test(p.uuid) &&
+        /^[A-Za-z0-9_]{3,16}$/.test(p.name) &&
+        ["NA", "EU"].includes(p.region) &&
+        p.tiers &&
+        Object.entries(p.tiers).every(
+          ([mode, t]) =>
+            MODES.some((m) => m.id === mode && mode !== "overall") &&
+            t &&
+            TIERS.includes(t.tier) &&
+            TIERS.includes(t.peak) &&
+            Number.isFinite(t.updatedAt),
+        ),
+    ) &&
+    Array.isArray(v.events) &&
+    v.events.every(
+      (e) =>
+        /^[a-f0-9]{32}$/i.test(e.uuid) &&
+        /^[A-Za-z0-9_]{3,16}$/.test(e.name) &&
+        MODES.some((m) => m.id === e.mode) &&
+        (e.tier === null || TIERS.includes(e.tier)) &&
+        Number.isFinite(e.at),
+    ) &&
+    Number.isFinite(v.updatedAt) &&
+    v.sync &&
+    Number.isFinite(v.sync.checkedAt) &&
+    Array.isArray(v.queues)
+  );
+}

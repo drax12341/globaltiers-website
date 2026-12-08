@@ -1,0 +1,57 @@
+# GlobalTiers
+
+A Minecraft PvP leaderboard built for GitHub Pages, with a live Discord tier feed.
+
+**Website:** https://drax12341.github.io/globaltiers-website/
+
+**Ranking API:** https://globaltiers-discord-bot.draxion0.chatgpt.site/public/rankings
+
+## Features
+
+- An original panoramic arena, layered aurora and mist, star field, multi-pass meteor trails, pointer parallax and orbital details.
+- Full, calm and off effects, three atmosphere palettes, reduced-motion support and visibility-aware canvas rendering.
+- Overall rankings and eight gamemodes, tier-board/list views, search, region filters and shareable URL state.
+- Player profiles with a lazily loaded 3D Minecraft skin, current/peak tiers and public change history.
+- Two-player comparison, a device-local watchlist, keyboard search (`/`) and command palette (`Ctrl/Cmd K`).
+- A linked testing guide, transparent point table, responsive layouts and explicit empty/loading/offline states.
+
+Production uses **real data only**. Fictional player records exist only in browser-test interception and are never bundled into the site. Before the server launches, the leaderboard intentionally shows an empty state.
+
+## Discord updates
+
+The bot backend remains separate because GitHub Pages serves static files. No Discord credential or private staff record is present in this repository or the browser bundle.
+
+Completing an approved Discord test adds its configured `MODE | TIER` role, removes older tier roles for that mode, and publishes the placement. Open pages fetch updates every three seconds. HT3+ requires a separate Helper+ FT4 follow-up. Points follow the table in the site's guide; current tiers count toward overall points, peaks do not.
+
+Manual Discord tier-role changes are reconciled for registered Minecraft profiles. The backend checks up to ten members per five-second batch while the feed is viewed; a full sweep takes approximately `ceil(registered profiles / 10) × 5` seconds plus Discord latency. This is near-real-time polling, not a Gateway push guarantee. Members need to register their Minecraft account first so their Discord role can map to a Minecraft name and UUID. Only the configured mode-specific roles count.
+
+The public API returns Minecraft UUID/name, region, tiers, public change events and aggregate queue counts. It excludes Discord member IDs, tokens, evidence, test-room links and leave requests. Watchlists and atmosphere preferences stay in local browser storage.
+
+## Development
+
+Requires Node 24 or later.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run typecheck
+npm run test:browser
+npm run build
+```
+
+Preview: http://127.0.0.1:5173/globaltiers-website/
+
+Browser tests use installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` to another Chrome executable, or install Playwright Chromium on other systems. Test data is supplied only through Playwright network routes.
+
+## Publishing
+
+`npm run build` emits a verified static build into `docs/`, including `.nojekyll`. The repository's GitHub Pages source is `main` / `docs`. Commit the source and generated `docs/` output, then push `main`; GitHub publishes the new build automatically. The build preserves the previous generated Pages directory under ignored `artifacts/` and produces a clean replacement, so old bundle hashes do not accumulate in publication.
+
+The frontend is React + TypeScript + Vite. Its initial application script is approximately 77 KB gzipped. The optional 3D skin renderer is split into a separate approximately 131 KB gzipped chunk and loads only when a player profile opens. The scene image is approximately 156 KB WebP. Fonts are self-hosted with their OFL licences in `public/fonts/`.
+
+## Visual sources
+
+The arena artwork and vector item icons are original GlobalTiers assets. Interaction and atmosphere research used [tiery.pl](https://tiery.pl/), [Eclipse](https://tatnatyt.github.io/eclipse-website/), [MCTiers](https://mctiers.net/rankings/overall) and [Hutier](https://hutier.hu/). No reference branding, proprietary page code or ranking records were copied.
+
+Minecraft skins are loaded from MC-Heads using the public Minecraft UUID. A failed skin preview falls back without blocking the profile. This is not an official Minecraft service and is not approved by or associated with Mojang or Microsoft.

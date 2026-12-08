@@ -1,0 +1,1079 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Search,
+  ArrowUpRight,
+  ArrowDown,
+  ExternalLink,
+  Trophy,
+  Star,
+  GitCompareArrows,
+  SlidersHorizontal,
+  Command,
+  ChevronLeft,
+  ChevronRight,
+  RefreshCw,
+  Radio,
+  ShieldCheck,
+  LayoutGrid,
+  List,
+  Activity,
+  X,
+  Check,
+  Users,
+  Sparkles,
+  WifiOff,
+  BookOpen,
+  Globe2,
+} from "lucide-react";
+import {
+  MODES,
+  DEFAULT_FILTERS,
+  ranked,
+  readFilters,
+  filterSearch,
+  relativeTime,
+  points,
+  combatTitle,
+  type Filters,
+  type Mode,
+  type Player,
+} from "./model";
+import { ModeIcon, Mark } from "./ModeIcon";
+import { Scene, type Effects } from "./Scene";
+import {
+  Avatar,
+  TierBadge,
+  ProfileDialog,
+  CompareDialog,
+  SettingsDialog,
+  GuideDialog,
+  CommandDialog,
+  DISCORD,
+} from "./Dialogs";
+import { useFeed } from "./useFeed";
+function stored<T>(key: string, fallback: T): T {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function saveLocal(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* Preferences are optional in restricted storage contexts. */
+  }
+}
+export default function App() {
+  const { data, error, loading, refreshedAt, refresh } = useFeed();
+  const [filters, setFilters] = useState<Filters>(() =>
+    readFilters(location.search),
+  );
+  const [saved, setSaved] = useState<string[]>(() => {
+    const v = stored<unknown>("gt.watchlist", []);
+    return Array.isArray(v)
+      ? v.filter(
+          (x): x is string =>
+            typeof x === "string" && /^[a-f0-9]{32}$/i.test(x),
+        )
+      : [];
+  });
+  const [effects, setEffectsState] = useState<Effects>(() => {
+    const v = stored<string>("gt.effects", "");
+    return ["full", "calm", "off"].includes(v)
+      ? (v as Effects)
+      : matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "calm"
+        : "full";
+  });
+  const [scene, setSceneState] = useState<"rift" | "midnight" | "ember">(() => {
+    const v = stored<string>("gt.scene", "rift");
+    return ["rift", "midnight", "ember"].includes(v)
+      ? (v as "rift" | "midnight" | "ember")
+      : "rift";
+  });
+  const [profile, setProfile] = useState<string | null>(() =>
+    new URLSearchParams(location.search).get("player"),
+  );
+  const [compare, setCompare] = useState<string[]>([]),
+    [compareOpen, setCompareOpen] = useState(false),
+    [guideOpen, setGuideOpen] = useState(false),
+    [settingsOpen, setSettingsOpen] = useState(false),
+    [commandOpen, setCommandOpen] = useState(false),
+    [toast, setToast] = useState(""),
+    [page, setPage] = useState(1),
+    [layout, setLayout] = useState<"list" | "board">("list");
+  const search = useRef<HTMLInputElement>(null),
+    toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const players = data?.players || [],
+    events = data?.events || [];
+  const results = useMemo(
+    () => ranked(players, filters, saved),
+    [players, filters, saved],
+  );
+  const pages = Math.max(1, Math.ceil(results.length / 20)),
+    currentPage = Math.min(page, pages),
+    visible = results.slice((currentPage - 1) * 20, currentPage * 20);
+  const mode = MODES.find((m) => m.id === filters.mode)!;
+  const activePlayer = players.find(
+    (p) =>
+      p.uuid === profile || p.name.toLowerCase() === profile?.toLowerCase(),
+  );
+  const notify = useCallback((message: string) => {
+    setToast(message);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 3600);
+  }, []);
+  useEffect(
+    () => () => {
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+    },
+    [],
+  );
+  useEffect(() => {
+    const onPop = () => {
+      setFilters(readFilters(location.search));
+      setProfile(new URLSearchParams(location.search).get("player"));
+    };
+    addEventListener("popstate", onPop);
+    return () => removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      const typing =
+        ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) ||
+        target.isContentEditable;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((v) => !v);
+      } else if (
+        e.key === "/" &&
+        !typing &&
+        !document.querySelector("dialog[open]")
+      ) {
+        e.preventDefault();
+        search.current?.focus();
+        document
+          .getElementById("rankings")
+          ?.scrollIntoView({
+            behavior: effects === "full" ? "smooth" : "instant",
+            block: "start",
+          });
+      }
+    };
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, [effects]);
+  useEffect(() => {
+    document.documentElement.dataset.effects = effects;
+    saveLocal("gt.effects", effects);
+  }, [effects]);
+  useEffect(() => saveLocal("gt.scene", scene), [scene]);
+  useEffect(() => saveLocal("gt.watchlist", saved), [saved]);
+  useEffect(() => {
+    if (effects !== "full") return;
+    let raf = 0;
+    const pointer = (e: PointerEvent) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty(
+          "--pointer-x",
+          String((e.clientX / innerWidth - 0.5) * 2),
+        );
+        document.documentElement.style.setProperty(
+          "--pointer-y",
+          String((e.clientY / innerHeight - 0.5) * 2),
+        );
+        raf = 0;
+      });
+    };
+    addEventListener("pointermove", pointer, { passive: true });
+    return () => {
+      removeEventListener("pointermove", pointer);
+      cancelAnimationFrame(raf);
+      document.documentElement.style.setProperty("--pointer-x", "0");
+      document.documentElement.style.setProperty("--pointer-y", "0");
+    };
+  }, [effects]);
+  const update = (patch: Partial<Filters>) => {
+    const next = { ...filters, ...patch };
+    setFilters(next);
+    setPage(1);
+    history.replaceState(
+      null,
+      "",
+      location.pathname + filterSearch(next, profile || undefined),
+    );
+  };
+  const changeMode = (m: Mode) => {
+    update({ mode: m });
+    if (m === "overall") setLayout("list");
+  };
+  const openPlayer = (p: Player) => {
+    setProfile(p.uuid);
+    history.pushState(
+      null,
+      "",
+      location.pathname + filterSearch(filters, p.uuid),
+    );
+  };
+  const closePlayer = () => {
+    setProfile(null);
+    history.replaceState(null, "", location.pathname + filterSearch(filters));
+  };
+  const toggleSaved = (p: Player) => {
+    const exists = saved.includes(p.uuid);
+    setSaved((current) =>
+      exists ? current.filter((id) => id !== p.uuid) : [...current, p.uuid],
+    );
+    notify(
+      exists ? `${p.name} removed from your watchlist` : `Watching ${p.name}`,
+    );
+  };
+  const addCompare = (p: Player) => {
+    if (compare.includes(p.uuid)) {
+      setCompare((current) => current.filter((id) => id !== p.uuid));
+      return;
+    }
+    if (compare.length >= 2) {
+      notify("Compare two players at a time. Remove one to choose another.");
+      return;
+    }
+    setCompare((current) => [...current, p.uuid]);
+    notify(`${p.name} added to comparison`);
+  };
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      notify("Profile link copied");
+    } catch {
+      notify("Copy the profile link from your address bar.");
+    }
+  };
+  const scrollRanks = () =>
+    document
+      .getElementById("rankings")
+      ?.scrollIntoView({ behavior: effects === "full" ? "smooth" : "instant" });
+  const reset = () => update(DEFAULT_FILTERS);
+  const comparedPlayers = compare
+    .map((id) => players.find((p) => p.uuid === id))
+    .filter((p): p is Player => !!p);
+  const syncing = error
+    ? "Connection interrupted"
+    : loading
+      ? "Connecting to rankings"
+      : data?.sync.status === "syncing"
+        ? "Updating tiers…"
+        : "Discord synced";
+  return (
+    <>
+      <a className="skip-link" href="#rankings">
+        Skip to rankings
+      </a>
+      <Scene effects={effects} scene={scene} />
+      <header className="site-nav">
+        <a className="brand" href="#top" aria-label="GlobalTiers home">
+          <span className="brand-mark">
+            <Mark />
+          </span>
+          <span>
+            Global<span className="brand-weight">Tiers</span>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a
+            href="#rankings"
+            className={!filters.watchlist ? "active" : ""}
+            onClick={() => update({ watchlist: false })}
+          >
+            Rankings
+          </a>
+          <button onClick={() => setGuideOpen(true)}>How it works</button>
+          <button
+            onClick={() => {
+              setCompareOpen(true);
+            }}
+          >
+            Compare
+          </button>
+          <button
+            className={filters.watchlist ? "active" : ""}
+            onClick={() => {
+              update({ watchlist: !filters.watchlist });
+              scrollRanks();
+            }}
+          >
+            Watchlist{saved.length > 0 && <small>{saved.length}</small>}
+          </button>
+        </nav>
+        <div className="nav-actions">
+          <button
+            className="command-trigger"
+            onClick={() => setCommandOpen(true)}
+            aria-label="Open search and command menu"
+          >
+            <Search size={16} />
+            <span>Quick search</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button
+            className="icon-button atmosphere-button"
+            aria-label="Visual settings"
+            onClick={() => setSettingsOpen(true)}
+          >
+            <Sparkles size={18} />
+          </button>
+          <a
+            className="button nav-discord"
+            aria-label="Join the GlobalTiers Discord"
+            href={DISCORD}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <DiscordIcon />
+            <span>Join Discord</span>
+            <ArrowUpRight size={14} />
+          </a>
+        </div>
+      </header>
+      <main id="top">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="floating-crystal crystal-left" aria-hidden="true">
+            <Mark />
+          </div>
+          <div className="floating-crystal crystal-right" aria-hidden="true">
+            <Mark />
+          </div>
+          <div className="hero-orbit" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="hero-content">
+            <div className="hero-kicker">
+              <span className="tiny-prism" />
+              Minecraft PvP. Earn your place.
+            </div>
+            <h1 id="hero-title">
+              GlobalTiers
+              <span className="title-spark" aria-hidden="true">
+                ✦
+              </span>
+            </h1>
+            <p>
+              Every arena. Every challenger.
+              <br className="mobile-break" /> One place to prove it.
+            </p>
+            <div className="hero-actions">
+              <button className="button primary" onClick={scrollRanks}>
+                <Trophy size={17} />
+                Explore rankings
+              </button>
+              <a
+                className="button hero-secondary"
+                href={DISCORD}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get tested <ArrowUpRight size={17} />
+              </a>
+            </div>
+            <div className="hero-details">
+              <span>
+                <ModeIcon mode="overall" />8 gamemodes
+              </span>
+              <i />
+              <span>
+                <Globe2 size={14} />
+                NA & EU
+              </span>
+              <i />
+              <span>
+                <ShieldCheck size={14} />
+                Verified placements
+              </span>
+            </div>
+          </div>
+          <a
+            className="scroll-cue"
+            href="#rankings"
+            aria-label="Scroll to rankings"
+          >
+            <span />
+            <ArrowDown size={14} />
+          </a>
+        </section>
+        <div className="content-shell" id="rankings">
+          <div className="section-heading">
+            <div>
+              <div className="section-caption">
+                <span className="caption-line" />
+                The competitive field
+              </div>
+              <h2>
+                {filters.watchlist
+                  ? "Your watchlist"
+                  : filters.mode === "overall"
+                    ? "The leaderboard"
+                    : mode.name + " rankings"}
+                <span className="heading-star">✦</span>
+              </h2>
+              <p>
+                {filters.watchlist
+                  ? "Keep your next rival in sight."
+                  : filters.mode === "overall"
+                    ? "Eight ways to compete. Every placement earned."
+                    : "A place for every tier. A challenge at every level."}
+              </p>
+            </div>
+            <div className="heading-tools">
+              <span
+                className={`sync-status ${error ? "offline" : loading ? "connecting" : ""}`}
+                title={
+                  refreshedAt
+                    ? "Last connected " +
+                      new Date(refreshedAt).toLocaleTimeString()
+                    : syncing
+                }
+              >
+                <span />
+                {syncing}
+              </span>
+              <button
+                className={`icon-button ${loading ? "refreshing" : ""}`}
+                onClick={() => void refresh()}
+                aria-label="Refresh rankings"
+              >
+                <RefreshCw size={16} />
+              </button>
+            </div>
+          </div>
+          <div className="mode-nav" role="tablist" aria-label="Ranked gamemode">
+            {MODES.map((m) => (
+              <button
+                key={m.id}
+                role="tab"
+                aria-selected={filters.mode === m.id}
+                onClick={() => changeMode(m.id)}
+                style={{ "--mode-color": m.color } as React.CSSProperties}
+              >
+                <span>
+                  <ModeIcon mode={m.id} />
+                </span>
+                {m.name}
+                {filters.mode === m.id && <i />}
+              </button>
+            ))}
+          </div>
+          <div className="leaderboard-layout">
+            <section className="ranking-panel" aria-label="Player rankings">
+              <div className="ranking-toolbar">
+                <label className="player-search">
+                  <Search size={17} />
+                  <input
+                    ref={search}
+                    type="search"
+                    value={filters.query}
+                    onChange={(e) => update({ query: e.target.value })}
+                    placeholder="Find a player…"
+                    aria-label="Search Minecraft players"
+                    maxLength={32}
+                  />
+                  <kbd>/</kbd>
+                </label>
+                <div
+                  className="region-controls"
+                  role="group"
+                  aria-label="Filter by region"
+                >
+                  {(["all", "EU", "NA"] as const).map((r) => (
+                    <button
+                      key={r}
+                      aria-pressed={filters.region === r}
+                      onClick={() => update({ region: r })}
+                    >
+                      {r === "all" ? (
+                        <>
+                          <Globe2 size={13} />
+                          All regions
+                        </>
+                      ) : (
+                        r
+                      )}
+                    </button>
+                  ))}
+                </div>
+                <div className="table-view-controls">
+                  <button
+                    className={filters.watchlist ? "chosen" : ""}
+                    aria-label="Show watchlist only"
+                    aria-pressed={filters.watchlist}
+                    onClick={() => update({ watchlist: !filters.watchlist })}
+                  >
+                    <Star size={16} />
+                  </button>
+                  {filters.mode !== "overall" && (
+                    <>
+                      <span />
+                      <button
+                        aria-label="List view"
+                        aria-pressed={layout === "list"}
+                        onClick={() => setLayout("list")}
+                      >
+                        <List size={17} />
+                      </button>
+                      <button
+                        aria-label="Tier board view"
+                        aria-pressed={layout === "board"}
+                        onClick={() => setLayout("board")}
+                      >
+                        <LayoutGrid size={16} />
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+              {(filters.query ||
+                filters.region !== "all" ||
+                filters.watchlist) && (
+                <div className="active-filters">
+                  <span>
+                    {results.length}{" "}
+                    {results.length === 1 ? "player" : "players"} found
+                  </span>
+                  {filters.region !== "all" && (
+                    <span className="filter-chip">
+                      {filters.region}
+                      <button
+                        aria-label="Remove region filter"
+                        onClick={() => update({ region: "all" })}
+                      >
+                        <X size={12} />
+                      </button>
+                    </span>
+                  )}
+                  {filters.watchlist && (
+                    <span className="filter-chip">
+                      <Star size={11} />
+                      Watching
+                    </span>
+                  )}
+                  <button onClick={reset}>Clear filters</button>
+                </div>
+              )}
+              {error && data && (
+                <div className="stale-banner">
+                  <WifiOff size={15} />
+                  <span>Showing the last received rankings. Reconnecting…</span>
+                </div>
+              )}
+              {layout === "board" && filters.mode !== "overall" ? (
+                <div className="tier-board">
+                  {[1, 2, 3, 4, 5].map((level) => (
+                    <div
+                      key={level}
+                      className={"tier-column tier-column-" + level}
+                    >
+                      <h3>
+                        <span />
+                        Tier {level}
+                        <small>
+                          {
+                            results.filter((p) =>
+                              p.tiers[
+                                filters.mode as Exclude<Mode, "overall">
+                              ]?.tier.endsWith(String(level)),
+                            ).length
+                          }
+                        </small>
+                      </h3>
+                      {["HT", "LT"].map((part) => (
+                        <div className="tier-lane" key={part}>
+                          <span>
+                            {part === "HT" ? "High tier" : "Low tier"}
+                          </span>
+                          {results
+                            .filter(
+                              (p) =>
+                                p.tiers[
+                                  filters.mode as Exclude<Mode, "overall">
+                                ]?.tier ===
+                                part + level,
+                            )
+                            .map((p) => (
+                              <button
+                                className="tier-player"
+                                key={p.uuid}
+                                onClick={() => openPlayer(p)}
+                              >
+                                <Avatar player={p} size={28} />
+                                <b>{p.name}</b>
+                              </button>
+                            ))}
+                          {!results.some(
+                            (p) =>
+                              p.tiers[filters.mode as Exclude<Mode, "overall">]
+                                ?.tier ===
+                              part + level,
+                          ) && <i>Open arena</i>}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <div className="table-header">
+                    <span>Rank</span>
+                    <span>Player</span>
+                    <span>Region</span>
+                    <span>
+                      {filters.mode === "overall" ? "Tiers" : "Placement"}
+                    </span>
+                    <span>Points</span>
+                    <span />
+                  </div>
+                  {loading && !data ? (
+                    <div
+                      className="loading-rows"
+                      aria-label="Loading rankings"
+                      role="status"
+                    >
+                      {[0, 1, 2, 3].map((i) => (
+                        <div key={i}>
+                          <i />
+                          <span />
+                          <b />
+                        </div>
+                      ))}
+                      <p>Connecting to the arena…</p>
+                    </div>
+                  ) : visible.length ? (
+                    <div className="ranking-rows">
+                      {visible.map((p) => (
+                        <div
+                          className={`player-row ${p.rank <= 3 ? "podium-row podium-" + p.rank : ""}`}
+                          key={p.uuid}
+                        >
+                          <span className="rank-number">
+                            {p.rank <= 3 ? <Trophy size={17} /> : null}
+                            {p.rank}
+                          </span>
+                          <button
+                            className="player-identity"
+                            onClick={() => openPlayer(p)}
+                          >
+                            <Avatar player={p} />
+                            <span>
+                              <b>{p.name}</b>
+                              <small>{combatTitle(points(p))}</small>
+                            </span>
+                          </button>
+                          <span className={`region region-${p.region}`}>
+                            {p.region}
+                          </span>
+                          <div className="row-tiers">
+                            {filters.mode === "overall" ? (
+                              MODES.slice(1).map((m) => {
+                                const placement =
+                                  p.tiers[m.id as Exclude<Mode, "overall">];
+                                return placement ? (
+                                  <button
+                                    key={m.id}
+                                    onClick={() => {
+                                      changeMode(m.id);
+                                    }}
+                                    title={m.name + ": " + placement.tier}
+                                  >
+                                    <ModeIcon mode={m.id} />
+                                    <TierBadge tier={placement.tier} />
+                                  </button>
+                                ) : null;
+                              })
+                            ) : (
+                              <TierBadge tier={p.tiers[filters.mode]!.tier} />
+                            )}
+                          </div>
+                          <span className="row-points">
+                            {p.points}
+                            <small>pts</small>
+                          </span>
+                          <div className="row-actions">
+                            <button
+                              aria-label={`${saved.includes(p.uuid) ? "Unwatch" : "Watch"} ${p.name}`}
+                              aria-pressed={saved.includes(p.uuid)}
+                              onClick={() => toggleSaved(p)}
+                            >
+                              <Star
+                                size={16}
+                                fill={
+                                  saved.includes(p.uuid)
+                                    ? "currentColor"
+                                    : "none"
+                                }
+                              />
+                            </button>
+                            <button
+                              aria-label={`Compare ${p.name}`}
+                              aria-pressed={compare.includes(p.uuid)}
+                              onClick={() => addCompare(p)}
+                            >
+                              <GitCompareArrows size={16} />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="empty-rankings">
+                      <div className="empty-art" aria-hidden="true">
+                        <div className="empty-orbit" />
+                        <div className="empty-orbit orbit-two" />
+                        <div className="rank-pedestal">
+                          <div />
+                          <div />
+                          <div />
+                        </div>
+                        <div className="empty-trophy">
+                          <Trophy size={42} strokeWidth={1.2} />
+                        </div>
+                        <i className="spark-one">✦</i>
+                        <i className="spark-two">✧</i>
+                      </div>
+                      <h3>
+                        {error && !data
+                          ? "The connection needs a rematch."
+                          : filters.query
+                            ? "No challenger by that name."
+                            : filters.watchlist
+                              ? "Your next rivalry starts here."
+                              : players.length
+                                ? "No players in this arena yet."
+                                : "The first rank is still up for grabs."}
+                      </h3>
+                      <p>
+                        {error && !data
+                          ? "Rankings are temporarily unavailable. Your filters are safe—try reconnecting."
+                          : filters.query
+                            ? "Try another Minecraft name or clear your filters."
+                            : filters.watchlist
+                              ? "Tap the star beside a player to keep track of their climb."
+                              : players.length
+                                ? "Change the region or gamemode to see more placements."
+                                : "Complete a verified test on Discord. Your awarded tier appears here automatically."}
+                      </p>
+                      <div className="empty-actions">
+                        {error && !data ? (
+                          <button
+                            className="button primary"
+                            onClick={() => void refresh()}
+                          >
+                            <RefreshCw size={15} />
+                            Reconnect
+                          </button>
+                        ) : filters.query ||
+                          filters.watchlist ||
+                          players.length ? (
+                          <button className="button secondary" onClick={reset}>
+                            See all rankings
+                          </button>
+                        ) : (
+                          <>
+                            <a
+                              className="button primary"
+                              href={DISCORD}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <DiscordIcon />
+                              Be the first challenger
+                              <ArrowUpRight size={14} />
+                            </a>
+                            <button
+                              className="text-button"
+                              onClick={() => setGuideOpen(true)}
+                            >
+                              How to get ranked
+                            </button>
+                          </>
+                        )}
+                      </div>
+                      <div className="empty-bottom">
+                        <span />
+                        <ShieldCheck size={13} />
+                        <span>Real players. Verified tiers. No shortcuts.</span>
+                        <span />
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+              <div className="table-footer">
+                <span>
+                  {results.length
+                    ? `${(currentPage - 1) * 20 + 1}–${Math.min(currentPage * 20, results.length)}`
+                    : "0"}{" "}
+                  of {results.length} players
+                </span>
+                <span className="feed-label">
+                  <Radio size={12} />
+                  Updates automatically
+                </span>
+                <div>
+                  <button
+                    aria-label="Previous ranking page"
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage((p) => p - 1)}
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                  <span>{currentPage}</span>
+                  <button
+                    aria-label="Next ranking page"
+                    disabled={currentPage >= pages}
+                    onClick={() => setPage((p) => p + 1)}
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
+              </div>
+            </section>
+            <aside className="activity-rail">
+              <div className="activity-panel">
+                <div className="rail-heading">
+                  <h3>
+                    <Activity size={17} />
+                    Recent activity
+                  </h3>
+                  <span
+                    className="activity-live"
+                    title={error ? "Offline" : "Connected"}
+                    data-offline={error}
+                  />
+                </div>
+                <p className="rail-description">
+                  The latest moves in the arena.
+                </p>
+                {events.length ? (
+                  <div className="event-list">
+                    {events.slice(0, 6).map((e) => (
+                      <button
+                        key={e.id}
+                        onClick={() => {
+                          const p = players.find((p) => p.uuid === e.uuid);
+                          if (p) openPlayer(p);
+                          else
+                            notify(
+                              "No active tier is currently published for " +
+                                e.name,
+                            );
+                        }}
+                      >
+                        <ModeIcon mode={e.mode} />
+                        <span>
+                          <b>{e.name}</b>
+                          <small>
+                            {MODES.find((m) => m.id === e.mode)?.name} ·{" "}
+                            {relativeTime(e.at)}
+                          </small>
+                        </span>
+                        {e.tier ? (
+                          <TierBadge tier={e.tier} />
+                        ) : (
+                          <span className="unranked">Removed</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="activity-empty">
+                    <div className="timeline-line">
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                    <div>
+                      <b>A new story is loading.</b>
+                      <p>The first verified tier will land right here.</p>
+                      <span>Ready for the first result</span>
+                    </div>
+                  </div>
+                )}
+                <div className="rail-rule" />
+                <button
+                  className="rail-link"
+                  onClick={() => setGuideOpen(true)}
+                >
+                  How tiers are earned <ArrowUpRight size={15} />
+                </button>
+              </div>
+              <div className="challenge-panel">
+                <div className="challenge-constellation" aria-hidden="true">
+                  <Mark />
+                  <i />
+                  <i />
+                </div>
+                <span className="challenge-label">Your next chapter</span>
+                <h3>
+                  You belong
+                  <br />
+                  in the arena.
+                </h3>
+                <p>
+                  Pick your gamemode.
+                  <br />
+                  Let your gameplay do the talking.
+                </p>
+                <a href={DISCORD} target="_blank" rel="noreferrer">
+                  Get tested on Discord <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </aside>
+          </div>
+          <div className="below-board">
+            <span>
+              <ShieldCheck size={15} />
+              Tiers are verified by the GlobalTiers testing team.
+            </span>
+            <button onClick={() => setGuideOpen(true)}>
+              Understand the ranking system <ArrowUpRight size={14} />
+            </button>
+          </div>
+          <section className="community-strip" aria-label="Community">
+            <div className="community-symbol">
+              <Mark />
+            </div>
+            <div>
+              <h2>A good rival makes you better.</h2>
+              <p>Find your community. Test your limits. Earn your next tier.</p>
+            </div>
+            <a
+              className="button secondary"
+              href={DISCORD}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <DiscordIcon />
+              Join the community <ArrowUpRight size={15} />
+            </a>
+          </section>
+        </div>
+      </main>
+      <footer className="site-footer">
+        <div>
+          <a href="#top" className="brand">
+            <Mark />
+            <span>GlobalTiers</span>
+          </a>
+          <p>Built for the fight. Ranked by the community.</p>
+        </div>
+        <div className="footer-links">
+          <button onClick={() => setGuideOpen(true)}>Testing & rules</button>
+          <button onClick={() => setSettingsOpen(true)}>Visual settings</button>
+          <a
+            href="https://github.com/drax12341/globaltiers-website"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub <ArrowUpRight size={12} />
+          </a>
+        </div>
+        <p className="minecraft-note">
+          Not an official Minecraft service. Not approved by or associated with
+          Mojang or Microsoft.
+        </p>
+        <span className="footer-year">
+          © {new Date().getFullYear()} GlobalTiers
+        </span>
+      </footer>
+      {compare.length > 0 && !compareOpen && (
+        <div className="comparison-tray">
+          <GitCompareArrows size={19} />
+          <span>
+            {comparedPlayers.map((p) => p.name).join(" vs ") ||
+              "Player comparison"}
+          </span>
+          <button
+            className="button primary"
+            onClick={() => setCompareOpen(true)}
+          >
+            Compare ({compare.length}/2)
+          </button>
+          <button
+            className="icon-button"
+            aria-label="Clear comparison"
+            onClick={() => setCompare([])}
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
+      <div
+        className={`toast ${toast ? "visible" : ""}`}
+        role="status"
+        aria-live="polite"
+      >
+        {toast && (
+          <>
+            <Check size={17} />
+            {toast}
+          </>
+        )}
+      </div>
+      <ProfileDialog
+        open={profile !== null}
+        player={activePlayer}
+        onClose={closePlayer}
+        saved={!!activePlayer && saved.includes(activePlayer.uuid)}
+        onSave={() => activePlayer && toggleSaved(activePlayer)}
+        onCompare={() => activePlayer && addCompare(activePlayer)}
+        onShare={() => void share()}
+        events={events}
+      />
+      <CompareDialog
+        open={compareOpen}
+        onClose={() => setCompareOpen(false)}
+        players={comparedPlayers}
+        onRemove={(id) => setCompare((list) => list.filter((p) => p !== id))}
+        onSearch={() => {
+          setCompareOpen(false);
+          setCommandOpen(true);
+        }}
+      />
+      <SettingsDialog
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        effects={effects}
+        setEffects={setEffectsState}
+        scene={scene}
+        setScene={setSceneState}
+      />
+      <GuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} />
+      <CommandDialog
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        players={players}
+        onMode={(m) => {
+          changeMode(m);
+          scrollRanks();
+        }}
+        onPlayer={openPlayer}
+        onGuide={() => setGuideOpen(true)}
+        onWatchlist={() => {
+          update({ watchlist: true });
+          scrollRanks();
+        }}
+        onSettings={() => setSettingsOpen(true)}
+      />
+    </>
+  );
+}
+function DiscordIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.7 5.2a18.7 18.7 0 0 0-4.6-1.4l-.6 1.3a17.8 17.8 0 0 0-5 0l-.6-1.3a18 18 0 0 0-4.6 1.4C1.4 9.4.6 13.5 1 17.6a18.3 18.3 0 0 0 5.6 2.8l1.1-1.8-1.7-.8.4-.3a13.4 13.4 0 0 0 11.2 0l.4.3-1.7.8 1.1 1.8a18 18 0 0 0 5.6-2.8c.5-4.7-.8-8.8-3.3-12.4ZM8.5 14.8c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Zm7 0c-1.1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2Z" />
+    </svg>
+  );
+}

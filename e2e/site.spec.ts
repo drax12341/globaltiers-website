@@ -1,0 +1,300 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+const uuidA = "a".repeat(32),
+  uuidB = "b".repeat(32);
+const players = [
+  {
+    uuid: uuidA,
+    name: "AstraTest",
+    region: "EU",
+    tiers: {
+      sword: { tier: "HT2", peak: "HT2", updatedAt: Date.now() },
+      mace: { tier: "LT2", peak: "LT2", updatedAt: Date.now() },
+    },
+  },
+  {
+    uuid: uuidB,
+    name: "CobaltTest",
+    region: "NA",
+    tiers: { sword: { tier: "HT3", peak: "HT3", updatedAt: Date.now() } },
+  },
+];
+const empty = {
+  players: [],
+  events: [],
+  updatedAt: Date.now(),
+  sync: {
+    intervalSeconds: 3,
+    roleCheckSeconds: 5,
+    status: "ready",
+    checkedAt: Date.now(),
+  },
+  queues: [],
+};
+async function feed(page: Page, populated = false) {
+  await page.route("**/public/rankings", (route) =>
+    route.fulfill({ json: { ...empty, players: populated ? players : [] } }),
+  );
+  await page.route("**/mc-heads.net/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><path fill="#9c7bd0" d="M0 0h64v64H0z"/><path fill="#eedbcc" d="M8 8h8v8H8z"/><path fill="#292e4a" d="M9 10h2v2H9zm4 0h2v2h-2z"/></svg>',
+    }),
+  );
+}
+test("real-data empty state and gamemode navigation work", async ({ page }) => {
+  await feed(page);
+  await page.goto("./");
+  await expect(
+    page.getByText("The first rank is still up for grabs."),
+  ).toBeVisible();
+  await expect(page.getByText("0 of 0 players")).toBeVisible();
+  await page.getByRole("tab", { name: "Mace", exact: true }).click();
+  await expect(page).toHaveURL(/mode=mace/);
+  await page.getByRole("button", { name: "Tier board view" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Tier 1", exact: false }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "EU", exact: true }).click();
+  await expect(page).toHaveURL(/region=EU/);
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(
+    page.getByRole("tab", { name: "Overall", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+});
+test("rankings combine search and region without inventing positions", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  await expect(page.locator(".player-row")).toHaveCount(2);
+  await page.getByRole("button", { name: "NA", exact: true }).click();
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await expect(page.locator(".rank-number")).toHaveText("2");
+  await page.getByRole("searchbox").fill("astr");
+  await expect(page.getByText("No challenger by that name.")).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.locator(".player-row")).toHaveCount(2);
+});
+test("keyboard search and command palette navigate modes", async ({ page }) => {
+  await feed(page);
+  await page.goto("./");
+  await page.keyboard.press("/");
+  await expect(page.getByRole("searchbox")).toBeFocused();
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog", { name: "Search and commands" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("textbox").fill("Mace");
+  await page.keyboard.press("Enter");
+  await expect(dialog).not.toBeVisible();
+  await expect(
+    page.getByRole("tab", { name: "Mace", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+});
+test("player profiles deep link and watchlist survives reload", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  await page
+    .locator(".player-identity")
+    .filter({ hasText: "AstraTest" })
+    .click();
+  const dialog = page.getByRole("dialog", { name: "AstraTest player profile" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(new RegExp("player=" + uuidA));
+  await expect(dialog.getByText("44", { exact: true })).toBeVisible();
+  await dialog
+    .getByRole("button", { name: "Watch player", exact: true })
+    .click();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("button", { name: /^Watchlist/ })
+    .click();
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await expect(page.locator(".player-identity")).toContainText("AstraTest");
+});
+test("comparison uses actual players and their mode placements", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  await page
+    .getByRole("button", { name: "Compare AstraTest", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Compare CobaltTest", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Compare (2/2)", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", { name: "Compare players" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("AstraTest", { exact: true })).toBeVisible();
+  await expect(dialog.locator(".compare-matrix")).toContainText("HT2");
+  await expect(dialog.locator(".compare-matrix")).toContainText("HT3");
+  await dialog
+    .getByRole("button", { name: "Remove CobaltTest from comparison" })
+    .click();
+  await expect(
+    dialog.getByRole("button", { name: /Choose a player/ }),
+  ).toBeVisible();
+});
+test("reduced motion and visual preferences persist", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await feed(page);
+  await page.goto("./");
+  await expect(page.locator("html")).toHaveAttribute("data-effects", "calm");
+  await page
+    .getByRole("button", { name: "Visual settings", exact: true })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog", { name: "Visual settings" });
+  await dialog.getByRole("button", { name: /Effects off/ }).click();
+  await dialog.getByRole("button", { name: "Afterglow", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-effects", "off");
+  await expect(page.locator(".ambient")).toHaveClass(/scene-ember/);
+});
+test("new live tiers appear without a page reload", async ({ page }) => {
+  let populated = false;
+  await page.route("**/public/rankings", (r) =>
+    r.fulfill({ json: { ...empty, players: populated ? players : [] } }),
+  );
+  await page.goto("./");
+  await expect(
+    page.getByText("The first rank is still up for grabs."),
+  ).toBeVisible();
+  populated = true;
+  await expect(page.locator(".player-row")).toHaveCount(2, { timeout: 7500 });
+});
+test("failed feeds have an honest reconnect state and recover", async ({
+  page,
+}) => {
+  let available = false;
+  await page.route("**/public/rankings", (r) =>
+    r.fulfill(
+      available
+        ? { json: empty }
+        : { status: 503, json: { error: "Unavailable" } },
+    ),
+  );
+  await page.goto("./");
+  await expect(page.getByText("The connection needs a rematch.")).toBeVisible();
+  available = true;
+  await page.getByRole("button", { name: "Reconnect", exact: true }).click();
+  await expect(
+    page.getByText("The first rank is still up for grabs."),
+  ).toBeVisible();
+});
+test("mobile layout has no horizontal page overflow and controls remain usable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await feed(page, true);
+  await page.goto("./");
+  await expect(page.locator(".player-row")).toHaveCount(2);
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    )
+    .toBe(true);
+  await page.getByRole("tab", { name: "SMP", exact: true }).click();
+  await expect(page).toHaveURL(/mode=smp/);
+  await page.getByRole("button", { name: "Tier board view" }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    )
+    .toBe(true);
+  await page
+    .getByRole("button", { name: "Visual settings", exact: true })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "Visual settings" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+});
+test("visible desktop interface meets automated WCAG AA checks", async ({
+  page,
+}) => {
+  await feed(page);
+  await page.goto("./");
+  await expect(
+    page.getByText("The first rank is still up for grabs."),
+  ).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    result.violations.map((v) => ({
+      id: v.id,
+      nodes: v.nodes.map((n) => ({
+        target: n.target,
+        summary: n.failureSummary,
+      })),
+    })),
+  ).toEqual([]);
+});
+
+test("mobile rankings meet automated WCAG AA checks", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await feed(page, true);
+  await page.goto("./");
+  await expect(page.locator(".player-row")).toHaveCount(2);
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    result.violations.map((v) => ({
+      id: v.id,
+      nodes: v.nodes.map((n) => ({
+        target: n.target,
+        summary: n.failureSummary,
+      })),
+    })),
+  ).toEqual([]);
+});
+
+test("3D skin controls and profile accessibility work with a valid skin texture", async ({
+  page,
+}) => {
+  const rendererWarnings: string[] = [];
+  page.on("console", message => {
+    if (["warning", "error"].includes(message.type()) && /THREE|WebGLProgram/.test(message.text())) rendererWarnings.push(message.text());
+  });
+  await feed(page, true);
+  await page.goto("./");
+  await page
+    .locator(".player-identity")
+    .filter({ hasText: "AstraTest" })
+    .click();
+  const dialog = page.getByRole("dialog", { name: "AstraTest player profile" });
+  await expect(dialog.locator("canvas")).toBeVisible();
+  await dialog.getByRole("button", { name: "Walk", exact: true }).click();
+  await expect(
+    dialog.getByRole("button", { name: "Walk", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(dialog.getByText("Skin preview unavailable")).not.toBeVisible();
+  const result = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(
+    result.violations.map((v) => ({
+      id: v.id,
+      nodes: v.nodes.map((n) => ({
+        target: n.target,
+        summary: n.failureSummary,
+      })),
+    })),
+  ).toEqual([]);
+  expect(rendererWarnings).toEqual([]);
+});
