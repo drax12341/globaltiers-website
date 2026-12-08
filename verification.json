@@ -1,0 +1,19 @@
+{
+  "website": "https://drax12341.github.io/globaltiers-website/",
+  "repository": "https://github.com/drax12341/globaltiers-website",
+  "backend_deployment_version": 8,
+  "frontend_unit_tests_passed": 6,
+  "browser_tests_passed": 12,
+  "backend_tests_passed": 72,
+  "production_desktop_verified": true,
+  "production_mobile_verified": true,
+  "automated_wcag_aa_violations": 0,
+  "production_console_errors": 0,
+  "production_console_warnings": 0,
+  "production_failed_requests": 0,
+  "fictional_rankings_published": false,
+  "real_player_test_records_created": false,
+  "live_role_assignment_check": "Temporary tier role assigned to and removed from the bot account only",
+  "browser_refresh_seconds": 3,
+  "manual_role_check_batch": "Up to 10 registered members per 5 seconds while the feed is viewed"
+}

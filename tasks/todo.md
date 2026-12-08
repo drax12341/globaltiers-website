@@ -1,5 +1,7 @@
-- [ ] Data model, scoring, filtering and URL state tested.
-- [ ] Visual interface and interactive features complete.
-- [ ] Live Discord tiers and bot award synchronization verified.
-- [ ] Browser, type, unit, accessibility and build checks pass.
-- [ ] GitHub Pages deployed and final live checks pass.
+- [x] Data model, scoring, filtering and URL state tested: 6 unit tests pass.
+- [x] Visual interface and interactive features complete, including the 3D skin renderer.
+- [x] Live Discord tiers and bot award synchronization verified: 72 backend tests and a temporary bot-only role assignment/removal check pass.
+- [x] All 12 browser tests, type checking, desktop/mobile/profile accessibility checks, build and dependency audit pass.
+- [x] GitHub Pages deployed. Real production pages pass desktop/mobile, zero failed requests, zero console errors/warnings and zero automated WCAG AA violations.
+
+No fictional rankings or real player test records were created in production. Completed bot tests publish immediately to the ranking projection; open pages refresh every 3 seconds. Manual role edits use the documented member-check sweep.
