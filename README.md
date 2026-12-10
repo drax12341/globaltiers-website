@@ -8,8 +8,11 @@ A Minecraft PvP leaderboard built for GitHub Pages, with a live Discord tier fee
 
 ## Features
 
-- A clean graphite background with a fine grid, registration marks, subtle surface texture and slow canvas traces. No generated scene artwork.
+- A sculpted arena identity: a dimensional tier crest, brushed-metal reflections, an illuminated plinth, layered glass surfaces and a graphite/cyan/champagne palette. Every visual is SVG, CSS or canvas; there is no generated scene artwork.
+- A responsive split hero with an eight-gamemode dock that navigates the actual rankings. Tier boards, player profiles, comparisons, tools, settings and community surfaces share the arena material system.
+- Slow animated lighting, pointer-responsive crest perspective, interactive mode highlights and three distinct background tones. The mobile dock uses two rows of generously sized controls.
 - Full, calm and off effects, three surface tones, reduced-motion support and visibility-aware canvas rendering.
+- Canvas animation stops in hidden tabs and responds immediately to reduced-motion changes. Healthy startup no longer flashes an offline state when React cleans up its initial effect.
 - Overall rankings and eight gamemodes, tier-board/list views, search, region and tier filters, rank/name/recent sorting and shareable URL state.
 - Filtered CSV downloads, compact ranking rows, gamemode participation bars and regional testing queue counts.
 - An eight-mode points planner that calculates projected points without changing published placements.

@@ -43,6 +43,53 @@ async function feed(page: Page, populated = false) {
     }),
   );
 }
+
+test("healthy startup does not flash a reconnect error during effect cleanup", async ({ page }) => {
+  await page.addInitScript(() => {
+    const observed = window as typeof window & { startupStatuses: string[] };
+    observed.startupStatuses = [];
+    new MutationObserver(() => {
+      const text = document.querySelector(".sync-status")?.textContent;
+      if (text) observed.startupStatuses.push(text);
+    }).observe(document, { childList: true, subtree: true, characterData: true });
+  });
+  await page.route("**/public/rankings", async route => {
+    await new Promise(resolve => setTimeout(resolve, 400));
+    await route.fulfill({ json: empty });
+  });
+  await page.goto("./");
+  await expect(page.locator(".sync-status")).toHaveText("Discord synced");
+  expect(await page.evaluate(() => (window as typeof window & { startupStatuses: string[] }).startupStatuses)).not.toContain("Connection interrupted");
+});
+
+test("arena dock opens actual rankings and reduced motion stops the new light effects", async ({ page }) => {
+  await feed(page, true);
+  await page.goto("./");
+  await page.getByRole("button", { name: "Select Sword rankings", exact: true }).click();
+  await expect(page).toHaveURL(/mode=sword/);
+  await expect(page.getByRole("tab", { name: "Sword", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".player-row")).toHaveCount(2);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => page.locator(".light-plane-cyan").evaluate(el => getComputedStyle(el).animationName)).toBe("none");
+  await expect.poll(() => page.locator(".crest-frame-front").evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("none");
+});
+
+test("small-phone rows keep watch and compare actions inside their panel", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await feed(page, true);
+  await page.goto("./");
+  await expect(page.locator(".player-row")).toHaveCount(2);
+  const contained = await page.locator(".ranking-panel").evaluate(panel => {
+    const bounds = panel.getBoundingClientRect();
+    return [...panel.querySelectorAll(".row-actions button")].every(button => {
+      const rect = button.getBoundingClientRect();
+      return rect.left >= bounds.left && rect.right <= bounds.right;
+    });
+  });
+  expect(contained).toBe(true);
+  await page.getByRole("button", { name: "Compare AstraTest", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Compare (1/2)", exact: true })).toBeVisible();
+});
 test("supplied gamemode icons load with a code-only background", async ({
   page,
 }) => {

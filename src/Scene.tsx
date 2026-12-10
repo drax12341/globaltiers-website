@@ -21,6 +21,7 @@ export function Scene({
       frame = 0,
       last = 0,
       elapsed = 0;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < 6; i++) {
@@ -63,8 +64,9 @@ export function Scene({
       draw();
     };
     const tick = (time: number) => {
+      if (document.hidden || reduced.matches) { frame = 0; return; }
       frame = requestAnimationFrame(tick);
-      if (document.hidden || time - last < 32) return;
+      if (time - last < 40) return;
       elapsed += Math.min(time - last || 32, 80);
       last = time;
       draw();
@@ -72,10 +74,19 @@ export function Scene({
     const observer = new ResizeObserver(resize);
     observer.observe(document.documentElement);
     resize();
-    if (effects === "full") frame = requestAnimationFrame(tick);
+    const resume = () => {
+      cancelAnimationFrame(frame); frame = 0; last = 0;
+      if (effects === "full" && !document.hidden && !reduced.matches) frame = requestAnimationFrame(tick);
+      else draw();
+    };
+    resume();
+    document.addEventListener("visibilitychange", resume);
+    reduced.addEventListener("change", resume);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      document.removeEventListener("visibilitychange", resume);
+      reduced.removeEventListener("change", resume);
     };
   }, [effects, scene]);
   return (
@@ -84,6 +95,9 @@ export function Scene({
       aria-hidden="true"
     >
       <div className="backdrop-light" />
+      <div className="light-plane light-plane-cyan" />
+      <div className="light-plane light-plane-gold" />
+      <div className="light-plane light-plane-violet" />
       <div className="backdrop-grid" />
       <div className="backdrop-rails">
         <i />

@@ -56,6 +56,7 @@ import {
   ScrollTools,
 } from "./CompetitiveTools";
 import { useFeed } from "./useFeed";
+import { ArenaShowcase } from "./ArenaShowcase";
 function stored<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -347,12 +348,12 @@ export default function App() {
           <div className="hero-content">
             <div className="hero-kicker">
               <span className="tiny-prism" />
-              Minecraft PvP. Earn your place.
+              The home of competitive Minecraft
             </div>
-            <h1 id="hero-title">GlobalTiers</h1>
+            <h1 id="hero-title">Every tier.<br />Earned.</h1>
             <p>
-              Competitive Minecraft rankings.
-              <br className="mobile-break" /> Every placement verified.
+              A world of rivals. A place worth earning.
+              <br />Discover verified rankings across eight PvP gamemodes.
             </p>
             <div className="hero-actions">
               <button className="button primary" onClick={scrollRanks}>
@@ -384,6 +385,7 @@ export default function App() {
               </span>
             </div>
           </div>
+          <ArenaShowcase mode={filters.mode} onMode={(mode) => { changeMode(mode); scrollRanks(); }} />
           <a
             className="scroll-cue"
             href="#rankings"
@@ -398,7 +400,7 @@ export default function App() {
             <div>
               <div className="section-caption">
                 <span className="caption-line" />
-                The competitive field
+                Find your next rival
               </div>
               <h2>
                 {filters.watchlist

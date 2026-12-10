@@ -14,7 +14,8 @@ export function useFeed() {
     active.current = true;
     const c = new AbortController();
     controller.current = c;
-    const timeout = setTimeout(() => c.abort(), 12000);
+    let timedOut = false;
+    const timeout = setTimeout(() => { timedOut = true; c.abort(); }, 12000);
     try {
       const response = await fetch(API_URL, {
         signal: c.signal,
@@ -29,12 +30,14 @@ export function useFeed() {
         setRefreshedAt(Date.now());
       }
     } catch {
-      if (!c.signal.aborted || document.visibilityState === "visible")
+      if (controller.current === c && (!c.signal.aborted || timedOut))
         setError(true);
     } finally {
       clearTimeout(timeout);
-      active.current = false;
-      setLoading(false);
+      if (controller.current === c) {
+        active.current = false;
+        setLoading(false);
+      }
     }
   }, []);
   useEffect(() => {
@@ -48,6 +51,8 @@ export function useFeed() {
     document.addEventListener("visibilitychange", visible);
     return () => {
       controller.current?.abort();
+      controller.current = null;
+      active.current = false;
       clearInterval(timer);
       document.removeEventListener("visibilitychange", visible);
     };
