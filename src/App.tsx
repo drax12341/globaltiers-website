@@ -56,6 +56,7 @@ import {
   ScrollTools,
 } from "./CompetitiveTools";
 import { useFeed } from "./useFeed";
+import { SavedViews } from "./SavedViews";
 import { ArenaShowcase } from "./ArenaShowcase";
 function stored<T>(key: string, fallback: T): T {
   try {
@@ -344,57 +345,6 @@ export default function App() {
         </div>
       </header>
       <main id="top">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-content">
-            <div className="hero-kicker">
-              <span className="tiny-prism" />
-              The home of competitive Minecraft
-            </div>
-            <h1 id="hero-title">Every tier.<br />Earned.</h1>
-            <p>
-              A world of rivals. A place worth earning.
-              <br />Discover verified rankings across eight PvP gamemodes.
-            </p>
-            <div className="hero-actions">
-              <button className="button primary" onClick={scrollRanks}>
-                <Trophy size={17} />
-                Explore rankings
-              </button>
-              <a
-                className="button hero-secondary"
-                href={DISCORD}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Get tested <ArrowUpRight size={17} />
-              </a>
-            </div>
-            <div className="hero-details">
-              <span>
-                <ModeIcon mode="overall" />8 gamemodes
-              </span>
-              <i />
-              <span>
-                <Globe2 size={14} />
-                NA & EU
-              </span>
-              <i />
-              <span>
-                <ShieldCheck size={14} />
-                Verified placements
-              </span>
-            </div>
-          </div>
-          <ArenaShowcase mode={filters.mode} onMode={(mode) => { changeMode(mode); scrollRanks(); }} />
-          <a
-            className="scroll-cue"
-            href="#rankings"
-            aria-label="Scroll to rankings"
-          >
-            <span />
-            <ArrowDown size={14} />
-          </a>
-        </section>
         <div className="content-shell" id="rankings">
           <div className="section-heading">
             <div>
@@ -402,21 +352,22 @@ export default function App() {
                 <span className="caption-line" />
                 Find your next rival
               </div>
-              <h2>
+              <h1>
                 {filters.watchlist
                   ? "Your watchlist"
                   : filters.mode === "overall"
-                    ? "The leaderboard"
+                    ? "Global leaderboard"
                     : mode.name + " rankings"}
                 <span className="heading-star">✦</span>
-              </h2>
+              </h1>
               <p>
                 {filters.watchlist
                   ? "Keep your next rival in sight."
                   : filters.mode === "overall"
-                    ? "Eight ways to compete. Every placement earned."
+                    ? "Minecraft PvP. One global playing field."
                     : "A place for every tier. A challenge at every level."}
               </p>
+              <div className="world-summary"><span><Users size={13} /><b>{players.length}</b> players</span><span><Globe2 size={13} /> NA & EU</span><span><ShieldCheck size={13} /> Verified tiers</span></div>
             </div>
             <div className="heading-tools">
               <span
@@ -531,6 +482,7 @@ export default function App() {
                 results={results}
                 notify={notify}
               />
+              <SavedViews filters={filters} update={update} />
               {(filters.tier !== "all" ||
                 filters.sort !== "rank" ||
                 filters.query ||
@@ -931,6 +883,57 @@ export default function App() {
               Understand the ranking system <ArrowUpRight size={14} />
             </button>
           </div>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-content">
+            <div className="hero-kicker">
+              <span className="tiny-prism" />
+              Find your next gamemode
+            </div>
+            <h2 id="hero-title">A world of rivals.<br />Your next arena.</h2>
+            <p>
+              A world of rivals. A place worth earning.
+              <br />Discover verified rankings across eight PvP gamemodes.
+            </p>
+            <div className="hero-actions">
+              <button className="button primary" onClick={scrollRanks}>
+                <Trophy size={17} />
+                Explore rankings
+              </button>
+              <a
+                className="button hero-secondary"
+                href={DISCORD}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get tested <ArrowUpRight size={17} />
+              </a>
+            </div>
+            <div className="hero-details">
+              <span>
+                <ModeIcon mode="overall" />8 gamemodes
+              </span>
+              <i />
+              <span>
+                <Globe2 size={14} />
+                NA & EU
+              </span>
+              <i />
+              <span>
+                <ShieldCheck size={14} />
+                Verified placements
+              </span>
+            </div>
+          </div>
+          <ArenaShowcase mode={filters.mode} onMode={(mode) => { changeMode(mode); scrollRanks(); }} />
+          <a
+            className="scroll-cue"
+            href="#rankings"
+            aria-label="Scroll to rankings"
+          >
+            <span />
+            <ArrowDown size={14} />
+          </a>
+        </section>
           <CommunityInsights
             data={data}
             error={!!error}

@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 export type Effects = "full" | "calm" | "off";
 export function Scene({
   effects,
@@ -7,94 +6,22 @@ export function Scene({
   effects: Effects;
   scene: "rift" | "midnight" | "ember";
 }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas || effects === "off") return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const color = getComputedStyle(canvas)
-      .getPropertyValue("--trace-rgb")
-      .trim();
-    let width = 0,
-      height = 0,
-      frame = 0,
-      last = 0,
-      elapsed = 0;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < 6; i++) {
-        const x =
-          ((elapsed * (0.009 + i * 0.001) + i * 239) % (width + 180)) - 90;
-        const y = (2 + i * 2) * 72 + 0.5;
-        const gradient = ctx.createLinearGradient(x - 90, y, x, y);
-        gradient.addColorStop(0, `rgba(${color},0)`);
-        gradient.addColorStop(1, `rgba(${color},.22)`);
-        ctx.strokeStyle = gradient;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(x - 90, y);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-        ctx.fillStyle = `rgba(${color},.35)`;
-        ctx.fillRect(x - 1, y - 1, 2, 2);
-      }
-      for (let i = 0; i < 8; i++) {
-        const x =
-          (1 + ((i * 3) % Math.max(2, Math.floor(width / 72)))) * 72 + 0.5;
-        const y =
-          (1 + ((i * 2) % Math.max(2, Math.floor(height / 72)))) * 72 + 0.5;
-        ctx.strokeStyle = `rgba(${color},${0.1 + (1 + Math.sin(elapsed * 0.0003 + i)) * 0.04})`;
-        ctx.beginPath();
-        ctx.moveTo(x - 3, y);
-        ctx.lineTo(x + 3, y);
-        ctx.moveTo(x, y - 3);
-        ctx.lineTo(x, y + 3);
-        ctx.stroke();
-      }
-    };
-    const resize = () => {
-      width = innerWidth;
-      height = innerHeight;
-      const dpr = Math.min(devicePixelRatio, 1.5);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw();
-    };
-    const tick = (time: number) => {
-      if (document.hidden || reduced.matches) { frame = 0; return; }
-      frame = requestAnimationFrame(tick);
-      if (time - last < 40) return;
-      elapsed += Math.min(time - last || 32, 80);
-      last = time;
-      draw();
-    };
-    const observer = new ResizeObserver(resize);
-    observer.observe(document.documentElement);
-    resize();
-    const resume = () => {
-      cancelAnimationFrame(frame); frame = 0; last = 0;
-      if (effects === "full" && !document.hidden && !reduced.matches) frame = requestAnimationFrame(tick);
-      else draw();
-    };
-    resume();
-    document.addEventListener("visibilitychange", resume);
-    reduced.addEventListener("change", resume);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", resume);
-      reduced.removeEventListener("change", resume);
-    };
-  }, [effects, scene]);
   return (
     <div
       className={`ambient scene-${scene} effects-${effects}`}
       aria-hidden="true"
     >
       <div className="backdrop-light" />
+      <svg className="world-grid" viewBox="0 0 640 640" fill="none">
+        <circle cx="320" cy="320" r="280" fill="#6385bc08" stroke="currentColor" />
+        {[80,160,230].map(width => <ellipse key={width} cx="320" cy="320" rx={width} ry="280" stroke="currentColor" />)}
+        {[100,190,270].map(height => <ellipse key={height} cx="320" cy="320" rx="280" ry={height} stroke="currentColor" />)}
+        <path d="M40 320h560M320 40v560" stroke="currentColor" />
+        <path d="m155 138 60-23 45 34-18 37 28 40-47 34-32-12-30-56-29-8Zm70 147 45 22 17 58-26 47-8 65-32-39-21-83Zm125-99 54-22 31 16 15 38 46 7 30 55-33 10-35-32-25 16-14-31-39-13Zm28 99 50 9 29 44-28 73-25-3-31-57Zm119 125 43-7 24 31-37 16-30-12Z" fill="currentColor" fillOpacity=".18" stroke="currentColor" strokeLinejoin="round" />
+        <circle cx="239" cy="170" r="5" fill="currentColor" /><circle cx="376" cy="201" r="5" fill="currentColor" />
+        <path d="M239 170Q310 102 376 201" stroke="currentColor" strokeWidth="2" strokeDasharray="4 5" />
+      </svg>
+      <div className="orbit-line" />
       <div className="light-plane light-plane-cyan" />
       <div className="light-plane light-plane-gold" />
       <div className="light-plane light-plane-violet" />
@@ -103,7 +30,6 @@ export function Scene({
         <i />
         <i />
       </div>
-      {effects !== "off" && <canvas ref={ref} className="detail-canvas" />}
       <div className="backdrop-grain" />
     </div>
   );

@@ -19,7 +19,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: "npm run dev",
+    command: '"'+process.execPath+'" node_modules/vite/bin/vite.js --host 127.0.0.1',
     url: "http://127.0.0.1:5173/globaltiers-website/",
     reuseExistingServer: !process.env.CI,
     timeout: 30000,

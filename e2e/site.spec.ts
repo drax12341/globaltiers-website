@@ -496,7 +496,7 @@ test("new surfaces remain accessible at mobile size and motion can be disabled",
   await page.keyboard.press("Escape");
   expect(
     await page
-      .locator(".hero h1")
+      .locator(".hero h2")
       .evaluate((el) => getComputedStyle(el).animationName),
   ).toBe("none");
 });
@@ -520,4 +520,28 @@ test("testing desk filters live queue counts by region", async ({ page }) => {
   await expect(page.locator(".queue-numbers b")).toHaveText(["2", "3"]);
   await page.getByRole("combobox", { name: "Queue region" }).selectOption("NA");
   await expect(page.locator(".queue-numbers b")).toHaveText(["1", "5"]);
+});
+
+for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:780}]) {
+  test('rankings are the landing content at '+viewport.width+'px', async ({page}) => {
+    await page.setViewportSize(viewport); await feed(page,true); await page.goto('./');
+    const first = page.locator('.player-row').first(); await expect(first).toBeVisible();
+    const box = await first.boundingBox(); expect(box!.y).toBeGreaterThan(0); expect(box!.y+box!.height).toBeLessThan(viewport.height);
+    expect(await page.evaluate(()=>scrollY)).toBe(0);
+    expect(await page.locator('main > :first-child').getAttribute('id')).toBe('rankings');
+  });
+}
+test('saved leaderboard views persist, restore filters and can be removed',async({page})=>{
+  await feed(page,true); await page.goto('./');
+  await page.getByRole('tab',{name:'Sword',exact:true}).click();
+  await page.getByRole('button',{name:'EU',exact:true}).click();
+  await page.getByRole('button',{name:'Save this view',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Sword / EU',exact:true})).toBeVisible();
+  await page.reload();
+  await page.getByRole('tab',{name:'Overall',exact:true}).click();
+  await page.getByRole('button',{name:'Sword / EU',exact:true}).click();
+  await expect(page).toHaveURL(/mode=sword/);await expect(page).toHaveURL(/region=EU/);
+  await expect(page.locator('.player-row')).toHaveCount(1);
+  await page.getByRole('button',{name:'Delete saved view Sword / EU',exact:true}).click();
+  await page.reload();await expect(page.getByRole('button',{name:'Sword / EU',exact:true})).toHaveCount(0);
 });

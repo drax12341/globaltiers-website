@@ -1,0 +1,85 @@
+/* GlobalTiers / Atlas. Ocean glass, periwinkle light and geographic linework. */
+:root { --surface:#111d36; --surface-raised:#182943; --muted:#a9bad4; --soft:#d4e0f6; --violet:#b8c5ff; --cyan:#8eddec; --border:#a5bff128; background:#080f23; color:#f0f4ff; scroll-padding-top:24px; }
+body { background:transparent; }
+.ambient { background:linear-gradient(145deg,#101d3c 0%,#10172e 40%,#10132a 75%,#0a1427); }
+.ambient.scene-midnight { background:linear-gradient(150deg,#0b152d,#090f20 65%,#102136); }
+.ambient.scene-ember { background:linear-gradient(145deg,#2c1e35,#19162d 45%,#10223a); }
+.backdrop-light { inset:-25%; background:radial-gradient(ellipse at 12% 10%,#425bd75c,transparent 45%),radial-gradient(ellipse at 94% 30%,#7f54be42,transparent 45%),radial-gradient(ellipse at 30% 75%,#187c9e24,transparent 50%); }
+.backdrop-grid,.backdrop-rails,.detail-canvas,.backdrop-grain { display:none; }
+.light-plane { opacity:.38; filter:blur(70px); }
+.light-plane-cyan { background:linear-gradient(130deg,#4d77e7,#58d3e966); }
+.light-plane-gold { background:linear-gradient(130deg,#a476de99,#db91b333); }
+.light-plane-violet { background:linear-gradient(130deg,#6372e9aa,#9b72dc33); }
+.world-grid { position:absolute; width:min(940px,95vw); height:auto; top:-230px; right:-130px; color:#b5caff; opacity:.12; transform:rotate(-18deg); }
+.orbit-line { position:absolute; width:1500px; height:700px; right:-680px; top:-240px; border:1px solid #a6c4ff15; border-radius:50%; transform:rotate(-32deg); box-shadow:0 40px 0 #799bf008,0 80px 0 #799bf008; }
+.site-nav { max-width:1376px; margin:18px auto 0; height:68px; padding:0 24px; gap:36px; border:1px solid #afc7fb23; border-radius:18px; background:#111c33b8; box-shadow:0 12px 50px #03071b30,inset 0 1px #ffffff09; backdrop-filter:blur(24px); }
+.brand-mark { color:#b7caff; background:linear-gradient(145deg,#5978cb45,#a686e526); border-radius:13px; padding:3px; }
+.brand { letter-spacing:-.7px; }
+.site-nav nav > a,.site-nav nav > button { padding:23px 0; color:#b5c1dc; }
+.site-nav nav > *.active:after { background:#a6c7ff; width:22px; left:calc(50% - 11px); bottom:12px; box-shadow:0 0 20px #82a6fa55; }
+.nav-discord,.button.primary { background:linear-gradient(125deg,#d9e7ff,#b9c9ff); color:#142346; border:1px solid #e1eaffaa; box-shadow:0 4px 20px #6084f227,inset 0 1px #fff8; }
+.content-shell { max-width:1328px; padding-top:0; }
+.section-heading { padding-top:28px; margin-bottom:22px; align-items:center; }
+.section-heading h1 { margin:0 0 7px; font-size:clamp(28px,3.8vw,46px); line-height:1.15; letter-spacing:-1.8px; font-weight:800; }
+.section-heading p { color:#b2c2df; font-size:13px; }
+.section-caption,.heading-star { display:none; }
+.heading-tools { margin-top:0; }
+.world-summary { display:flex; gap:14px; align-items:center; color:#b1c2dd; font-size:11px; margin-top:12px; }
+.world-summary span { display:flex; gap:5px; align-items:center; }
+.world-summary b { color:#f0f5ff; }
+.mode-nav { gap:6px; padding:6px; margin-bottom:18px; border:1px solid #acbff327; border-radius:15px; background:linear-gradient(115deg,#2734537a,#18243d9c); box-shadow:inset 0 1px #ffffff07; }
+.mode-nav > button { min-width:100px; height:49px; flex:1; border:1px solid transparent; background:transparent; border-radius:10px; color:#b5c4dd; font-size:12px; padding:0 12px; gap:8px; transition:background .18s,border-color .18s; }
+.mode-nav > button[aria-selected="true"] { background:linear-gradient(140deg,#536b9a65,#b093ea26); border-color:#c4d5ff55; box-shadow:0 3px 14px #050c2440,inset 0 1px #e2eaff15; color:#fff; }
+.mode-nav > button i { display:none; }
+.mode-nav > button > span { background:transparent; }
+.mode-nav > button:hover { background:#c5d5ff12; }
+.leaderboard-layout { grid-template-columns:minmax(0,1fr) 278px; gap:20px; }
+.ranking-panel { background:linear-gradient(145deg,#14223ce8,#101b32f5 65%); border:1px solid #b0c9ff30; border-top-color:#c5d5ff4d; border-radius:16px; box-shadow:0 18px 60px #02071940,inset 0 1px #edf2ff08; }
+.ranking-toolbar { background:#bbd1ff04; padding:17px 19px; }
+.player-search input { font-size:13px; }
+.region-controls { background:#0b152b9c; }
+.ranking-tools { background:#101a3099; color:#b5c4de; gap:12px; padding:10px 18px; }
+.ranking-tools select,.queue-insight select,.planner-modes select { background:#1b2b47; color:#e4ecfc; border-color:#afc9f936; }
+.saved-views { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 18px; border-bottom:1px solid #a9c5f514; font-size:11px; color:#aebfdc; }
+.saved-views > span { display:flex; gap:6px; align-items:center; margin-right:4px; }
+.saved-view { display:flex; border:1px solid #a9c5f530; border-radius:6px; background:#c5d5ff09; }
+.saved-view button { padding:5px 7px; font-size:11px; }
+.saved-view button[aria-pressed="true"] { color:#d5e6ff; background:#a5c9ff13; }
+.save-view { display:flex; align-items:center; gap:4px; font-size:11px; color:#c7d7fa; padding:4px; }
+.table-header { background:#0c162b85; color:#a5b8d7; padding-top:12px; padding-bottom:12px; }
+.player-row { min-height:78px; border-color:#b1c9ff10; }
+.player-row:hover { background:#b9d1ff0b; }
+.player-identity b { color:#f0f4ff; }
+.player-identity img { border-radius:10px; box-shadow:0 3px 12px #0004; }
+.podium-1 { background:linear-gradient(100deg,#d5b16b17,#9cabff09 48%,transparent); }
+.podium-1:before { background:linear-gradient(#e9d29b,#a8925d); }
+.podium-2 { background:linear-gradient(100deg,#9bbff313,transparent 65%); }
+.podium-3 { background:linear-gradient(100deg,#b397d611,transparent 65%); }
+.row-actions button:hover,.row-actions button[aria-pressed="true"] { color:#c3d6ff; background:#a5c6ff18; }
+.empty-rankings { min-height:330px; padding:34px 22px 24px; background:radial-gradient(ellipse at 50% 25%,#526fb514,transparent 70%); }
+.empty-art { width:68px; height:68px; margin-bottom:20px; border-radius:20px; background:linear-gradient(145deg,#5f83cb2b,#8a6ac61b); border:1px solid #b1caff35; box-shadow:0 10px 40px #6283d015,inset 0 1px #ffffff10; }
+.empty-rankings h3 { font-size:21px; }
+.empty-rankings > p { color:#aebfdb; font-size:13px; }
+.empty-bottom { color:#9fb3d5; }
+.activity-panel,.challenge-panel,.mode-insights,.queue-insight { border:1px solid #abc8fa2b; background:linear-gradient(140deg,#2335559e,#18243da3); border-radius:14px; box-shadow:inset 0 1px #ffffff09,0 12px 40px #050b2018; }
+.rail-description,.activity-empty p,.challenge-panel p { color:#a8bad8; }
+.challenge-panel { background:radial-gradient(ellipse at 100% 0,#8277d542,transparent 65%),linear-gradient(140deg,#263a5bc9,#172640cc); }
+.challenge-panel h3 { color:#e4ecff; }
+.challenge-label,.rail-link { color:#c0cdef; }
+.activity-empty span { color:#a5b7d3; }
+.table-footer { background:#0c17277a; color:#9fb1ce; }
+.hero { min-height:350px; max-width:none; margin:52px 0 0; padding:34px 40px; border:1px solid #b5ceff26; border-radius:22px; background:radial-gradient(ellipse at 5% 40%,#526abb25,transparent 65%),linear-gradient(120deg,#1c2c487a,#21304a40); grid-template-columns:1fr 1fr; }
+.hero h2 { font-size:clamp(30px,4vw,48px); line-height:1.05; letter-spacing:-1.7px; margin:12px 0 16px; }
+.hero-content { padding:0; }
+.hero p { font-size:14px; color:#aebfdb; line-height:1.8; }
+.hero .arena-showcase { transform:scale(.8); transform-origin:center; }
+.hero .hero-details,.hero .scroll-cue,.hero-kicker { display:none; }
+.community-strip { background:linear-gradient(120deg,#283f635e,#51457d33); border-color:#b6caff2b; border-radius:16px; }
+.site-footer { border-color:#b2c9ff18; }
+dialog { background:linear-gradient(150deg,#1b2a46,#111b31); border-color:#b7c8f73b; box-shadow:0 40px 140px #010519a6; }
+@media(min-width:1450px) { .content-shell { max-width:1376px; } .site-nav { max-width:1424px; } }
+@media(max-width:1400px) { .site-nav { margin-inline:24px; } .content-shell { margin-inline:40px; } }
+@media(max-width:1100px) { .site-nav { gap:24px; } .site-nav nav { gap:20px; } .nav-actions { gap:10px; } .leaderboard-layout { grid-template-columns:minmax(0,1fr) 240px; gap:16px; } .mode-nav > button { min-width:96px; } .hero { padding:24px; } }
+@media(max-width:900px) { .leaderboard-layout { grid-template-columns:1fr; } .activity-rail { display:grid; grid-template-columns:1fr 1fr; } .site-nav { margin:12px 20px 0; } .content-shell { margin-inline:24px; } .hero { grid-template-columns:1fr; } .hero .arena-showcase { display:none; } .section-heading { padding-top:25px; } }
+@media(max-width:600px) { .site-nav { margin:10px 12px 0; padding:0 12px; height:62px; gap:12px; border-radius:13px; } .site-nav .brand { font-size:17px; } .brand-mark { width:31px; height:31px; } .site-nav nav { display:none; } .nav-actions { margin-left:auto; gap:7px; } .nav-discord { padding:9px; min-height:36px; } .content-shell { margin-inline:14px; } .section-heading { padding-top:22px; gap:12px; margin-bottom:16px; align-items:flex-start; } .section-heading h1 { font-size:30px; letter-spacing:-1px; } .section-heading p { font-size:12px; max-width:220px; line-height:1.6; } .world-summary { gap:10px; font-size:10px; margin-top:10px; } .world-summary svg { width:12px; } .heading-tools { padding-top:4px; gap:4px; } .sync-status { font-size:0; gap:0; } .sync-status > span { width:7px; height:7px; } .heading-tools .icon-button { width:28px; height:28px; } .mode-nav { border-radius:12px; gap:4px; padding:4px; margin-bottom:12px; } .mode-nav > button { min-width:93px; height:45px; font-size:11px; padding:0 9px; } .mode-icon { width:25px; height:25px; } .ranking-panel { border-radius:13px; } .ranking-toolbar { padding:12px; gap:10px; } .ranking-tools { padding:9px 12px; gap:9px; flex-wrap:wrap; } .saved-views { padding:8px 12px; gap:6px; font-size:10px; } .saved-views > span { font-size:10px; } .empty-rankings { min-height:310px; padding:30px 16px 20px; } .empty-rankings h3 { font-size:18px; } .empty-rankings > p { font-size:12px; } .empty-bottom { margin-top:22px; font-size:9px; } .activity-rail { grid-template-columns:1fr; } .hero { margin-top:32px; padding:25px; min-height:250px; } .hero h2 { font-size:36px; } .world-grid { top:-90px; right:-140px; width:650px; opacity:.09; } }
+@media(prefers-reduced-motion:reduce) { .world-grid,.light-plane { animation:none !important; } }
