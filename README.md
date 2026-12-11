@@ -8,6 +8,8 @@ A Minecraft PvP leaderboard built for GitHub Pages, with a live Discord tier fee
 
 ## Features
 
+- Supplied GlobalTiers artwork is used unchanged in the navigation, footer, community strip, framed arena showcase, favicon and link-preview metadata. Rounded frames and restrained gold/crystal accents integrate it with the interface; the animated Earth remains drawn in code.
+
 - Rankings are the landing content, above the fold at desktop and small-phone sizes. The optional arena showcase sits below the board.
 - A rotating orthographic Earth with real Natural Earth coastlines, ocean shading and atmospheric rim lighting. Hovering over the visible globe gently enlarges it. All geography is locally hosted public-domain vector data; no generated images or runtime map service.
 - The globe draws at a bounded 25 frames per second with capped pixel density, and pauses in hidden tabs, outside the viewport, in calm/off mode and for reduced-motion preferences.

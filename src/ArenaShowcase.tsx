@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
-import { Mark, ModeIcon } from "./ModeIcon";
+import { ModeIcon } from "./ModeIcon";
+import { BrandLogo } from "./BrandLogo";
 import { MODES, type Mode } from "./model";
 
 export function ArenaShowcase({ mode, onMode }: { mode: Mode; onMode: (mode: Mode) => void }) {
@@ -14,7 +15,7 @@ export function ArenaShowcase({ mode, onMode }: { mode: Mode; onMode: (mode: Mod
           <div className="crest-frame crest-frame-back" />
           <div className="crest-frame crest-frame-middle" />
           <div className="crest-frame crest-frame-front">
-            <div className="crest-inlay"><Mark /></div>
+            <div className="crest-inlay"><BrandLogo /></div>
             <span className="crest-engraving">GT</span>
           </div>
           <div className="crest-light crest-light-one" />

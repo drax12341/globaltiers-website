@@ -1,0 +1,31 @@
+/* Supplied GlobalTiers artwork. Gold edging, crystal light and diamond-blue glass. */
+.brand-art { display:block; object-fit:contain; aspect-ratio:1; border-radius:16%; flex-shrink:0; }
+.site-nav .brand-mark { width:46px; height:46px; padding:2px; border-radius:13px; border:1px solid #dabc765e; background:linear-gradient(145deg,#eacb8d44,#b46ed22a 55%,#76d7d52b); box-shadow:0 3px 14px #02091655,inset 0 1px #fff3; }
+.site-nav .brand-mark .brand-art { width:40px; height:40px; }
+.brand:hover .brand-mark { transform:scale(1.055); box-shadow:0 0 22px #d2a96e20,0 0 35px #ae78e112; }
+.site-nav { border-top-color:#dac28b3a; background:linear-gradient(110deg,#242536e8,#111e32ed 55%,#18313bdf); }
+.site-nav nav > *.active:after { background:linear-gradient(90deg,#d9bc7f,#c7a6df); box-shadow:0 0 14px #dfba762e; }
+.site-footer .brand > .brand-art { width:40px; height:40px; border:1px solid #e8c67e42; padding:1px; box-shadow:0 4px 16px #020a2355; }
+.community-symbol { width:72px; height:72px; border-radius:18px; padding:3px; border:1px solid #e5bf7d55; background:linear-gradient(135deg,#dcba7135,#b06bd523,#79ced12a); box-shadow:0 8px 26px #050b2855; }
+.community-symbol .brand-art { width:64px; height:64px; }
+.community-strip { background:radial-gradient(ellipse at 5% 50%,#c0975b10,transparent 58%),linear-gradient(110deg,#22344880,#32294450); border-top-color:#dfc18d40; }
+.crest-assembly { width:236px; height:236px; z-index:1; }
+.crest-frame-front { transform:rotate(0); background:linear-gradient(135deg,#f3d9a8,#a28056 22%,#44384d 50%,#92b3bd 78%,#e0c591); border-color:#efcf9780; }
+.crest-frame-back { transform:translate(24px,24px); background:linear-gradient(130deg,#a18a77,#3c3048 40%,#142e3e); }
+.crest-frame-middle { transform:translate(12px,12px); background:linear-gradient(130deg,#c2a2a3,#51405f 40%,#254554); }
+.crest-inlay { inset:10px; background:linear-gradient(135deg,#30223e,#182c3f); border-radius:23px; overflow:hidden; box-shadow:inset 0 0 0 1px #e3c28a4d,0 0 22px #be78d222; }
+.crest-inlay > .brand-art { position:absolute; inset:0; width:100%; height:100%; max-width:none; transform:none; border-radius:0; }
+.crest-inlay:before { display:none; }
+.crest-engraving { display:none; }
+.crest-light { background:#fff0d3; box-shadow:0 0 14px #e7c48672; }
+.arena-art:before { background:radial-gradient(ellipse,#c284c61a,#7cb9cf09 45%,transparent 72%); }
+.arena-plinth { bottom:38px; z-index:0; border-top-color:#d6b98166; }
+.light-plane-gold { background:linear-gradient(130deg,#b984462a,#815ca51c,transparent); }
+.button.primary,.nav-discord { background:linear-gradient(115deg,#ece0bc,#c1d9e8 80%); border-color:#f5e3b58c; }
+.button.primary:hover,.nav-discord:hover { background:linear-gradient(115deg,#fff1ce,#d6edfa 80%); }
+@media(max-width:600px) {
+  .site-nav .brand-mark { width:39px; height:39px; padding:2px; }
+  .site-nav .brand-mark .brand-art { width:33px; height:33px; }
+  .community-symbol { width:58px; height:58px; padding:2px; }
+  .community-symbol .brand-art { width:52px; height:52px; }
+}

@@ -39,7 +39,7 @@ import {
   type Mode,
   type Player,
 } from "./model";
-import { ModeIcon, Mark } from "./ModeIcon";
+import { ModeIcon } from "./ModeIcon";
 import { Scene, type Effects } from "./Scene";
 import {
   Avatar,
@@ -56,6 +56,7 @@ import {
   CommunityInsights,
   ScrollTools,
 } from "./CompetitiveTools";
+import { BrandLogo } from "./BrandLogo";
 import { useFeed } from "./useFeed";
 import { ModeTabs } from "./ModeTabs";
 import { RecentPlayers } from "./RecentPlayers";
@@ -296,7 +297,7 @@ export default function App() {
       <header className="site-nav">
         <a className="brand" href="#top" aria-label="GlobalTiers home">
           <span className="brand-mark">
-            <Mark />
+            <BrandLogo priority />
           </span>
           <span>
             Global<span className="brand-weight">Tiers</span>
@@ -381,7 +382,7 @@ export default function App() {
                     ? "Minecraft PvP. One global playing field."
                     : "A place for every tier. A challenge at every level."}
               </p>
-              <div className="world-summary"><span><Users size={13} /><b>{players.length}</b> players</span><span><Globe2 size={13} /> NA & EU</span><span><ShieldCheck size={13} /> Verified tiers</span></div>
+              <div className="world-summary"><span><Users size={13} /><b>{players.length}</b> {players.length === 1 ? "player" : "players"}</span><span><Globe2 size={13} /> NA & EU</span><span><ShieldCheck size={13} /> Verified tiers</span></div>
             </div>
             <div className="heading-tools">
               <button className="focus-toggle" aria-label="Focus rankings" aria-pressed={focus} onClick={()=>setFocus(v=>!v)}><Maximize2 size={15}/><span>{focus?"Exit focus":"Focus"}</span></button>
@@ -924,7 +925,7 @@ export default function App() {
           />
           <section className="community-strip" aria-label="Community">
             <div className="community-symbol">
-              <Mark />
+              <BrandLogo />
             </div>
             <div>
               <h2>A good rival makes you better.</h2>
@@ -945,7 +946,7 @@ export default function App() {
       <footer className="site-footer">
         <div>
           <a href="#top" className="brand">
-            <Mark />
+            <BrandLogo />
             <span>GlobalTiers</span>
           </a>
           <p>Built for the fight. Ranked by the community.</p>

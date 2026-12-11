@@ -578,3 +578,12 @@ test('gamemode tabs support arrow keys and their highlight follows the selected 
   await expect.poll(()=>page.locator('.mode-indicator').evaluate(el=>getComputedStyle(el).transform)).not.toBe(before);
   await page.keyboard.press('Home');await expect(page.getByRole('tab',{name:'Overall',exact:true})).toHaveAttribute('aria-selected','true');
 });
+
+test('supplied GlobalTiers branding loads in navigation and the full-art showcase',async({page})=>{
+  await feed(page);await page.goto('./');
+  const logo=page.locator('.site-nav .brand-art');await expect(logo).toBeVisible();await expect(logo).toHaveAttribute('src','/globaltiers-website/brand/globaltiers.webp');
+  await expect.poll(()=>logo.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1024)).toBe(true);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/globaltiers-website/brand/globaltiers.webp');
+  const art=page.locator('.crest-inlay .brand-art');await art.scrollIntoViewIfNeeded();await expect.poll(()=>art.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1024)).toBe(true);
+  await expect(art).toHaveCSS('object-fit','contain');
+});

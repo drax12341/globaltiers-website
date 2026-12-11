@@ -13,6 +13,7 @@ try{
   const response=await page.goto(target,{waitUntil:'domcontentloaded'});expect(response.status()).toBe(200);
   await expect(page.locator('.sync-status')).toHaveText('Discord synced',{timeout:20000});
   await expect(page.getByRole('heading',{name:'Global leaderboard',exact:true})).toBeVisible();expect(await page.locator('#rankings').evaluate(el=>el.getBoundingClientRect().top)).toBeLessThan(150);await expect(page.locator('.earth-canvas')).toHaveAttribute('data-ready','true');await expect(page.locator('.earth-canvas')).toHaveAttribute('data-running','true');await page.evaluate(()=>document.fonts.ready);
+  await expect(page.locator('.site-nav .brand-art')).toHaveAttribute('src','/globaltiers-website/brand/globaltiers.webp');expect(await page.locator('.site-nav .brand-art').evaluate(el=>el.complete&&el.naturalWidth===1024)).toBe(true);await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/globaltiers-website/brand/globaltiers.webp');
   await page.screenshot({path:'artifacts/live-desktop.png',fullPage:true});
   const initialMetrics=await page.evaluate(()=>({vitals:window.__gtMetrics,animations:document.getAnimations().filter(a=>a.playState==='running').length,assets:performance.getEntriesByType('resource').map(e=>({name:e.name,bytes:e.transferSize})),overflow:document.documentElement.scrollWidth>innerWidth}));
   expect(initialMetrics.overflow).toBe(false);
