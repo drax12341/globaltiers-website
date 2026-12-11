@@ -545,3 +545,36 @@ test('saved leaderboard views persist, restore filters and can be removed',async
   await page.getByRole('button',{name:'Delete saved view Sword / EU',exact:true}).click();
   await page.reload();await expect(page.getByRole('button',{name:'Sword / EU',exact:true})).toHaveCount(0);
 });
+
+test('earth rotates, responds to pointer proximity and stops for reduced motion',async({page})=>{
+  await feed(page); await page.goto('./');
+  const canvas=page.locator('.earth-canvas'); await expect(canvas).toHaveAttribute('data-ready','true');await expect(canvas).toHaveAttribute('data-running','true');
+  const initial=await canvas.evaluate((el:HTMLCanvasElement)=>el.toDataURL());await page.waitForTimeout(500);expect(await canvas.evaluate((el:HTMLCanvasElement)=>el.toDataURL())).not.toBe(initial);
+  const point=await page.locator('.earth-wrap').evaluate(el=>{const r=el.getBoundingClientRect();for(let y=105;y<210;y+=15)for(let x=Math.max(0,r.left+100);x<innerWidth-30;x+=30){if(Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)<r.width*.4&&!document.elementFromPoint(x,y)?.closest('button,a,input,select,dialog,.site-nav'))return{x,y};}throw Error('No visible globe hover area');});
+  await page.mouse.move(point.x,point.y);await expect(page.locator('.earth-wrap')).toHaveAttribute('data-hovered','true');
+  await expect.poll(()=>page.locator('.earth-sphere').evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a)).toBeGreaterThan(1.02);
+  await page.emulateMedia({reducedMotion:'reduce'});await expect(canvas).toHaveAttribute('data-running','false');
+  const paused=await canvas.evaluate((el:HTMLCanvasElement)=>el.toDataURL());await page.waitForTimeout(300);expect(await canvas.evaluate((el:HTMLCanvasElement)=>el.toDataURL())).toBe(paused);
+  await expect(page.locator('.earth-sphere')).toHaveCSS('transform','none');
+});
+test('rank lookup opens a profile with Enter and recent profiles survive reload',async({page})=>{
+  await feed(page,true);await page.goto('./');
+  const search=page.getByRole('searchbox',{name:'Search Minecraft players'});await search.fill('#2');
+  await expect(page.locator('.player-row')).toHaveCount(1);await expect(page.locator('.player-identity')).toContainText('CobaltTest');
+  await search.press('Enter');await expect(page.getByRole('dialog',{name:'CobaltTest player profile'})).toBeVisible();await page.keyboard.press('Escape');
+  await page.reload();await page.getByRole('button',{name:'Reopen CobaltTest profile',exact:true}).click();await expect(page.getByRole('dialog',{name:'CobaltTest player profile'})).toBeVisible();await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Clear recent profiles',exact:true}).click();await page.reload();await expect(page.getByRole('button',{name:'Reopen CobaltTest profile',exact:true})).toHaveCount(0);
+});
+test('focus mode and compact density persist without changing the ranking data',async({page})=>{
+  await feed(page,true);await page.goto('./');await page.getByRole('button',{name:'Focus rankings',exact:true}).click();await expect(page.locator('.activity-rail')).not.toBeVisible();
+  await page.getByRole('button',{name:'Compact',exact:true}).click();await page.reload();
+  await expect(page.getByRole('button',{name:'Focus rankings',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.locator('html')).toHaveAttribute('data-density','compact');await expect(page.locator('.player-row')).toHaveCount(2);
+  await page.getByRole('button',{name:'Focus rankings',exact:true}).click();await expect(page.locator('.activity-rail')).toBeVisible();
+});
+test('gamemode tabs support arrow keys and their highlight follows the selected tab',async({page})=>{
+  await feed(page,true);await page.goto('./');await page.getByRole('tab',{name:'Sword',exact:true}).click();
+  const before=await page.locator('.mode-indicator').evaluate(el=>getComputedStyle(el).transform);
+  await page.keyboard.press('ArrowRight');await expect(page.getByRole('tab',{name:'Axe',exact:true})).toBeFocused();await expect(page).toHaveURL(/mode=axe/);
+  await expect.poll(()=>page.locator('.mode-indicator').evaluate(el=>getComputedStyle(el).transform)).not.toBe(before);
+  await page.keyboard.press('Home');await expect(page.getByRole('tab',{name:'Overall',exact:true})).toHaveAttribute('aria-selected','true');
+});

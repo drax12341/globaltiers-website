@@ -24,6 +24,7 @@ import {
   WifiOff,
   BookOpen,
   Globe2,
+  Maximize2,
 } from "lucide-react";
 import {
   MODES,
@@ -56,6 +57,8 @@ import {
   ScrollTools,
 } from "./CompetitiveTools";
 import { useFeed } from "./useFeed";
+import { ModeTabs } from "./ModeTabs";
+import { RecentPlayers } from "./RecentPlayers";
 import { SavedViews } from "./SavedViews";
 import { ArenaShowcase } from "./ArenaShowcase";
 function stored<T>(key: string, fallback: T): T {
@@ -86,6 +89,13 @@ export default function App() {
         )
       : [];
   });
+  const [recent, setRecent] = useState<string[]>(() => {
+    const value=stored<unknown>('gt.recent',[]);
+    return Array.isArray(value)?value.filter((v):v is string=>typeof v==='string'&&/^[a-f0-9]{32}$/i.test(v)).slice(0,5):[];
+  });
+  const [focus, setFocus] = useState(() => stored<boolean>('gt.focus',false)===true);
+  useEffect(()=>saveLocal('gt.recent',recent),[recent]);
+  useEffect(()=>saveLocal('gt.focus',focus),[focus]);
   const [effects, setEffectsState] = useState<Effects>(() => {
     const v = stored<string>("gt.effects", "");
     return ["full", "calm", "off"].includes(v)
@@ -127,6 +137,10 @@ export default function App() {
     (p) =>
       p.uuid === profile || p.name.toLowerCase() === profile?.toLowerCase(),
   );
+  const viewedUuid = activePlayer?.uuid;
+  useEffect(() => {
+    if (viewedUuid) setRecent(current => current[0] === viewedUuid ? current : [viewedUuid, ...current.filter(id => id !== viewedUuid)].slice(0, 5));
+  }, [viewedUuid]);
   const notify = useCallback((message: string) => {
     setToast(message);
     if (toastTimer.current) clearTimeout(toastTimer.current);
@@ -345,7 +359,7 @@ export default function App() {
         </div>
       </header>
       <main id="top">
-        <div className="content-shell" id="rankings">
+        <div className={`content-shell ${focus ? "rank-focus" : ""}`} id="rankings">
           <div className="section-heading">
             <div>
               <div className="section-caption">
@@ -370,6 +384,7 @@ export default function App() {
               <div className="world-summary"><span><Users size={13} /><b>{players.length}</b> players</span><span><Globe2 size={13} /> NA & EU</span><span><ShieldCheck size={13} /> Verified tiers</span></div>
             </div>
             <div className="heading-tools">
+              <button className="focus-toggle" aria-label="Focus rankings" aria-pressed={focus} onClick={()=>setFocus(v=>!v)}><Maximize2 size={15}/><span>{focus?"Exit focus":"Focus"}</span></button>
               <span
                 className={`sync-status ${error ? "offline" : loading ? "connecting" : ""}`}
                 title={
@@ -391,23 +406,7 @@ export default function App() {
               </button>
             </div>
           </div>
-          <div className="mode-nav" role="tablist" aria-label="Ranked gamemode">
-            {MODES.map((m) => (
-              <button
-                key={m.id}
-                role="tab"
-                aria-selected={filters.mode === m.id}
-                onClick={() => changeMode(m.id)}
-                style={{ "--mode-color": m.color } as React.CSSProperties}
-              >
-                <span>
-                  <ModeIcon mode={m.id} />
-                </span>
-                {m.name}
-                {filters.mode === m.id && <i />}
-              </button>
-            ))}
-          </div>
+          <ModeTabs mode={filters.mode} onMode={changeMode} />
           <div className="leaderboard-layout">
             <section className="ranking-panel" aria-label="Player rankings">
               <div className="ranking-toolbar">
@@ -418,8 +417,9 @@ export default function App() {
                     type="search"
                     value={filters.query}
                     onChange={(e) => update({ query: e.target.value })}
-                    placeholder="Find a player…"
+                    placeholder="Find a player or #rank…"
                     aria-label="Search Minecraft players"
+                    onKeyDown={event=>{if(event.key==="Enter"&&results.length){event.preventDefault();openPlayer(results[0]);}else if(event.key==="Escape"&&filters.query){event.preventDefault();update({query:""});}}}
                     maxLength={32}
                   />
                   <kbd>/</kbd>
@@ -851,27 +851,7 @@ export default function App() {
                   How tiers are earned <ArrowUpRight size={15} />
                 </button>
               </div>
-              <div className="challenge-panel">
-                <div className="challenge-constellation" aria-hidden="true">
-                  <Mark />
-                  <i />
-                  <i />
-                </div>
-                <span className="challenge-label">Your next chapter</span>
-                <h3>
-                  You belong
-                  <br />
-                  in the arena.
-                </h3>
-                <p>
-                  Pick your gamemode.
-                  <br />
-                  Let your gameplay do the talking.
-                </p>
-                <a href={DISCORD} target="_blank" rel="noreferrer">
-                  Get tested on Discord <ArrowUpRight size={16} />
-                </a>
-              </div>
+              <RecentPlayers players={recent.map(id=>players.find(p=>p.uuid===id)).filter((p):p is Player=>!!p)} onOpen={openPlayer} onClear={()=>setRecent([])} onSearch={()=>{search.current?.focus();scrollRanks();}} />
             </aside>
           </div>
           <div className="below-board">

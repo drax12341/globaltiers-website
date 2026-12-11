@@ -4,6 +4,7 @@ import App from "./App";
 import "./styles.css";
 import "./arena.css";
 import "./globe.css";
+import "./motion.css";
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

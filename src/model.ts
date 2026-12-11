@@ -93,8 +93,10 @@ export function ranked(
     .filter(
       (p) =>
         (filters.region === "all" || p.region === filters.region) &&
-        (!filters.query ||
-          p.name.toLowerCase().includes(filters.query.trim().toLowerCase())) &&
+        (!filters.query.trim() ||
+          (/^#\d+$/.test(filters.query.trim())
+            ? p.rank === Number(filters.query.trim().slice(1))
+            : p.name.toLowerCase().includes(filters.query.trim().toLowerCase()))) &&
         (!filters.watchlist || saved.includes(p.uuid)) &&
         (filters.tier === "all" ||
           (filters.mode === "overall"

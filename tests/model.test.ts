@@ -30,6 +30,12 @@ test("overall scores sum current tiers, never peaks", () => {
   assert.equal(points(alice, "sword"), 10);
   assert.equal(points(alice, "uhc"), 0);
 });
+
+test("rank search uses the published mode rank and still respects region filters", () => {
+  assert.equal(ranked([alice,bob],{...DEFAULT_FILTERS,query:'#2'})[0]?.name,'AlicePvP');
+  assert.equal(ranked([alice,bob],{...DEFAULT_FILTERS,query:' #2 ',region:'NA'}).length,0);
+  assert.equal(ranked([alice,bob],{...DEFAULT_FILTERS,query:'#999'}).length,0);
+});
 test("rank filters preserve global position and combine region, search and watchlist", () => {
   const result = ranked(
     [alice, bob],

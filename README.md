@@ -9,8 +9,11 @@ A Minecraft PvP leaderboard built for GitHub Pages, with a live Discord tier fee
 ## Features
 
 - Rankings are the landing content, above the fold at desktop and small-phone sizes. The optional arena showcase sits below the board.
-- Atlas identity: ocean-blue/periwinkle gradients, translucent layered surfaces, geographic linework and a globe mark drawn entirely with CSS and SVG.
-- Slow animated lighting, pointer-responsive arena art, reduced-motion support and full/calm/off settings. The background no longer runs a canvas animation loop.
+- A rotating orthographic Earth with real Natural Earth coastlines, ocean shading and atmospheric rim lighting. Hovering over the visible globe gently enlarges it. All geography is locally hosted public-domain vector data; no generated images or runtime map service.
+- The globe draws at a bounded 25 frames per second with capped pixel density, and pauses in hidden tabs, outside the viewport, in calm/off mode and for reduced-motion preferences.
+- A sliding gamemode indicator with arrow-key/Home/End navigation; responsive player avatars, watchlist confirmation rings, result-arrival highlights, smooth profile dialogs and tier interactions. Motion responds to user actions rather than continuously animating every surface.
+- Search by Minecraft name or `#rank`; Enter opens the first matching profile and Escape clears the query. Rank lookup respects the selected mode and region.
+- Five recent player profiles are kept on this device, with a clear-history control. Focus mode expands the board and hides secondary surfaces. Focus mode and row density persist between visits.
 - Up to five device-local saved filter views, including gamemode, region, tier, search, watchlist and sorting. Restore or delete them without changing published rankings.
 - Overall rankings and eight gamemodes, tier-board/list views, search, region and tier filters, rank/name/recent sorting and shareable URL state.
 - Filtered CSV downloads, compact ranking rows, gamemode participation bars and regional testing queue counts.

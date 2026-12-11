@@ -36,7 +36,13 @@ export function RankingTools({
   results: (Player & { rank: number; points: number })[];
   notify: (message: string) => void;
 }) {
-  const [compact, setCompact] = useState(false);
+  const [compact, setCompact] = useState(() => {
+    try { return localStorage.getItem('gt.density') === 'compact'; } catch { return false; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.density = compact ? 'compact' : 'comfortable';
+    try { localStorage.setItem('gt.density', compact ? 'compact' : 'comfortable'); } catch { /* Optional display preference. */ }
+  }, [compact]);
   const download = () => {
     const url = URL.createObjectURL(
       new Blob(["\uFEFF" + rankingCsv(results)], {
@@ -83,9 +89,6 @@ export function RankingTools({
         aria-pressed={compact}
         onClick={() => {
           setCompact(!compact);
-          document.documentElement.dataset.density = compact
-            ? "comfortable"
-            : "compact";
         }}
       >
         Compact
