@@ -2,13 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Search,
   ArrowUpRight,
-  ArrowDown,
-  ExternalLink,
-  Trophy,
   Star,
   GitCompareArrows,
-  SlidersHorizontal,
-  Command,
   ChevronLeft,
   ChevronRight,
   RefreshCw,
@@ -22,7 +17,6 @@ import {
   Users,
   Sparkles,
   WifiOff,
-  BookOpen,
   Globe2,
   Maximize2,
 } from "lucide-react";
@@ -33,8 +27,6 @@ import {
   readFilters,
   filterSearch,
   relativeTime,
-  points,
-  combatTitle,
   type Filters,
   type Mode,
   type Player,
@@ -61,7 +53,9 @@ import { useFeed } from "./useFeed";
 import { ModeTabs } from "./ModeTabs";
 import { RecentPlayers } from "./RecentPlayers";
 import { SavedViews } from "./SavedViews";
-import { ArenaShowcase } from "./ArenaShowcase";
+import { ArenaStage } from "./ArenaStage";
+import { RankingRows } from "./RankingRows";
+import { EarthGlobe } from "./EarthGlobe";
 function stored<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -91,12 +85,21 @@ export default function App() {
       : [];
   });
   const [recent, setRecent] = useState<string[]>(() => {
-    const value=stored<unknown>('gt.recent',[]);
-    return Array.isArray(value)?value.filter((v):v is string=>typeof v==='string'&&/^[a-f0-9]{32}$/i.test(v)).slice(0,5):[];
+    const value = stored<unknown>("gt.recent", []);
+    return Array.isArray(value)
+      ? value
+          .filter(
+            (v): v is string =>
+              typeof v === "string" && /^[a-f0-9]{32}$/i.test(v),
+          )
+          .slice(0, 5)
+      : [];
   });
-  const [focus, setFocus] = useState(() => stored<boolean>('gt.focus',false)===true);
-  useEffect(()=>saveLocal('gt.recent',recent),[recent]);
-  useEffect(()=>saveLocal('gt.focus',focus),[focus]);
+  const [focus, setFocus] = useState(
+    () => stored<boolean>("gt.focus", false) === true,
+  );
+  useEffect(() => saveLocal("gt.recent", recent), [recent]);
+  useEffect(() => saveLocal("gt.focus", focus), [focus]);
   const [effects, setEffectsState] = useState<Effects>(() => {
     const v = stored<string>("gt.effects", "");
     return ["full", "calm", "off"].includes(v)
@@ -122,6 +125,24 @@ export default function App() {
     [toast, setToast] = useState(""),
     [page, setPage] = useState(1),
     [layout, setLayout] = useState<"list" | "board">("list");
+  const motionBlocked =
+    profile !== null || compareOpen || guideOpen || settingsOpen || commandOpen;
+  useEffect(() => {
+    if (effects !== "full" || motionBlocked) return;
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+    void import("./motion")
+      .then(({ mountMotion }) => {
+        if (!disposed) cleanup = mountMotion(document.getElementById("root")!);
+      })
+      .catch(() => {
+        /* Optional motion never blocks rankings. */
+      });
+    return () => {
+      disposed = true;
+      cleanup?.();
+    };
+  }, [effects, motionBlocked]);
   const search = useRef<HTMLInputElement>(null),
     toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const players = data?.players || [],
@@ -140,7 +161,15 @@ export default function App() {
   );
   const viewedUuid = activePlayer?.uuid;
   useEffect(() => {
-    if (viewedUuid) setRecent(current => current[0] === viewedUuid ? current : [viewedUuid, ...current.filter(id => id !== viewedUuid)].slice(0, 5));
+    if (viewedUuid)
+      setRecent((current) =>
+        current[0] === viewedUuid
+          ? current
+          : [viewedUuid, ...current.filter((id) => id !== viewedUuid)].slice(
+              0,
+              5,
+            ),
+      );
   }, [viewedUuid]);
   const notify = useCallback((message: string) => {
     setToast(message);
@@ -178,7 +207,11 @@ export default function App() {
         e.preventDefault();
         search.current?.focus();
         document.getElementById("rankings")?.scrollIntoView({
-          behavior: effects === "full" ? "smooth" : "instant",
+          behavior:
+            effects === "full" &&
+            !matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "smooth"
+              : "instant",
           block: "start",
         });
       }
@@ -192,31 +225,6 @@ export default function App() {
   }, [effects]);
   useEffect(() => saveLocal("gt.scene", scene), [scene]);
   useEffect(() => saveLocal("gt.watchlist", saved), [saved]);
-  useEffect(() => {
-    if (effects !== "full") return;
-    let raf = 0;
-    const pointer = (e: PointerEvent) => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty(
-          "--pointer-x",
-          String((e.clientX / innerWidth - 0.5) * 2),
-        );
-        document.documentElement.style.setProperty(
-          "--pointer-y",
-          String((e.clientY / innerHeight - 0.5) * 2),
-        );
-        raf = 0;
-      });
-    };
-    addEventListener("pointermove", pointer, { passive: true });
-    return () => {
-      removeEventListener("pointermove", pointer);
-      cancelAnimationFrame(raf);
-      document.documentElement.style.setProperty("--pointer-x", "0");
-      document.documentElement.style.setProperty("--pointer-y", "0");
-    };
-  }, [effects]);
   const update = (patch: Partial<Filters>) => {
     const next = { ...filters, ...patch };
     setFilters(next);
@@ -273,9 +281,13 @@ export default function App() {
     }
   };
   const scrollRanks = () =>
-    document
-      .getElementById("rankings")
-      ?.scrollIntoView({ behavior: effects === "full" ? "smooth" : "instant" });
+    document.getElementById("rankings")?.scrollIntoView({
+      behavior:
+        effects === "full" &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "smooth"
+          : "instant",
+    });
   const reset = () => update(DEFAULT_FILTERS);
   const comparedPlayers = compare
     .map((id) => players.find((p) => p.uuid === id))
@@ -360,12 +372,15 @@ export default function App() {
         </div>
       </header>
       <main id="top">
-        <div className={`content-shell ${focus ? "rank-focus" : ""}`} id="rankings">
+        <div
+          className={`content-shell ${focus ? "rank-focus" : ""}`}
+          id="rankings"
+        >
           <div className="section-heading">
             <div>
               <div className="section-caption">
                 <span className="caption-line" />
-                Find your next rival
+                THE COMPETITIVE INDEX
               </div>
               <h1>
                 {filters.watchlist
@@ -373,7 +388,6 @@ export default function App() {
                   : filters.mode === "overall"
                     ? "Global leaderboard"
                     : mode.name + " rankings"}
-                <span className="heading-star">✦</span>
               </h1>
               <p>
                 {filters.watchlist
@@ -382,10 +396,30 @@ export default function App() {
                     ? "Minecraft PvP. One global playing field."
                     : "A place for every tier. A challenge at every level."}
               </p>
-              <div className="world-summary"><span><Users size={13} /><b>{players.length}</b> {players.length === 1 ? "player" : "players"}</span><span><Globe2 size={13} /> NA & EU</span><span><ShieldCheck size={13} /> Verified tiers</span></div>
+              <div className="world-summary">
+                <span>
+                  <Users size={13} />
+                  <b>{data ? players.length : "--"}</b>{" "}
+                  {players.length === 1 ? "player" : "players"}
+                </span>
+                <span>
+                  <Globe2 size={13} /> NA & EU
+                </span>
+                <span>
+                  <ShieldCheck size={13} /> Verified tiers
+                </span>
+              </div>
             </div>
             <div className="heading-tools">
-              <button className="focus-toggle" aria-label="Focus rankings" aria-pressed={focus} onClick={()=>setFocus(v=>!v)}><Maximize2 size={15}/><span>{focus?"Exit focus":"Focus"}</span></button>
+              <button
+                className="focus-toggle"
+                aria-label="Focus rankings"
+                aria-pressed={focus}
+                onClick={() => setFocus((v) => !v)}
+              >
+                <Maximize2 size={15} />
+                <span>{focus ? "Exit focus" : "Focus"}</span>
+              </button>
               <span
                 className={`sync-status ${error ? "offline" : loading ? "connecting" : ""}`}
                 title={
@@ -420,7 +454,15 @@ export default function App() {
                     onChange={(e) => update({ query: e.target.value })}
                     placeholder="Find a player or #rank…"
                     aria-label="Search Minecraft players"
-                    onKeyDown={event=>{if(event.key==="Enter"&&results.length){event.preventDefault();openPlayer(results[0]);}else if(event.key==="Escape"&&filters.query){event.preventDefault();update({query:""});}}}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" && results.length) {
+                        event.preventDefault();
+                        openPlayer(results[0]);
+                      } else if (event.key === "Escape" && filters.query) {
+                        event.preventDefault();
+                        update({ query: "" });
+                      }
+                    }}
                     maxLength={32}
                   />
                   <kbd>/</kbd>
@@ -602,84 +644,17 @@ export default function App() {
                       <p>Connecting to the arena…</p>
                     </div>
                   ) : visible.length ? (
-                    <div
-                      className="ranking-rows"
-                      key={`${filters.mode}:${filters.tier}:${filters.sort}`}
-                    >
-                      {visible.map((p) => (
-                        <div
-                          className={`player-row ${p.rank <= 3 ? "podium-row podium-" + p.rank : ""}`}
-                          key={p.uuid}
-                        >
-                          <span className="rank-number">
-                            {p.rank <= 3 ? <Trophy size={17} /> : null}
-                            {p.rank}
-                          </span>
-                          <button
-                            className="player-identity"
-                            onClick={() => openPlayer(p)}
-                          >
-                            <Avatar player={p} />
-                            <span>
-                              <b>{p.name}</b>
-                              <small>{combatTitle(points(p))}</small>
-                            </span>
-                          </button>
-                          <span className={`region region-${p.region}`}>
-                            {p.region}
-                          </span>
-                          <div className="row-tiers">
-                            {filters.mode === "overall" ? (
-                              MODES.slice(1).map((m) => {
-                                const placement =
-                                  p.tiers[m.id as Exclude<Mode, "overall">];
-                                return placement ? (
-                                  <button
-                                    key={m.id}
-                                    onClick={() => {
-                                      changeMode(m.id);
-                                    }}
-                                    title={m.name + ": " + placement.tier}
-                                  >
-                                    <ModeIcon mode={m.id} />
-                                    <TierBadge tier={placement.tier} />
-                                  </button>
-                                ) : null;
-                              })
-                            ) : (
-                              <TierBadge tier={p.tiers[filters.mode]!.tier} />
-                            )}
-                          </div>
-                          <span className="row-points">
-                            {p.points}
-                            <small>pts</small>
-                          </span>
-                          <div className="row-actions">
-                            <button
-                              aria-label={`${saved.includes(p.uuid) ? "Unwatch" : "Watch"} ${p.name}`}
-                              aria-pressed={saved.includes(p.uuid)}
-                              onClick={() => toggleSaved(p)}
-                            >
-                              <Star
-                                size={16}
-                                fill={
-                                  saved.includes(p.uuid)
-                                    ? "currentColor"
-                                    : "none"
-                                }
-                              />
-                            </button>
-                            <button
-                              aria-label={`Compare ${p.name}`}
-                              aria-pressed={compare.includes(p.uuid)}
-                              onClick={() => addCompare(p)}
-                            >
-                              <GitCompareArrows size={16} />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <RankingRows
+                      players={visible}
+                      mode={filters.mode}
+                      saved={saved}
+                      compare={compare}
+                      effects={effects}
+                      onPlayer={openPlayer}
+                      onMode={changeMode}
+                      onSave={toggleSaved}
+                      onCompare={addCompare}
+                    />
                   ) : (
                     <div className="empty-rankings">
                       <div className="empty-art" aria-hidden="true">
@@ -768,7 +743,7 @@ export default function App() {
                   <button
                     aria-label="Previous ranking page"
                     disabled={currentPage <= 1}
-                    onClick={() => setPage((p) => p - 1)}
+                    onClick={() => setPage(currentPage - 1)}
                   >
                     <ChevronLeft size={16} />
                   </button>
@@ -776,7 +751,7 @@ export default function App() {
                   <button
                     aria-label="Next ranking page"
                     disabled={currentPage >= pages}
-                    onClick={() => setPage((p) => p + 1)}
+                    onClick={() => setPage(currentPage + 1)}
                   >
                     <ChevronRight size={16} />
                   </button>
@@ -792,8 +767,10 @@ export default function App() {
                   </h3>
                   <span
                     className="activity-live"
-                    title={error ? "Offline" : "Connected"}
-                    data-offline={error}
+                    title={
+                      error ? "Offline" : loading ? "Connecting" : "Connected"
+                    }
+                    data-offline={error || loading}
                   />
                 </div>
                 <p className="rail-description">
@@ -852,7 +829,35 @@ export default function App() {
                   How tiers are earned <ArrowUpRight size={15} />
                 </button>
               </div>
-              <RecentPlayers players={recent.map(id=>players.find(p=>p.uuid===id)).filter((p):p is Player=>!!p)} onOpen={openPlayer} onClear={()=>setRecent([])} onSearch={()=>{search.current?.focus();scrollRanks();}} />
+              <div className="network-panel">
+                <div className="rail-heading">
+                  <h3>
+                    <Globe2 size={16} /> One global field
+                  </h3>
+                </div>
+                <EarthGlobe effects={effects} />
+                <div className="network-regions">
+                  <button
+                    onClick={() => update({ region: "NA" })}
+                    aria-pressed={filters.region === "NA"}
+                  >
+                    North America <ArrowUpRight size={13} />
+                  </button>
+                  <button
+                    onClick={() => update({ region: "EU" })}
+                    aria-pressed={filters.region === "EU"}
+                  >
+                    Europe <ArrowUpRight size={13} />
+                  </button>
+                </div>
+              </div>
+              <RecentPlayers
+                players={recent
+                  .map((id) => players.find((p) => p.uuid === id))
+                  .filter((p): p is Player => !!p)}
+                onOpen={openPlayer}
+                onClear={() => setRecent([])}
+              />
             </aside>
           </div>
           <div className="below-board">
@@ -864,57 +869,11 @@ export default function App() {
               Understand the ranking system <ArrowUpRight size={14} />
             </button>
           </div>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-content">
-            <div className="hero-kicker">
-              <span className="tiny-prism" />
-              Find your next gamemode
-            </div>
-            <h2 id="hero-title">A world of rivals.<br />Your next arena.</h2>
-            <p>
-              A world of rivals. A place worth earning.
-              <br />Discover verified rankings across eight PvP gamemodes.
-            </p>
-            <div className="hero-actions">
-              <button className="button primary" onClick={scrollRanks}>
-                <Trophy size={17} />
-                Explore rankings
-              </button>
-              <a
-                className="button hero-secondary"
-                href={DISCORD}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Get tested <ArrowUpRight size={17} />
-              </a>
-            </div>
-            <div className="hero-details">
-              <span>
-                <ModeIcon mode="overall" />8 gamemodes
-              </span>
-              <i />
-              <span>
-                <Globe2 size={14} />
-                NA & EU
-              </span>
-              <i />
-              <span>
-                <ShieldCheck size={14} />
-                Verified placements
-              </span>
-            </div>
-          </div>
-          <ArenaShowcase mode={filters.mode} onMode={(mode) => { changeMode(mode); scrollRanks(); }} />
-          <a
-            className="scroll-cue"
-            href="#rankings"
-            aria-label="Scroll to rankings"
-          >
-            <span />
-            <ArrowDown size={14} />
-          </a>
-        </section>
+          <ArenaStage
+            mode={filters.mode}
+            effects={motionBlocked && effects === "full" ? "calm" : effects}
+            onRankings={scrollRanks}
+          />
           <CommunityInsights
             data={data}
             error={!!error}
@@ -1013,6 +972,9 @@ export default function App() {
         onCompare={() => activePlayer && addCompare(activePlayer)}
         onShare={() => void share()}
         events={events}
+        effects={effects}
+        loading={loading && !data}
+        unavailable={error && !data}
       />
       <CompareDialog
         open={compareOpen}

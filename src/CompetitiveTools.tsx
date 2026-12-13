@@ -1,4 +1,3 @@
-import "./competitive.css";
 import { useState, useEffect, useRef } from "react";
 import {
   Download,
@@ -37,11 +36,21 @@ export function RankingTools({
   notify: (message: string) => void;
 }) {
   const [compact, setCompact] = useState(() => {
-    try { return localStorage.getItem('gt.density') === 'compact'; } catch { return false; }
+    try {
+      return localStorage.getItem("gt.density") === "compact";
+    } catch {
+      return false;
+    }
   });
   useEffect(() => {
-    document.documentElement.dataset.density = compact ? 'compact' : 'comfortable';
-    try { localStorage.setItem('gt.density', compact ? 'compact' : 'comfortable'); } catch { /* Optional display preference. */ }
+    document.documentElement.dataset.density = compact
+      ? "compact"
+      : "comfortable";
+    try {
+      localStorage.setItem("gt.density", compact ? "compact" : "comfortable");
+    } catch {
+      /* Optional display preference. */
+    }
   }, [compact]);
   const download = () => {
     const url = URL.createObjectURL(

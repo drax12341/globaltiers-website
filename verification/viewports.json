@@ -1,0 +1,35 @@
+{
+  "errors": [],
+  "viewports": [
+    {
+      "width": 320,
+      "overflow": false,
+      "canvas": "ready"
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "canvas": "ready"
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "canvas": "ready"
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "canvas": "ready"
+    },
+    {
+      "width": 1920,
+      "overflow": false,
+      "canvas": "ready"
+    },
+    {
+      "width": 2560,
+      "overflow": false,
+      "canvas": "ready"
+    }
+  ]
+}

@@ -1,69 +1,68 @@
 # GlobalTiers
 
-A Minecraft PvP leaderboard built for GitHub Pages, with a live Discord tier feed.
+A rankings-first Minecraft PvP platform, built with React 19, TypeScript and Vite for GitHub Pages. The Obsidian Circuit overhaul preserves the supplied brand artwork, eight gamemodes, tier colors, ranking rules, real profiles and Discord ranking integration.
 
-**Website:** https://drax12341.github.io/globaltiers-website/
+Production URL: https://drax12341.github.io/globaltiers-website/
 
-**Ranking API:** https://globaltiers-discord-bot.draxion0.chatgpt.site/public/rankings
+Public ranking authority: https://globaltiers-discord-bot.draxion0.chatgpt.site/public/rankings
 
-## Features
+The overhaul is on the review branch `feat/flagship-arena`. Pushing this branch does not update the production site. Pages publishes `main/docs` after a separately authorized merge.
 
-- Supplied GlobalTiers artwork is used unchanged in the navigation, footer, community strip, framed arena showcase, favicon and link-preview metadata. Rounded frames and restrained gold/crystal accents integrate it with the interface; the animated Earth remains drawn in code.
+## Product
 
-- Rankings are the landing content, above the fold at desktop and small-phone sizes. The optional arena showcase sits below the board.
-- A rotating orthographic Earth with real Natural Earth coastlines, ocean shading and atmospheric rim lighting. Hovering over the visible globe gently enlarges it. All geography is locally hosted public-domain vector data; no generated images or runtime map service.
-- The globe draws at a bounded 25 frames per second with capped pixel density, and pauses in hidden tabs, outside the viewport, in calm/off mode and for reduced-motion preferences.
-- A sliding gamemode indicator with arrow-key/Home/End navigation; responsive player avatars, watchlist confirmation rings, result-arrival highlights, smooth profile dialogs and tier interactions. Motion responds to user actions rather than continuously animating every surface.
-- Search by Minecraft name or `#rank`; Enter opens the first matching profile and Escape clears the query. Rank lookup respects the selected mode and region.
-- Five recent player profiles are kept on this device, with a clear-history control. Focus mode expands the board and hides secondary surfaces. Focus mode and row density persist between visits.
-- Up to five device-local saved filter views, including gamemode, region, tier, search, watchlist and sorting. Restore or delete them without changing published rankings.
-- Overall rankings and eight gamemodes, tier-board/list views, search, region and tier filters, rank/name/recent sorting and shareable URL state.
-- Filtered CSV downloads, compact ranking rows, gamemode participation bars and regional testing queue counts.
-- An eight-mode points planner that calculates projected points without changing published placements.
-- Metallic title shine, button sweeps, moving edge highlights, responsive icon interactions, row transitions, reading progress and a back-to-top control. Calm/off and reduced-motion preferences remain supported.
-- Player profiles with a lazily loaded 3D Minecraft skin, current/peak tiers and public change history.
-- Two-player comparison, a device-local watchlist, keyboard search (`/`) and command palette (`Ctrl/Cmd K`).
-- A linked testing guide, transparent point table, responsive layouts and explicit empty/loading/offline states.
+- Dense overall and gamemode rankings, regional/tier filters, name and `#rank` search, list/tier-board views, sorting, 20-row pagination, CSV export and shareable URL state.
+- Device-local watchlists, up to five saved filter views, recent profiles, focus mode and row density. No account or authentication system is added to the static frontend.
+- Keyboard search (`/`), command menu (`Ctrl/Cmd K`), accessible mode/profile/guide tab navigation, native dialogs, explicit loading/empty/stale/offline states and reconnect.
+- Profiles with current/peak tiers, actual current point distributions, public recent changes, working comparisons, share links and lazily loaded Minecraft skins. Recent event samples are not a complete career history.
+- An original procedural Three.js armory: faceted crystal crest, sword, axe, mace and potion forms, metallic studio lighting, a Fresnel core, shader floor and sparse deterministic particles. Mode accents reuse the ranking model. Nine local stills support lightweight or failed-rendering states.
+- GSAP positional row continuity, measured active-mode indicator, restrained ScrollTrigger reveals and a single Lenis wheel-scroll owner. Native table/dialog/touch input remains available.
+- Performance / Balanced / Ultra graphics settings retain the existing stored `off` / `calm` / `full` preference values. Reduced motion is respected live. The armory and skin loops stop when hidden or offscreen; idle skins use demand rendering. Performance mode avoids optional WebGL imports.
+- Public testing queue counts, mode participation and a device-local hypothetical points planner. The planner never changes published tiers.
 
-Production uses **real data only**. Fictional player records exist only in browser-test interception and are never bundled into the site. Before the server launches, the leaderboard intentionally shows an empty state.
+## Data and integrations
 
-## Discord updates
+Rank authority stays in the separate Discord service. Current tiers earn overall points; peak tiers do not. Scores remain `HT1 60`, `LT1 40`, `HT2 28`, `LT2 16`, `HT3 10`, `LT3 6`, `HT4 4`, `LT4 3`, `HT5 2`, `LT5 1`. Rank assignment precedes regional/search/tier/watchlist filtering; sorting does not fabricate new positions.
 
-The bot backend remains separate because GitHub Pages serves static files. No Discord credential or private staff record is present in this repository or the browser bundle.
+Open visible pages poll every three seconds. The backend separately reconciles registered tier roles in bounded batches. This is near-real-time polling, not a Gateway push guarantee. The public feed excludes Discord member IDs, tokens, evidence and private test rooms. Browser validation rejects malformed nested feeds without crashing the UI.
 
-Completing an approved Discord test adds its configured `MODE | TIER` role, removes older tier roles for that mode, and publishes the placement. Open pages fetch updates every three seconds. HT3+ requires a separate Helper+ FT4 follow-up. Points follow the table in the site's guide; current tiers count toward overall points, peaks do not.
+Fictional players appear only in intercepted browser-test/review scripts. They are never imported into the application or bundled in `docs/`. Live screenshots in `verification/screenshots/` use genuine public service data at capture time.
 
-Manual Discord tier-role changes are reconciled for registered Minecraft profiles. The backend checks up to ten members per five-second batch while the feed is viewed; a full sweep takes approximately `ceil(registered profiles / 10) × 5` seconds plus Discord latency. This is near-real-time polling, not a Gateway push guarantee. Members need to register their Minecraft account first so their Discord role can map to a Minecraft name and UUID. Only the configured mode-specific roles count.
+## Development and verification
 
-The public API returns Minecraft UUID/name, region, tiers, public change events and aggregate queue counts. It excludes Discord member IDs, tokens, evidence, test-room links and leave requests. Watchlists and atmosphere preferences stay in local browser storage.
-
-## Development
-
-Requires Node 24 or later.
+Requires Node 24+.
 
 ```sh
 npm ci
 npm run dev
 npm test
 npm run typecheck
+npm run format:check
 npm run test:browser
 npm run build
 ```
 
-Preview: http://127.0.0.1:5173/globaltiers-website/
+Local application: http://127.0.0.1:5173/globaltiers-website/
 
-Browser tests use installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` to another Chrome executable, or install Playwright Chromium on other systems. Test data is supplied only through Playwright network routes.
+Production preview: `npm run preview -- --port 4173`.
 
-## Publishing
+Playwright uses installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another executable. The automated suite includes axe-core checks, responsive/keyboard/data workflows and optional-render failure tests. See [OVERHAUL_REPORT.md](OVERHAUL_REPORT.md) for measured results and limits.
 
-`npm run build` emits a verified static build into `docs/`, including `.nojekyll`. The repository's GitHub Pages source is `main` / `docs`. Commit the source and generated `docs/` output, then push `main`; GitHub publishes the new build automatically. The build preserves the previous generated Pages directory under ignored `artifacts/` and produces a clean replacement, so old bundle hashes do not accumulate in publication.
+`npm run build` emits `dist/` and a clean generated `docs/` directory, preserving old generated output under ignored `artifacts/`. It does not deploy. Commit both source and `docs/` to the review branch. Do not push main or change Pages settings as part of review preparation.
 
-The frontend is React + TypeScript + Vite. Its initial application script is approximately 80 KB gzipped. The optional 3D skin renderer is split into a separate approximately 131 KB gzipped chunk and loads only when a player profile opens. Fonts are self-hosted with their OFL licences in `public/fonts/`.
+Useful reproducible tools:
 
-## Visual sources
+- `scripts/research.mjs` and `scripts/research-deep.mjs`: public reference browser captures.
+- `scripts/capture-flagship.mjs`: intercepted test-only screens and clean original scene posters.
+- `scripts/capture-live.mjs`: real-service local production captures.
+- `scripts/measure-flagship.mjs`: local production timing, bundle and renderer measurements.
+- `scripts/live-feed-check.mjs`: read-only feed compatibility check.
 
-The gamemode SVG icons match the user-supplied reference and are self-hosted from MCTiers; their original URLs and mode mapping are recorded in `public/icons/SOURCES.txt`. The background is CSS and canvas, with no AI-generated imagery. Interaction research used [tiery.pl](https://tiery.pl/), [Eclipse](https://tatnatyt.github.io/eclipse-website/), [MCTiers](https://mctiers.net/rankings/overall) and [Hutier](https://hutier.hu/). No reference page code or ranking records were copied.
+## Design and assets
 
-Minecraft skins are loaded from MC-Heads using the public Minecraft UUID. A failed skin preview falls back without blocking the profile. This is not an official Minecraft service and is not approved by or associated with Mojang or Microsoft.
+Read [DESIGN.md](DESIGN.md), [DESIGN_RESEARCH.md](DESIGN_RESEARCH.md), and [OVERHAUL_REPORT.md](OVERHAUL_REPORT.md).
 
-CSV exports contain all rows in the selected filtered view, with their original rank and selected-mode points. Sorting does not recalculate ranks. Overall tier filtering matches any current placement; mode-specific filtering matches that mode. Queue tester slots are summed across the selected region and can include the same tester in several modes. The planner is local, hypothetical and never writes to the ranking API.
+The original supplied GlobalTiers logo is unchanged. Existing mode icon provenance remains in `public/icons/SOURCES.txt`; self-hosted fonts retain their OFL licenses. The regional Earth uses locally hosted public-domain Natural Earth coastlines (`public/data/SOURCES.txt`) and Canvas 2D; it is not misrepresented as a WebGPU globe. The armory's meshes, GLSL and posters are original project work; see `public/scene/SOURCES.md`.
+
+Reference-site screenshots are research evidence under `research/`, excluded from website publication. No reference fonts, models, textures, logos, footage or source code are used in the runtime.
+
+Minecraft skins come from MC-Heads using public Minecraft UUIDs, with graceful image/viewer fallback. This is not an official Minecraft service and is not approved by or associated with Mojang or Microsoft.

@@ -1,0 +1,174 @@
+{
+  "method": "Isolated headless Google Chrome; local production preview; empty intercepted API; 1440x1000 DPR1; 90 warmed rAF intervals. Browser frame intervals are not GPU frame timings or real-device field vitals.",
+  "browser": "158.0.8127.108",
+  "initial": {
+    "vitals": {
+      "longTasks": [303],
+      "lcp": 1324,
+      "cls": 0.0036767917209201387
+    },
+    "navigation": {
+      "name": "http://127.0.0.1:4173/globaltiers-website/",
+      "entryType": "navigation",
+      "startTime": 0,
+      "duration": 938.8999999985099,
+      "navigationId": 9981,
+      "initiatorType": "navigation",
+      "deliveryType": "",
+      "nextHopProtocol": "http/1.1",
+      "renderBlockingStatus": "non-blocking",
+      "contentType": "text/html",
+      "contentEncoding": "gzip",
+      "workerStart": 0,
+      "workerRouterEvaluationStart": 0,
+      "workerCacheLookupStart": 0,
+      "workerMatchedRouterSource": "",
+      "workerFinalRouterSource": "",
+      "workerMatchedSourceType": "",
+      "workerFinalSourceType": "",
+      "redirectStart": 0,
+      "redirectEnd": 0,
+      "fetchStart": 0.6999999992549419,
+      "domainLookupStart": 884.1999999992549,
+      "domainLookupEnd": 884.1999999992549,
+      "connectStart": 884.1999999992549,
+      "secureConnectionStart": 0,
+      "connectEnd": 884.3000000007451,
+      "requestStart": 884.5,
+      "responseStart": 886.0999999977648,
+      "firstInterimResponseStart": 0,
+      "finalResponseHeadersStart": 886.0999999977648,
+      "responseEnd": 886.8999999985099,
+      "transferSize": 1100,
+      "encodedBodySize": 800,
+      "decodedBodySize": 2340,
+      "responseStatus": 200,
+      "serverTiming": [],
+      "unloadEventStart": 0,
+      "unloadEventEnd": 0,
+      "domInteractive": 894.8000000007451,
+      "domContentLoadedEventStart": 938.6999999992549,
+      "domContentLoadedEventEnd": 938.8000000007451,
+      "domComplete": 938.8999999985099,
+      "loadEventStart": 938.8999999985099,
+      "loadEventEnd": 938.8999999985099,
+      "type": "navigate",
+      "redirectCount": 0,
+      "activationStart": 0,
+      "criticalCHRestart": 0,
+      "notRestoredReasons": null,
+      "confidence": {
+        "randomizedTriggerRate": 0.4994798,
+        "value": "low"
+      }
+    },
+    "resources": [
+      {
+        "url": "index-B0p7DUQl.css",
+        "transfer": 13393
+      },
+      {
+        "url": "index-BB-7oz4b.js",
+        "transfer": 82608
+      },
+      {
+        "url": "motion-D_QuKdp4.js",
+        "transfer": 23996
+      },
+      {
+        "url": "gsap-BB-jB0zI.js",
+        "transfer": 27499
+      },
+      {
+        "url": "ArenaCanvas-BcIYwzng.js",
+        "transfer": 4069
+      },
+      {
+        "url": "three.module-360Bm-t4.js",
+        "transfer": 118769
+      }
+    ]
+  },
+  "full": {
+    "samples": 90,
+    "medianMs": 6.099999999999909,
+    "p95Ms": 6.199999999999818,
+    "maxMs": 6.200000000000273
+  },
+  "paused": {
+    "samples": 90,
+    "medianMs": 6.099999999999909,
+    "p95Ms": 6.199999999999818,
+    "maxMs": 6.200000000000273
+  },
+  "graphics": {
+    "backend": "WebGL",
+    "environment": "baked",
+    "state": "ready",
+    "drawCalls": 33,
+    "triangles": 562,
+    "drawingBuffer": [648, 328],
+    "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "offscreen": "false",
+  "memory": [
+    {
+      "name": "Nodes",
+      "value": 1115
+    },
+    {
+      "name": "LayoutCount",
+      "value": 23
+    },
+    {
+      "name": "RecalcStyleCount",
+      "value": 455
+    },
+    {
+      "name": "JSHeapUsedSize",
+      "value": 11105684
+    },
+    {
+      "name": "JSHeapTotalSize",
+      "value": 18489344
+    }
+  ],
+  "bundles": [
+    {
+      "name": "ArenaCanvas-BcIYwzng.js",
+      "bytes": 8313,
+      "gzip": 3769
+    },
+    {
+      "name": "gsap-BB-jB0zI.js",
+      "bytes": 69989,
+      "gzip": 27199
+    },
+    {
+      "name": "index-B0p7DUQl.css",
+      "bytes": 61228,
+      "gzip": 13093
+    },
+    {
+      "name": "index-BB-7oz4b.js",
+      "bytes": 266037,
+      "gzip": 82308
+    },
+    {
+      "name": "motion-D_QuKdp4.js",
+      "bytes": 66127,
+      "gzip": 23696
+    },
+    {
+      "name": "skinview3d-B3zZ9Owh.js",
+      "bytes": 58421,
+      "gzip": 14626
+    },
+    {
+      "name": "three.module-360Bm-t4.js",
+      "bytes": 476322,
+      "gzip": 118469
+    }
+  ],
+  "errors": []
+}

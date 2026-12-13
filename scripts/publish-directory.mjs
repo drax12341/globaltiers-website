@@ -25,7 +25,9 @@ if (previous) {
   try {
     await access(resolve(destination, ".nojekyll"));
   } catch {
-    throw Error("Existing docs directory is not a recognized generated Pages build");
+    throw Error(
+      "Existing docs directory is not a recognized generated Pages build",
+    );
   }
   await mkdir(resolve(root, "artifacts"), { recursive: true });
   await rename(destination, archive);

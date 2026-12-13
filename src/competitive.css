@@ -645,27 +645,3 @@ html[data-effects="off"] .mode-icon {
     transform: none;
   }
 }
-
-html[data-effects="full"] .ranking-rows .player-row {
-  animation: row-resolve 0.3s ease both;
-}
-@keyframes row-resolve {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-effects="full"] .ranking-rows .player-row {
-    animation: none;
-  }
-}
-@media (max-width:380px) {
- .planner-modes { grid-template-columns:1fr; }
- .planner-modes label { grid-template-columns:26px minmax(0,1fr) minmax(112px,1fr); }
- .planner-modes select { grid-column:auto; }
-}

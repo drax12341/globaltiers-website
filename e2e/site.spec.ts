@@ -44,51 +44,79 @@ async function feed(page: Page, populated = false) {
   );
 }
 
-test("healthy startup does not flash a reconnect error during effect cleanup", async ({ page }) => {
+test("healthy startup does not flash a reconnect error during effect cleanup", async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     const observed = window as typeof window & { startupStatuses: string[] };
     observed.startupStatuses = [];
     new MutationObserver(() => {
       const text = document.querySelector(".sync-status")?.textContent;
       if (text) observed.startupStatuses.push(text);
-    }).observe(document, { childList: true, subtree: true, characterData: true });
+    }).observe(document, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
   });
-  await page.route("**/public/rankings", async route => {
-    await new Promise(resolve => setTimeout(resolve, 400));
+  await page.route("**/public/rankings", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
     await route.fulfill({ json: empty });
   });
   await page.goto("./");
   await expect(page.locator(".sync-status")).toHaveText("Discord synced");
-  expect(await page.evaluate(() => (window as typeof window & { startupStatuses: string[] }).startupStatuses)).not.toContain("Connection interrupted");
+  expect(
+    await page.evaluate(
+      () =>
+        (window as typeof window & { startupStatuses: string[] })
+          .startupStatuses,
+    ),
+  ).not.toContain("Connection interrupted");
 });
 
-test("arena dock opens actual rankings and reduced motion stops the new light effects", async ({ page }) => {
+test("mode navigation switches real rankings and the armory respects reduced motion", async ({
+  page,
+}) => {
   await feed(page, true);
   await page.goto("./");
-  await page.getByRole("button", { name: "Select Sword rankings", exact: true }).click();
+  await page.getByRole("tab", { name: "Sword", exact: true }).click();
   await expect(page).toHaveURL(/mode=sword/);
-  await expect(page.getByRole("tab", { name: "Sword", exact: true })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator(".player-row")).toHaveCount(2);
+  await page.locator(".arena-viewport").scrollIntoViewIfNeeded();
+  await expect(page.locator(".arena-canvas")).toHaveAttribute(
+    "data-state",
+    "ready",
+  );
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => page.locator(".light-plane-cyan").evaluate(el => getComputedStyle(el).animationName)).toBe("none");
-  await expect.poll(() => page.locator(".crest-frame-front").evaluate(el => getComputedStyle(el, "::after").animationName)).toBe("none");
+  await expect(page.locator(".arena-canvas")).toHaveAttribute(
+    "data-running",
+    "false",
+  );
 });
 
-test("small-phone rows keep watch and compare actions inside their panel", async ({ page }) => {
+test("small-phone rows keep watch and compare actions inside their panel", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await feed(page, true);
   await page.goto("./");
   await expect(page.locator(".player-row")).toHaveCount(2);
-  const contained = await page.locator(".ranking-panel").evaluate(panel => {
+  const contained = await page.locator(".ranking-panel").evaluate((panel) => {
     const bounds = panel.getBoundingClientRect();
-    return [...panel.querySelectorAll(".row-actions button")].every(button => {
-      const rect = button.getBoundingClientRect();
-      return rect.left >= bounds.left && rect.right <= bounds.right;
-    });
+    return [...panel.querySelectorAll(".row-actions button")].every(
+      (button) => {
+        const rect = button.getBoundingClientRect();
+        return rect.left >= bounds.left && rect.right <= bounds.right;
+      },
+    );
   });
   expect(contained).toBe(true);
-  await page.getByRole("button", { name: "Compare AstraTest", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Compare (1/2)", exact: true })).toBeVisible();
+  await page
+    .getByRole("button", { name: "Compare AstraTest", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Compare (1/2)", exact: true }),
+  ).toBeVisible();
 });
 test("supplied gamemode icons load with a code-only background", async ({
   page,
@@ -496,7 +524,7 @@ test("new surfaces remain accessible at mobile size and motion can be disabled",
   await page.keyboard.press("Escape");
   expect(
     await page
-      .locator(".hero h2")
+      .locator(".arena-stage h2")
       .evaluate((el) => getComputedStyle(el).animationName),
   ).toBe("none");
 });
@@ -522,68 +550,199 @@ test("testing desk filters live queue counts by region", async ({ page }) => {
   await expect(page.locator(".queue-numbers b")).toHaveText(["1", "5"]);
 });
 
-for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:780}]) {
-  test('rankings are the landing content at '+viewport.width+'px', async ({page}) => {
-    await page.setViewportSize(viewport); await feed(page,true); await page.goto('./');
-    const first = page.locator('.player-row').first(); await expect(first).toBeVisible();
-    const box = await first.boundingBox(); expect(box!.y).toBeGreaterThan(0); expect(box!.y+box!.height).toBeLessThan(viewport.height);
-    expect(await page.evaluate(()=>scrollY)).toBe(0);
-    expect(await page.locator('main > :first-child').getAttribute('id')).toBe('rankings');
-  });
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+  { width: 320, height: 780 },
+]) {
+  test(
+    "rankings are the landing content at " + viewport.width + "px",
+    async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await feed(page, true);
+      await page.goto("./");
+      const first = page.locator(".player-row").first();
+      await expect(first).toBeVisible();
+      const box = await first.boundingBox();
+      expect(box!.y).toBeGreaterThan(0);
+      expect(box!.y + box!.height).toBeLessThan(viewport.height);
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+      expect(await page.locator("main > :first-child").getAttribute("id")).toBe(
+        "rankings",
+      );
+    },
+  );
 }
-test('saved leaderboard views persist, restore filters and can be removed',async({page})=>{
-  await feed(page,true); await page.goto('./');
-  await page.getByRole('tab',{name:'Sword',exact:true}).click();
-  await page.getByRole('button',{name:'EU',exact:true}).click();
-  await page.getByRole('button',{name:'Save this view',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Sword / EU',exact:true})).toBeVisible();
+test("saved leaderboard views persist, restore filters and can be removed", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  await page.getByRole("tab", { name: "Sword", exact: true }).click();
+  await page.getByRole("button", { name: "EU", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Save this view", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Sword / EU", exact: true }),
+  ).toBeVisible();
   await page.reload();
-  await page.getByRole('tab',{name:'Overall',exact:true}).click();
-  await page.getByRole('button',{name:'Sword / EU',exact:true}).click();
-  await expect(page).toHaveURL(/mode=sword/);await expect(page).toHaveURL(/region=EU/);
-  await expect(page.locator('.player-row')).toHaveCount(1);
-  await page.getByRole('button',{name:'Delete saved view Sword / EU',exact:true}).click();
-  await page.reload();await expect(page.getByRole('button',{name:'Sword / EU',exact:true})).toHaveCount(0);
+  await page.getByRole("tab", { name: "Overall", exact: true }).click();
+  await page.getByRole("button", { name: "Sword / EU", exact: true }).click();
+  await expect(page).toHaveURL(/mode=sword/);
+  await expect(page).toHaveURL(/region=EU/);
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await page
+    .getByRole("button", { name: "Delete saved view Sword / EU", exact: true })
+    .click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Sword / EU", exact: true }),
+  ).toHaveCount(0);
 });
 
-test('earth rotates, responds to pointer proximity and stops for reduced motion',async({page})=>{
-  await feed(page); await page.goto('./');
-  const canvas=page.locator('.earth-canvas'); await expect(canvas).toHaveAttribute('data-ready','true');await expect(canvas).toHaveAttribute('data-running','true');
-  const initial=await canvas.evaluate((el:HTMLCanvasElement)=>el.toDataURL());await page.waitForTimeout(500);expect(await canvas.evaluate((el:HTMLCanvasElement)=>el.toDataURL())).not.toBe(initial);
-  const point=await page.locator('.earth-wrap').evaluate(el=>{const r=el.getBoundingClientRect();for(let y=105;y<210;y+=15)for(let x=Math.max(0,r.left+100);x<innerWidth-30;x+=30){if(Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)<r.width*.4&&!document.elementFromPoint(x,y)?.closest('button,a,input,select,dialog,.site-nav'))return{x,y};}throw Error('No visible globe hover area');});
-  await page.mouse.move(point.x,point.y);await expect(page.locator('.earth-wrap')).toHaveAttribute('data-hovered','true');
-  await expect.poll(()=>page.locator('.earth-sphere').evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).a)).toBeGreaterThan(1.02);
-  await page.emulateMedia({reducedMotion:'reduce'});await expect(canvas).toHaveAttribute('data-running','false');
-  const paused=await canvas.evaluate((el:HTMLCanvasElement)=>el.toDataURL());await page.waitForTimeout(300);expect(await canvas.evaluate((el:HTMLCanvasElement)=>el.toDataURL())).toBe(paused);
-  await expect(page.locator('.earth-sphere')).toHaveCSS('transform','none');
-});
-test('rank lookup opens a profile with Enter and recent profiles survive reload',async({page})=>{
-  await feed(page,true);await page.goto('./');
-  const search=page.getByRole('searchbox',{name:'Search Minecraft players'});await search.fill('#2');
-  await expect(page.locator('.player-row')).toHaveCount(1);await expect(page.locator('.player-identity')).toContainText('CobaltTest');
-  await search.press('Enter');await expect(page.getByRole('dialog',{name:'CobaltTest player profile'})).toBeVisible();await page.keyboard.press('Escape');
-  await page.reload();await page.getByRole('button',{name:'Reopen CobaltTest profile',exact:true}).click();await expect(page.getByRole('dialog',{name:'CobaltTest player profile'})).toBeVisible();await page.keyboard.press('Escape');
-  await page.getByRole('button',{name:'Clear recent profiles',exact:true}).click();await page.reload();await expect(page.getByRole('button',{name:'Reopen CobaltTest profile',exact:true})).toHaveCount(0);
-});
-test('focus mode and compact density persist without changing the ranking data',async({page})=>{
-  await feed(page,true);await page.goto('./');await page.getByRole('button',{name:'Focus rankings',exact:true}).click();await expect(page.locator('.activity-rail')).not.toBeVisible();
-  await page.getByRole('button',{name:'Compact',exact:true}).click();await page.reload();
-  await expect(page.getByRole('button',{name:'Focus rankings',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.locator('html')).toHaveAttribute('data-density','compact');await expect(page.locator('.player-row')).toHaveCount(2);
-  await page.getByRole('button',{name:'Focus rankings',exact:true}).click();await expect(page.locator('.activity-rail')).toBeVisible();
-});
-test('gamemode tabs support arrow keys and their highlight follows the selected tab',async({page})=>{
-  await feed(page,true);await page.goto('./');await page.getByRole('tab',{name:'Sword',exact:true}).click();
-  const before=await page.locator('.mode-indicator').evaluate(el=>getComputedStyle(el).transform);
-  await page.keyboard.press('ArrowRight');await expect(page.getByRole('tab',{name:'Axe',exact:true})).toBeFocused();await expect(page).toHaveURL(/mode=axe/);
-  await expect.poll(()=>page.locator('.mode-indicator').evaluate(el=>getComputedStyle(el).transform)).not.toBe(before);
-  await page.keyboard.press('Home');await expect(page.getByRole('tab',{name:'Overall',exact:true})).toHaveAttribute('aria-selected','true');
+test("regional globe animates only in view and respects reduced motion", async ({
+  page,
+}) => {
+  await feed(page);
+  await page.goto("./");
+  const canvas = page.locator(".earth-canvas");
+  await canvas.scrollIntoViewIfNeeded();
+  await expect(canvas).toHaveAttribute("data-ready", "true");
+  await expect(canvas).toHaveAttribute("data-running", "true");
+  const initial = await canvas.evaluate((el: HTMLCanvasElement) =>
+    el.toDataURL(),
+  );
+  await page.waitForTimeout(500);
+  expect(
+    await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL()),
+  ).not.toBe(initial);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(canvas).toHaveAttribute("data-running", "false");
+  const paused = await canvas.evaluate((el: HTMLCanvasElement) =>
+    el.toDataURL(),
+  );
+  await page.waitForTimeout(300);
+  expect(await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())).toBe(
+    paused,
+  );
+  await page.getByRole("button", { name: "Europe", exact: true }).click();
+  await expect(page).toHaveURL(/region=EU/);
 });
 
-test('supplied GlobalTiers branding loads in navigation and the full-art showcase',async({page})=>{
-  await feed(page);await page.goto('./');
-  const logo=page.locator('.site-nav .brand-art');await expect(logo).toBeVisible();await expect(logo).toHaveAttribute('src','/globaltiers-website/brand/globaltiers.webp');
-  await expect.poll(()=>logo.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1024)).toBe(true);
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href','/globaltiers-website/brand/globaltiers.webp');
-  const art=page.locator('.crest-inlay .brand-art');await art.scrollIntoViewIfNeeded();await expect.poll(()=>art.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth===1024)).toBe(true);
-  await expect(art).toHaveCSS('object-fit','contain');
+test("rank lookup opens a profile with Enter and recent profiles survive reload", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  const search = page.getByRole("searchbox", {
+    name: "Search Minecraft players",
+  });
+  await search.fill("#2");
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await expect(page.locator(".player-identity")).toContainText("CobaltTest");
+  await search.press("Enter");
+  await expect(
+    page.getByRole("dialog", { name: "CobaltTest player profile" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await page
+    .getByRole("button", { name: "Reopen CobaltTest profile", exact: true })
+    .click();
+  await expect(
+    page.getByRole("dialog", { name: "CobaltTest player profile" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page
+    .getByRole("button", { name: "Clear recent profiles", exact: true })
+    .click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", {
+      name: "Reopen CobaltTest profile",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+});
+test("focus mode and compact density persist without changing the ranking data", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  await page
+    .getByRole("button", { name: "Focus rankings", exact: true })
+    .click();
+  await expect(page.locator(".activity-rail")).not.toBeVisible();
+  await page.getByRole("button", { name: "Compact", exact: true }).click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Focus rankings", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+  await expect(page.locator(".player-row")).toHaveCount(2);
+  await page
+    .getByRole("button", { name: "Focus rankings", exact: true })
+    .click();
+  await expect(page.locator(".activity-rail")).toBeVisible();
+});
+test("gamemode tabs support arrow keys and their highlight follows the selected tab", async ({
+  page,
+}) => {
+  await feed(page, true);
+  await page.goto("./");
+  await page.getByRole("tab", { name: "Sword", exact: true }).click();
+  const before = await page
+    .locator(".mode-indicator")
+    .evaluate((el) => getComputedStyle(el).transform);
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    page.getByRole("tab", { name: "Axe", exact: true }),
+  ).toBeFocused();
+  await expect(page).toHaveURL(/mode=axe/);
+  await expect
+    .poll(() =>
+      page
+        .locator(".mode-indicator")
+        .evaluate((el) => getComputedStyle(el).transform),
+    )
+    .not.toBe(before);
+  await page.keyboard.press("Home");
+  await expect(
+    page.getByRole("tab", { name: "Overall", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+});
+
+test("supplied GlobalTiers branding loads unchanged in navigation and community", async ({
+  page,
+}) => {
+  await feed(page);
+  await page.goto("./");
+  const logo = page.locator(".site-nav .brand-art");
+  await expect(logo).toBeVisible();
+  await expect(logo).toHaveAttribute(
+    "src",
+    "/globaltiers-website/brand/globaltiers.webp",
+  );
+  await expect
+    .poll(() =>
+      logo.evaluate(
+        (el: HTMLImageElement) => el.complete && el.naturalWidth === 1024,
+      ),
+    )
+    .toBe(true);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    "href",
+    "/globaltiers-website/brand/globaltiers.webp",
+  );
+  const art = page.locator(".community-symbol .brand-art");
+  await art.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      art.evaluate(
+        (el: HTMLImageElement) => el.complete && el.naturalWidth === 1024,
+      ),
+    )
+    .toBe(true);
+  await expect(art).toHaveCSS("object-fit", "contain");
 });

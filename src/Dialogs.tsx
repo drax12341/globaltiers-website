@@ -1,13 +1,16 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type KeyboardEvent,
+} from "react";
 import {
   X,
   Copy,
   Star,
   GitCompareArrows,
   ExternalLink,
-  RotateCcw,
-  PersonStanding,
-  Footprints,
   Trophy,
   ShieldCheck,
   ArrowUpRight,
@@ -28,7 +31,26 @@ import {
 } from "./model";
 import { ModeIcon, Mark } from "./ModeIcon";
 import type { Effects } from "./Scene";
+import { SkinPreview as Skin } from "./SkinPreview";
 export const DISCORD = "https://discord.gg/e56tCJDME2";
+function navigateDialogTabs(event: KeyboardEvent<HTMLDivElement>) {
+  const tabs = [
+    ...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+  ];
+  const current = tabs.indexOf(event.target as HTMLButtonElement);
+  if (current < 0) return;
+  let next = -1;
+  if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+  if (event.key === "ArrowLeft")
+    next = (current + tabs.length - 1) % tabs.length;
+  if (event.key === "Home") next = 0;
+  if (event.key === "End") next = tabs.length - 1;
+  if (next >= 0) {
+    event.preventDefault();
+    tabs[next].click();
+    tabs[next].focus();
+  }
+}
 export function Modal({
   open,
   onClose,
@@ -119,107 +141,6 @@ export function Avatar({
     </span>
   );
 }
-function Skin({ player }: { player: Player }) {
-  const canvas = useRef<HTMLCanvasElement>(null),
-    viewer = useRef<import("skinview3d").SkinViewer | null>(null);
-  const [available, setAvailable] = useState(true),
-    [pose, setPose] = useState("idle");
-  useEffect(() => {
-    let mounted = true;
-    let created: import("skinview3d").SkinViewer | null = null;
-    setAvailable(true);
-    void import("skinview3d")
-      .then(async (skin) => {
-        if (!mounted || !canvas.current) return;
-        try {
-          created = new skin.SkinViewer({
-            canvas: canvas.current,
-            width: 260,
-            height: 330,
-            enableControls: true,
-          });
-          // FXAA's legacy -100 texture bias exceeds ANGLE's supported range.
-          created.fxaaPass.material.fragmentShader =
-            created.fxaaPass.material.fragmentShader.replaceAll(
-              "-100.0",
-              "-2.0",
-            );
-          created.fxaaPass.material.needsUpdate = true;
-          viewer.current = created;
-          created.zoom = 0.85;
-          created.fov = 38;
-          created.autoRotate = !matchMedia("(prefers-reduced-motion: reduce)")
-            .matches;
-          created.autoRotateSpeed = 0.3;
-          created.controls.enableZoom = false;
-          await created.loadSkin(`https://mc-heads.net/skin/${player.uuid}`);
-          if (!mounted) created.dispose();
-        } catch {
-          created?.dispose();
-          if (mounted) setAvailable(false);
-        }
-      })
-      .catch(() => {
-        if (mounted) setAvailable(false);
-      });
-    return () => {
-      mounted = false;
-      created?.dispose();
-      viewer.current = null;
-    };
-  }, [player.uuid]);
-  const animate = async (next: string) => {
-    setPose(next);
-    const v = viewer.current;
-    if (!v) return;
-    const skin = await import("skinview3d");
-    v.animation = next === "walk" ? new skin.WalkingAnimation() : null;
-    v.autoRotate = next === "spin";
-  };
-  return (
-    <div className="skin-stage">
-      <div className="skin-orbit" />
-      <div className="skin-rune">
-        <Mark />
-      </div>
-      {available ? (
-        <canvas
-          ref={canvas}
-          aria-label={`Interactive Minecraft skin for ${player.name}`}
-        />
-      ) : (
-        <div className="skin-fallback">
-          <Avatar player={player} size={100} />
-          <p>Skin preview unavailable</p>
-        </div>
-      )}
-      <div className="skin-controls" role="group" aria-label="Skin animation">
-        <button
-          aria-pressed={pose === "idle"}
-          onClick={() => void animate("idle")}
-        >
-          <PersonStanding size={16} />
-          Idle
-        </button>
-        <button
-          aria-pressed={pose === "walk"}
-          onClick={() => void animate("walk")}
-        >
-          <Footprints size={16} />
-          Walk
-        </button>
-        <button
-          aria-pressed={pose === "spin"}
-          onClick={() => void animate("spin")}
-        >
-          <RotateCcw size={15} />
-          Spin
-        </button>
-      </div>
-      <small>Drag to rotate</small>
-    </div>
-  );
-}
 export function ProfileDialog({
   open,
   player,
@@ -229,6 +150,9 @@ export function ProfileDialog({
   onCompare,
   onShare,
   events,
+  effects,
+  loading = false,
+  unavailable = false,
 }: {
   open: boolean;
   player: Player | undefined;
@@ -238,6 +162,9 @@ export function ProfileDialog({
   onCompare: () => void;
   onShare: () => void;
   events: RankEvent[];
+  effects: Effects;
+  loading?: boolean;
+  unavailable?: boolean;
 }) {
   const [tab, setTab] = useState<"tiers" | "history">("tiers");
   useEffect(() => setTab("tiers"), [player?.uuid]);
@@ -248,7 +175,20 @@ export function ProfileDialog({
       title={player ? `${player.name} player profile` : "Player profile"}
       className="profile-modal"
     >
-      {player ? (
+      {loading ? (
+        <div className="dialog-empty" role="status">
+          <h2>Loading player profile</h2>
+          <p>Connecting to verified rankings…</p>
+        </div>
+      ) : unavailable ? (
+        <div className="dialog-empty">
+          <h2>Profile temporarily unavailable</h2>
+          <p>
+            The ranking feed is interrupted. Close this dialog and reconnect to
+            try again.
+          </p>
+        </div>
+      ) : player ? (
         <>
           <div className="profile-top">
             <ShieldCheck size={16} />
@@ -258,7 +198,7 @@ export function ProfileDialog({
             </span>
           </div>
           <div className="profile-layout">
-            <Skin player={player} />
+            <Skin player={player} effects={effects} />
             <div className="profile-info">
               <p className="subtle">Player profile</p>
               <h2>{player.name}</h2>
@@ -296,16 +236,51 @@ export function ProfileDialog({
                   <Copy size={18} />
                 </button>
               </div>
+              <div
+                className="profile-performance"
+                aria-label="Current gamemode points"
+              >
+                <h3>Current points by gamemode</h3>
+                <div
+                  className="performance-bars"
+                  role="img"
+                  aria-label={MODES.slice(1)
+                    .map(
+                      (m) => `${m.name}: ${points(player, m.id)} of 60 points`,
+                    )
+                    .join(". ")}
+                >
+                  {MODES.slice(1).map((m) => (
+                    <span
+                      key={m.id}
+                      title={`${m.name}: ${points(player, m.id)} of 60 points`}
+                      style={{ "--mode-color": m.color } as React.CSSProperties}
+                    >
+                      <i
+                        style={{
+                          height: (points(player, m.id) / 60) * 100 + "%",
+                        }}
+                      />
+                    </span>
+                  ))}
+                </div>
+                <div className="performance-caption">
+                  <span>8 gamemodes</span>
+                  <span>60 points per mode</span>
+                </div>
+              </div>
             </div>
           </div>
           <div
             className="dialog-tabs"
             role="tablist"
             aria-label="Player information"
+            onKeyDown={navigateDialogTabs}
           >
             <button
               role="tab"
               aria-selected={tab === "tiers"}
+              tabIndex={tab === "tiers" ? 0 : -1}
               onClick={() => setTab("tiers")}
             >
               Current tiers
@@ -313,6 +288,7 @@ export function ProfileDialog({
             <button
               role="tab"
               aria-selected={tab === "history"}
+              tabIndex={tab === "history" ? 0 : -1}
               onClick={() => setTab("history")}
             >
               Tier history
@@ -342,6 +318,10 @@ export function ProfileDialog({
             </div>
           ) : (
             <div className="profile-history">
+              <p className="history-scope">
+                Recent published changes from the public feed. This is not a
+                complete career history.
+              </p>
               {events.filter((e) => e.uuid === player.uuid).length ? (
                 events
                   .filter((e) => e.uuid === player.uuid)
@@ -520,17 +500,17 @@ export function SettingsDialog({
           >
             <b>
               {q === "full"
-                ? "Full experience"
+                ? "Ultra / Full experience"
                 : q === "calm"
-                  ? "Keep it calm"
-                  : "Effects off"}
+                  ? "Balanced / Keep it calm"
+                  : "Performance / Effects off"}
             </b>
             <span>
               {q === "full"
-                ? "Moving traces, shine and smooth transitions"
+                ? "Live 3D armory, pointer lighting and coordinated motion"
                 : q === "calm"
-                  ? "Static grid with fine surface texture"
-                  : "Clean surface without animated details"}
+                  ? "Still 3D composition with essential interface feedback"
+                  : "Static poster and avatars. No optional 3D rendering"}
             </span>
             {effects === q && <Check size={18} />}
           </button>
@@ -559,7 +539,12 @@ export function GuideDialog({
     >
       <p className="subtle">The field guide</p>
       <h2>A rank you can stand behind.</h2>
-      <div className="dialog-tabs" role="tablist" aria-label="Guide sections">
+      <div
+        className="dialog-tabs"
+        role="tablist"
+        aria-label="Guide sections"
+        onKeyDown={navigateDialogTabs}
+      >
         {[
           ["testing", "Get tested"],
           ["points", "Tiers & points"],
@@ -569,6 +554,7 @@ export function GuideDialog({
             key={id}
             role="tab"
             aria-selected={tab === id}
+            tabIndex={tab === id ? 0 : -1}
             onClick={() => setTab(id)}
           >
             {name}
@@ -700,7 +686,8 @@ export function CommandDialog({
     if (open) {
       setQ("");
       setSelected(0);
-      setTimeout(() => input.current?.focus(), 20);
+      const timer = setTimeout(() => input.current?.focus(), 20);
+      return () => clearTimeout(timer);
     }
   }, [open]);
   const commands = [
