@@ -32,6 +32,7 @@ import {
 import { ModeIcon, Mark } from "./ModeIcon";
 import type { Effects } from "./Scene";
 import { SkinPreview as Skin } from "./SkinPreview";
+import { ProfileCardButton } from "./ProfileCardButton";
 export const DISCORD = "https://discord.gg/e56tCJDME2";
 function navigateDialogTabs(event: KeyboardEvent<HTMLDivElement>) {
   const tabs = [
@@ -103,14 +104,17 @@ export function Modal({
 export function TierBadge({
   tier,
   peak = false,
+  interactive = false,
 }: {
   tier: Tier;
   peak?: boolean;
+  interactive?: boolean;
 }) {
   return (
     <span
       className={`tier tier-${tier.slice(-1)} ${tier.startsWith("HT") ? "high" : "low"}`}
-      title={`${tier.startsWith("HT") ? "High" : "Low"} tier ${tier.slice(-1)} · ${POINTS[tier]} points${peak ? " · peak tier" : ""}`}
+      tabIndex={interactive ? 0 : undefined}
+      data-help={`${tier.startsWith("HT") ? "High" : "Low"} tier ${tier.slice(-1)} / ${POINTS[tier]} points${peak ? " / peak tier" : ""}`}
     >
       {tier}
     </span>
@@ -235,6 +239,7 @@ export function ProfileDialog({
                 >
                   <Copy size={18} />
                 </button>
+                <ProfileCardButton key={player.uuid} player={player} />
               </div>
               <div
                 className="profile-performance"
@@ -304,7 +309,7 @@ export function ProfileDialog({
                     <span>{m.name}</span>
                     {tier ? (
                       <>
-                        <TierBadge tier={tier.tier} />
+                        <TierBadge tier={tier.tier} interactive />
                         <small>
                           Peak <strong>{tier.peak}</strong>
                         </small>

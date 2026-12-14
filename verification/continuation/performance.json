@@ -1,0 +1,468 @@
+{
+  "method": "Isolated headless Chrome, local production preview, 1440x1000 and 390x844 DPR1, intercepted one-player feed and valid generated 64x64 skin PNG fixture. Actual renderer count over five-second windows; not GPU timer queries, physical-device FPS or field vitals. Ten cycles of nine model switches and three profile opens, each awaited until the actual 3D skin canvas is ready; first cycle warms paths. Forced GC before each bounded resource sample is diagnostic, not proof of no long-session leaks.",
+  "browser": "158.0.8127.108",
+  "desktop": {
+    "frames": 300,
+    "elapsedMs": 5022,
+    "rendersPerSecond": 59.73715651135006,
+    "samples": [
+      {
+        "time": 3162.1999999997206,
+        "frames": 63
+      },
+      {
+        "time": 4176.600000000093,
+        "frames": 124
+      },
+      {
+        "time": 5180.100000000093,
+        "frames": 183
+      },
+      {
+        "time": 6181.199999999721,
+        "frames": 243
+      },
+      {
+        "time": 7183.600000000093,
+        "frames": 303
+      },
+      {
+        "time": 8184.199999999721,
+        "frames": 363
+      }
+    ]
+  },
+  "narrow": {
+    "frames": 153,
+    "elapsedMs": 5097,
+    "rendersPerSecond": 30.01765744555621,
+    "samples": [
+      {
+        "time": 9192.299999999814,
+        "frames": 395
+      },
+      {
+        "time": 10192.399999999907,
+        "frames": 425
+      },
+      {
+        "time": 11194.299999999814,
+        "frames": 455
+      },
+      {
+        "time": 12224.69999999972,
+        "frames": 486
+      },
+      {
+        "time": 13257.5,
+        "frames": 517
+      },
+      {
+        "time": 14289.299999999814,
+        "frames": 548
+      }
+    ]
+  },
+  "lifecycle": [
+    {
+      "label": "warmed baseline",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "748",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 8763544
+      }
+    },
+    {
+      "label": "cycle 1",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "899",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 9205276
+      }
+    },
+    {
+      "label": "cycle 2",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "1123",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 9767688
+      }
+    },
+    {
+      "label": "cycle 3",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "1275",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 9893636
+      }
+    },
+    {
+      "label": "cycle 4",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "1503",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 9977436
+      }
+    },
+    {
+      "label": "cycle 5",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "1649",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 10083528
+      }
+    },
+    {
+      "label": "cycle 6",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "1865",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 10177764
+      }
+    },
+    {
+      "label": "cycle 7",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "2008",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 10254340
+      }
+    },
+    {
+      "label": "cycle 8",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "2249",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 10313568
+      }
+    },
+    {
+      "label": "cycle 9",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "2423",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 10781176
+      }
+    },
+    {
+      "label": "ten seconds idle after cycle 9",
+      "renderer": {
+        "backend": "WebGL",
+        "engine": "three.js r156",
+        "running": "true",
+        "environment": "baked",
+        "state": "ready",
+        "drawCalls": "33",
+        "triangles": "562",
+        "geometries": "33",
+        "textures": "1",
+        "frames": "3025",
+        "width": 648,
+        "height": 328
+      },
+      "dom": {
+        "canvases": 2,
+        "dialogs": 0
+      },
+      "metrics": {
+        "Documents": 10,
+        "JSEventListeners": 358,
+        "Nodes": 1136,
+        "JSHeapUsedSize": 10485436
+      }
+    }
+  ],
+  "paused": {
+    "before": {
+      "backend": "WebGL",
+      "engine": "three.js r156",
+      "running": "false",
+      "environment": "baked",
+      "state": "ready",
+      "drawCalls": "33",
+      "triangles": "562",
+      "geometries": "33",
+      "textures": "1",
+      "frames": "3025",
+      "width": 648,
+      "height": 328
+    },
+    "after": {
+      "backend": "WebGL",
+      "engine": "three.js r156",
+      "running": "false",
+      "environment": "baked",
+      "state": "ready",
+      "drawCalls": "33",
+      "triangles": "562",
+      "geometries": "33",
+      "textures": "1",
+      "frames": "3025",
+      "width": 648,
+      "height": 328
+    }
+  },
+  "offscreen": {
+    "before": {
+      "backend": "WebGL",
+      "engine": "three.js r156",
+      "running": "false",
+      "environment": "baked",
+      "state": "ready",
+      "drawCalls": "33",
+      "triangles": "562",
+      "geometries": "33",
+      "textures": "1",
+      "frames": "3046",
+      "width": 648,
+      "height": 328
+    },
+    "after": {
+      "backend": "WebGL",
+      "engine": "three.js r156",
+      "running": "false",
+      "environment": "baked",
+      "state": "ready",
+      "drawCalls": "33",
+      "triangles": "562",
+      "geometries": "33",
+      "textures": "1",
+      "frames": "3046",
+      "width": 648,
+      "height": 328
+    }
+  },
+  "bundles": [
+    {
+      "name": "ArenaCanvas-CyVQeg4e.js",
+      "bytes": 8968,
+      "gzip": 4019
+    },
+    {
+      "name": "gsap-BB-jB0zI.js",
+      "bytes": 69989,
+      "gzip": 27199
+    },
+    {
+      "name": "index-C8Vih4vu.css",
+      "bytes": 62397,
+      "gzip": 13374
+    },
+    {
+      "name": "index-CGxSXEdv.js",
+      "bytes": 272089,
+      "gzip": 84299
+    },
+    {
+      "name": "motion-D_QuKdp4.js",
+      "bytes": 66127,
+      "gzip": 23696
+    },
+    {
+      "name": "profileCard-DCV_0VI9.js",
+      "bytes": 2600,
+      "gzip": 1451
+    },
+    {
+      "name": "skinview3d-B3zZ9Owh.js",
+      "bytes": 58421,
+      "gzip": 14626
+    },
+    {
+      "name": "three.module-360Bm-t4.js",
+      "bytes": 476322,
+      "gzip": 118469
+    }
+  ],
+  "errors": []
+}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import * as T from "three";
 import { MODES, type Mode } from "../model";
 import type { Effects } from "../Scene";
+import { FramePacer } from "./framePacer";
 
 // Original procedural armory with a locally baked studio reflection. No reference assets.
 function buildArmory(mode: Mode, accent: T.Color) {
@@ -264,13 +265,15 @@ export default function ArenaCanvas({
     const dust = new T.Points(dustGeo, dustMat);
     scene.add(dust);
     let frame = 0,
-      last = 0,
       elapsed = 0,
       visible = false,
       disposed = false,
       lost = false,
       activeMode = state.current.mode,
       activeReset = reset;
+    const pacer = new FramePacer(60);
+    let renderedFrames = 0,
+      lastTelemetry = 0;
     const pointer = new T.Vector2(),
       reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const disposeObject = (object: T.Object3D) => {
@@ -293,17 +296,26 @@ export default function ArenaCanvas({
     const render = () => {
       if (!environmentReady) return;
       renderer.render(scene, camera);
-      el.dataset.state = "ready";
-      el.dataset.drawCalls = String(renderer.info.render.calls);
-      el.dataset.triangles = String(renderer.info.render.triangles);
+      renderedFrames++;
+      if (el.dataset.state !== "ready") el.dataset.state = "ready";
+      if (performance.now() - lastTelemetry > 1000 || renderedFrames === 1) {
+        const values = {
+          drawCalls: renderer.info.render.calls,
+          triangles: renderer.info.render.triangles,
+          geometries: renderer.info.memory.geometries,
+          textures: renderer.info.memory.textures,
+        };
+        for (const [key, value] of Object.entries(values))
+          el.dataset[key] = String(value);
+        el.dataset.frames = String(renderedFrames);
+        lastTelemetry = performance.now();
+      }
     };
     const tick = (time: number) => {
       if (disposed || lost) return;
       frame = requestAnimationFrame(tick);
-      const gap = time - last;
-      if (gap < 1000 / (container.clientWidth < 450 ? 30 : 60)) return;
-      const dt = Math.min((gap || 16.67) / 1000, 0.033);
-      last = time;
+      const dt = pacer.step(time);
+      if (dt === null) return;
       elapsed += dt;
       armory.root.rotation.y +=
         (-0.3 + pointer.x * 0.18 - armory.root.rotation.y) *
@@ -320,7 +332,7 @@ export default function ArenaCanvas({
     const resume = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      last = 0;
+      pacer.reset();
       if (disposed || lost) return;
       if (state.current.mode !== activeMode) {
         scene.remove(armory.root);
@@ -353,6 +365,7 @@ export default function ArenaCanvas({
       const w = container.clientWidth,
         h = container.clientHeight;
       if (!w || !h) return;
+      pacer.setRate(w < 450 ? 30 : 60);
       renderer.setPixelRatio(Math.min(devicePixelRatio, w < 450 ? 1.25 : 1.6));
       renderer.setSize(w, h, false);
       camera.aspect = w / h;

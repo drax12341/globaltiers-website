@@ -1,8 +1,15 @@
 import { useLayoutEffect, useRef } from "react";
-import { Trophy, Star, GitCompareArrows } from "lucide-react";
+import {
+  Trophy,
+  Star,
+  GitCompareArrows,
+  ArrowUp,
+  ArrowDown,
+} from "lucide-react";
 import { Avatar, TierBadge } from "./Dialogs";
 import { ModeIcon } from "./ModeIcon";
 import { MODES, combatTitle, points, type Player, type Mode } from "./model";
+import type { RankMovement } from "./rankMovement";
 
 type RankedPlayer = Player & { rank: number; points: number };
 export function RankingRows({
@@ -11,6 +18,7 @@ export function RankingRows({
   saved,
   compare,
   effects,
+  movements,
   onPlayer,
   onMode,
   onSave,
@@ -21,6 +29,7 @@ export function RankingRows({
   saved: string[];
   compare: string[];
   effects: string;
+  movements: ReadonlyMap<string, RankMovement>;
   onPlayer: (p: Player) => void;
   onMode: (m: Mode) => void;
   onSave: (p: Player) => void;
@@ -77,69 +86,101 @@ export function RankingRows({
   }, [players, effects]);
   return (
     <div className="ranking-rows" ref={root}>
-      {players.map((p) => (
-        <div
-          className={`player-row ${p.rank <= 3 ? "podium-row podium-" + p.rank : ""}`}
-          key={p.uuid}
-          data-uuid={p.uuid}
-        >
-          <span className="rank-number">
-            {p.rank <= 3 ? <Trophy size={15} /> : null}
-            {p.rank}
-          </span>
-          <button className="player-identity" onClick={() => onPlayer(p)}>
-            <Avatar player={p} />
-            <span>
-              <b>{p.name}</b>
-              <small>{combatTitle(points(p))}</small>
+      {players.map((p) => {
+        const movement = movements.get(p.uuid);
+        return (
+          <div
+            className={`player-row ${p.rank <= 3 ? "podium-row podium-" + p.rank : ""}`}
+            key={p.uuid}
+            data-uuid={p.uuid}
+          >
+            <span className="rank-number">
+              {p.rank <= 3 ? <Trophy size={15} /> : null}
+              {p.rank}
+              {movement && movement.places !== 0 && (
+                <span
+                  className={`rank-movement ${movement.places > 0 ? "movement-up" : "movement-down"}`}
+                  data-help={`${Math.abs(movement.places)} ${Math.abs(movement.places) === 1 ? "place" : "places"} ${movement.places > 0 ? "up" : "down"} since the previous observed ${MODES.find((m) => m.id === mode)!.name} update. This session only.`}
+                  role="img"
+                  tabIndex={0}
+                  aria-label={`${Math.abs(movement.places)} places ${movement.places > 0 ? "up" : "down"} since previous observed update`}
+                >
+                  {movement.places > 0 ? (
+                    <ArrowUp size={9} />
+                  ) : (
+                    <ArrowDown size={9} />
+                  )}{" "}
+                  {Math.abs(movement.places)}
+                </span>
+              )}
             </span>
-          </button>
-          <span className={`region region-${p.region}`}>{p.region}</span>
-          <div className="row-tiers">
-            {mode === "overall" ? (
-              MODES.slice(1).map((m) => {
-                const placement = p.tiers[m.id as Exclude<Mode, "overall">];
-                return placement ? (
-                  <button
-                    key={m.id}
-                    onClick={() => onMode(m.id)}
-                    title={m.name + ": " + placement.tier}
-                    aria-label={`${m.name}: ${placement.tier}. View rankings`}
+            <button className="player-identity" onClick={() => onPlayer(p)}>
+              <Avatar player={p} />
+              <span>
+                <b>{p.name}</b>
+                <small>{combatTitle(points(p))}</small>
+              </span>
+            </button>
+            <span className={`region region-${p.region}`}>{p.region}</span>
+            <div className="row-tiers">
+              {mode === "overall" ? (
+                MODES.slice(1).map((m) => {
+                  const placement = p.tiers[m.id as Exclude<Mode, "overall">];
+                  return placement ? (
+                    <button
+                      key={m.id}
+                      onClick={() => onMode(m.id)}
+                      data-help={`${m.name} / ${placement.tier} / ${points(p, m.id)} points. Open ${m.name} rankings.`}
+                      aria-label={`${m.name}: ${placement.tier}. View rankings`}
+                    >
+                      <ModeIcon mode={m.id} />
+                      <TierBadge tier={placement.tier} />
+                    </button>
+                  ) : null;
+                })
+              ) : (
+                <TierBadge tier={p.tiers[mode]!.tier} interactive />
+              )}
+            </div>
+            <span className="row-points">
+              {p.points}
+              <small>
+                {movement && movement.points !== 0 ? (
+                  <span
+                    className={`point-movement ${movement.points > 0 ? "movement-up" : "movement-down"}`}
+                    tabIndex={0}
+                    data-help={`Points changed by ${movement.points > 0 ? "+" : ""}${movement.points} since the previous observed update. This session only.`}
                   >
-                    <ModeIcon mode={m.id} />
-                    <TierBadge tier={placement.tier} />
-                  </button>
-                ) : null;
-              })
-            ) : (
-              <TierBadge tier={p.tiers[mode]!.tier} />
-            )}
+                    {movement.points > 0 ? "+" : ""}
+                    {movement.points} pts
+                  </span>
+                ) : (
+                  "pts"
+                )}
+              </small>
+            </span>
+            <div className="row-actions">
+              <button
+                aria-label={`${saved.includes(p.uuid) ? "Unwatch" : "Watch"} ${p.name}`}
+                aria-pressed={saved.includes(p.uuid)}
+                onClick={() => onSave(p)}
+              >
+                <Star
+                  size={16}
+                  fill={saved.includes(p.uuid) ? "currentColor" : "none"}
+                />
+              </button>
+              <button
+                aria-label={`Compare ${p.name}`}
+                aria-pressed={compare.includes(p.uuid)}
+                onClick={() => onCompare(p)}
+              >
+                <GitCompareArrows size={16} />
+              </button>
+            </div>
           </div>
-          <span className="row-points">
-            {p.points}
-            <small>pts</small>
-          </span>
-          <div className="row-actions">
-            <button
-              aria-label={`${saved.includes(p.uuid) ? "Unwatch" : "Watch"} ${p.name}`}
-              aria-pressed={saved.includes(p.uuid)}
-              onClick={() => onSave(p)}
-            >
-              <Star
-                size={16}
-                fill={saved.includes(p.uuid) ? "currentColor" : "none"}
-              />
-            </button>
-            <button
-              aria-label={`Compare ${p.name}`}
-              aria-pressed={compare.includes(p.uuid)}
-              onClick={() => onCompare(p)}
-            >
-              <GitCompareArrows size={16} />
-            </button>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

@@ -2,6 +2,8 @@
 
 Implemented on `feat/flagship-arena`, based on `0c336b7548bbd6ac9b2d37db9a5120b96ad23748`. Prepared for GitHub review; production was not deployed and main was not changed.
 
+This document records the initial implementation sample at `df53f03`. Subsequent work and current verification are in [CONTINUATION_REPORT.md](CONTINUATION_REPORT.md), including Firefox/WebKit coverage, observed rank changes, profile-card downloads and renderer measurements. The original measurements below are retained as historical evidence.
+
 ## What changed
 
 - Rebuilt the shared interface around an obsidian/ivory/gold system with the supplied GlobalTiers artwork, original tier colors and Minecraft mode identities intact. Removed five competing old visual layers, oversized background geography, duplicate light planes, and decorative row sweeps. Source CSS is separated into interface, dialog, competitive-tool and responsive responsibilities and consistently formatted.

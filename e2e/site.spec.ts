@@ -444,7 +444,9 @@ test("advanced ranking tools filter, share URL state and export real rows", asyn
     page.getByRole("combobox", { name: "Filter by tier" }),
   ).toHaveValue("HT3");
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download rankings CSV" }).click();
+  await page
+    .getByRole("button", { name: "Export — download rankings CSV" })
+    .click();
   const file = await download;
   expect(file.suggestedFilename()).toBe("globaltiers-overall.csv");
   const { readFile } = await import("node:fs/promises");
@@ -493,7 +495,9 @@ test("live insights navigate modes and points planner never changes published da
   await expect(dialog.locator(".planner-score strong")).toHaveText("0");
   await page.keyboard.press("Escape");
   await expect(page.locator(".player-row")).toHaveCount(2);
-  await page.getByRole("button", { name: "Explore Sword rankings" }).click();
+  await page
+    .getByRole("button", { name: "Sword 2 players — Explore Sword rankings" })
+    .click();
   await expect(
     page.getByRole("tab", { name: "Sword", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
@@ -677,12 +681,12 @@ test("focus mode and compact density persist without changing the ranking data",
   await page.getByRole("button", { name: "Compact", exact: true }).click();
   await page.reload();
   await expect(
-    page.getByRole("button", { name: "Focus rankings", exact: true }),
+    page.getByRole("button", { name: "Exit focus rankings", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
   await expect(page.locator(".player-row")).toHaveCount(2);
   await page
-    .getByRole("button", { name: "Focus rankings", exact: true })
+    .getByRole("button", { name: "Exit focus rankings", exact: true })
     .click();
   await expect(page.locator(".activity-rail")).toBeVisible();
 });

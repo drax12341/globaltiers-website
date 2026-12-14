@@ -56,6 +56,8 @@ import { SavedViews } from "./SavedViews";
 import { ArenaStage } from "./ArenaStage";
 import { RankingRows } from "./RankingRows";
 import { EarthGlobe } from "./EarthGlobe";
+import { HelpTooltip } from "./HelpTooltip";
+import { useRankMovement } from "./useRankMovement";
 function stored<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -147,6 +149,7 @@ export default function App() {
     toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const players = data?.players || [],
     events = data?.events || [];
+  const movements = useRankMovement(data?.players, filters.mode);
   const results = useMemo(
     () => ranked(players, filters, saved),
     [players, filters, saved],
@@ -306,6 +309,7 @@ export default function App() {
       </a>
       <ScrollTools />
       <Scene effects={effects} scene={scene} />
+      <HelpTooltip />
       <header className="site-nav">
         <a className="brand" href="#top" aria-label="GlobalTiers home">
           <span className="brand-mark">
@@ -345,11 +349,10 @@ export default function App() {
           <button
             className="command-trigger"
             onClick={() => setCommandOpen(true)}
-            aria-label="Open search and command menu"
+            aria-label="Quick search Ctrl K — open search and command menu"
           >
             <Search size={16} />
-            <span>Quick search</span>
-            <kbd>Ctrl K</kbd>
+            <span>Quick search</span> <kbd>Ctrl K</kbd>
           </button>
           <button
             className="icon-button atmosphere-button"
@@ -360,7 +363,7 @@ export default function App() {
           </button>
           <a
             className="button nav-discord"
-            aria-label="Join the GlobalTiers Discord"
+            aria-label="Join Discord — GlobalTiers community"
             href={DISCORD}
             target="_blank"
             rel="noreferrer"
@@ -413,7 +416,7 @@ export default function App() {
             <div className="heading-tools">
               <button
                 className="focus-toggle"
-                aria-label="Focus rankings"
+                aria-label={focus ? "Exit focus rankings" : "Focus rankings"}
                 aria-pressed={focus}
                 onClick={() => setFocus((v) => !v)}
               >
@@ -650,6 +653,7 @@ export default function App() {
                       saved={saved}
                       compare={compare}
                       effects={effects}
+                      movements={movements}
                       onPlayer={openPlayer}
                       onMode={changeMode}
                       onSave={toggleSaved}

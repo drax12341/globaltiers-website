@@ -112,7 +112,7 @@ export function RankingTools({
               notify("Copy the leaderboard link from your address bar.");
             }
           }}
-          aria-label="Copy leaderboard link"
+          aria-label="Share view — copy leaderboard link"
         >
           <Link size={15} />
           <span>Share view</span>
@@ -120,7 +120,7 @@ export function RankingTools({
         <button
           onClick={download}
           disabled={!results.length}
-          aria-label="Download rankings CSV"
+          aria-label="Export — download rankings CSV"
         >
           <Download size={15} />
           <span>Export</span>
@@ -198,13 +198,12 @@ export function CommunityInsights({
                 <button
                   key={m.id}
                   onClick={() => onMode(m.id)}
-                  aria-label={`Explore ${m.name} rankings`}
+                  aria-label={`${m.name} ${count ?? "-"} players — Explore ${m.name} rankings`}
                   style={{ "--mode-color": m.color } as React.CSSProperties}
                 >
                   <ModeIcon mode={m.id} />
                   <span>
-                    <b>{m.name}</b>
-                    <small>{count ?? "-"} players</small>
+                    <b>{m.name}</b> <small>{count ?? "-"} players</small>
                   </span>
                   <i className="population-track">
                     <i style={{ width: percent + "%" }} />

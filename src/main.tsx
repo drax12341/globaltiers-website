@@ -5,6 +5,7 @@ import "./ui.css";
 import "./dialogs.css";
 import "./competitive.css";
 import "./responsive.css";
+import "./continuation.css";
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />
