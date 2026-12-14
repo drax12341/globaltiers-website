@@ -15,7 +15,10 @@ export function useFeed() {
     const c = new AbortController();
     controller.current = c;
     let timedOut = false;
-    const timeout = setTimeout(() => { timedOut = true; c.abort(); }, 12000);
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      c.abort();
+    }, 12000);
     try {
       const response = await fetch(API_URL, {
         signal: c.signal,

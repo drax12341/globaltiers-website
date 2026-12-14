@@ -1,0 +1,23 @@
+{
+  "base": "0c336b7548bbd6ac9b2d37db9a5120b96ad23748",
+  "initialJs": {
+    "before": {
+      "bytes": 259827,
+      "gzip": 79984
+    },
+    "after": {
+      "bytes": 266037,
+      "gzip": 82308
+    }
+  },
+  "css": {
+    "before": {
+      "bytes": 110910,
+      "gzip": 25552
+    },
+    "after": {
+      "bytes": 61228,
+      "gzip": 13093
+    }
+  }
+}

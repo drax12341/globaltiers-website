@@ -1,0 +1,126 @@
+import { MODES, POINTS, combatTitle, points, type Player } from "./model.ts";
+
+// Match the existing tier badge inks in ui.css.
+const TIER_INK = ["#f0d398", "#b7d8e6", "#ddba91", "#9bcbae", "#c3c4d2"];
+export function profileCardData(player: Player) {
+  return {
+    name: player.name,
+    region: player.region,
+    score: points(player),
+    title: combatTitle(points(player)),
+    modes: MODES.filter((mode) => mode.id !== "overall").map((mode) => ({
+      name: mode.name,
+      color: mode.color,
+      tier: player.tiers[mode.id]?.tier ?? null,
+      points: player.tiers[mode.id] ? POINTS[player.tiers[mode.id]!.tier] : 0,
+    })),
+    url: `https://drax12341.github.io/globaltiers-website/?player=${encodeURIComponent(player.uuid)}`,
+  };
+}
+async function image(url: string): Promise<HTMLImageElement> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+  if (!response.ok) throw Error("Image unavailable");
+  const source = URL.createObjectURL(await response.blob());
+  try {
+    const img = new Image();
+    img.src = source;
+    await img.decode();
+    return img;
+  } finally {
+    URL.revokeObjectURL(source);
+  }
+}
+export async function renderProfileCard(player: Player): Promise<Blob> {
+  const data = profileCardData(player);
+  await document.fonts.ready;
+  const [logo, avatar] = await Promise.allSettled([
+    image(import.meta.env.BASE_URL + "brand/globaltiers.webp"),
+    image(`https://mc-heads.net/avatar/${player.uuid}/160`),
+  ]);
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 720;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw Error("Image export unavailable in this browser");
+  const text = (
+    value: string,
+    x: number,
+    y: number,
+    size: number,
+    color = "#f0f0e9",
+    weight = 500,
+  ) => {
+    ctx.fillStyle = color;
+    ctx.font = `${weight} ${size}px Manrope, system-ui, sans-serif`;
+    ctx.fillText(value, x, y);
+  };
+  ctx.fillStyle = "#0c0e0e";
+  ctx.fillRect(0, 0, 1200, 720);
+  ctx.fillStyle = "#e4c384";
+  ctx.fillRect(48, 50, 5, 39);
+  if (logo.status === "fulfilled") ctx.drawImage(logo.value, 68, 43, 52, 52);
+  text(
+    "GlobalTiers",
+    logo.status === "fulfilled" ? 134 : 72,
+    78,
+    27,
+    "#f0f0e9",
+    800,
+  );
+  text("MINECRAFT PVP / PLAYER CARD", 780, 75, 14, "#a1aaa5", 650);
+  ctx.fillStyle = "#ffffff18";
+  ctx.fillRect(48, 117, 1104, 1);
+  let nameX = 48;
+  if (avatar.status === "fulfilled") {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(avatar.value, 48, 154, 106, 106);
+    ctx.imageSmoothingEnabled = true;
+    nameX = 180;
+  }
+  text(data.name, nameX, 198, 43, "#f0f0e9", 800);
+  text(data.title, nameX, 233, 19, "#e4c384", 650);
+  text(data.region + " REGION", nameX, 262, 13, "#a1aaa5", 650);
+  text(String(data.score), 990, 208, 58, "#f0f0e9", 750);
+  text("OVERALL POINTS", 988, 239, 12, "#a1aaa5", 650);
+  text("CURRENT PLACEMENTS", 48, 318, 13, "#a1aaa5", 700);
+  for (let i = 0; i < data.modes.length; i++) {
+    const mode = data.modes[i],
+      x = 48 + (i % 4) * 282,
+      y = 343 + Math.floor(i / 4) * 112;
+    ctx.fillStyle = "#151a17";
+    ctx.fillRect(x, y, 258, 93);
+    ctx.fillStyle = mode.color;
+    ctx.fillRect(x, y, 3, 93);
+    text(mode.name, x + 18, y + 28, 17, "#e0e5dc", 650);
+    text(
+      mode.tier ?? "Not tested",
+      x + 18,
+      y + 65,
+      mode.tier ? 26 : 16,
+      mode.tier ? TIER_INK[Number(mode.tier.slice(-1)) - 1] : "#a1aaa5",
+      700,
+    );
+    if (mode.tier)
+      text(mode.points + " pts", x + 174, y + 64, 13, "#a1aaa5", 500);
+  }
+  ctx.fillStyle = "#ffffff18";
+  ctx.fillRect(48, 596, 1104, 1);
+  text(data.url.replace("https://", ""), 48, 630, 14, "#b3bfae", 500);
+  text(
+    "Captured " +
+      new Date().toISOString().slice(0, 10) +
+      " UTC / Current public tiers",
+    48,
+    663,
+    12,
+    "#a1aaa5",
+  );
+  text("Not an official Minecraft service.", 48, 691, 11, "#899283");
+  return new Promise((resolve, reject) =>
+    canvas.toBlob(
+      (blob) =>
+        blob ? resolve(blob) : reject(Error("Could not encode profile card")),
+      "image/png",
+    ),
+  );
+}

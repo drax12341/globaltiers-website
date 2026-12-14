@@ -1,0 +1,3096 @@
+{
+  "researchDate": "2026-12-13",
+  "method": "Isolated Playwright Google Chrome, desktop 1440x1000 and mobile 390x844, DPR 1",
+  "note": "Body and element copy omitted; raw private scratch capture remains ignored. Public technical rendering metadata only.",
+  "sites": [
+    {
+      "host": "www.igloo.inc",
+      "errors": [],
+      "screenshots": [
+        "artifacts/research/deep/www.igloo.inc-settled.jpg",
+        "artifacts/research/deep/www.igloo.inc-wheel-1.jpg",
+        "artifacts/research/deep/www.igloo.inc-wheel-2.jpg",
+        "artifacts/research/deep/www.igloo.inc-wheel-3.jpg",
+        "artifacts/research/deep/www.igloo.inc-mobile.jpg"
+      ],
+      "before": {
+        "title": "Igloo Inc.",
+        "url": "https://www.igloo.inc/",
+        "scrollY": 0,
+        "height": 1000,
+        "canvases": [],
+        "typography": [],
+        "animations": [],
+        "overflow": false
+      },
+      "after": {
+        "title": "Igloo Inc.",
+        "url": "https://www.igloo.inc/",
+        "scrollY": 0,
+        "height": 1000,
+        "canvases": [],
+        "typography": [],
+        "animations": [],
+        "overflow": false
+      },
+      "mobile": {
+        "title": "Igloo Inc.",
+        "url": "https://www.igloo.inc/",
+        "scrollY": 0,
+        "height": 844,
+        "canvases": [],
+        "typography": [],
+        "animations": [],
+        "overflow": false
+      }
+    },
+    {
+      "host": "lusion.co",
+      "errors": [],
+      "screenshots": [
+        "artifacts/research/deep/lusion.co-settled.jpg",
+        "artifacts/research/deep/lusion.co-wheel-1.jpg",
+        "artifacts/research/deep/lusion.co-wheel-2.jpg",
+        "artifacts/research/deep/lusion.co-wheel-3.jpg",
+        "artifacts/research/deep/lusion.co-mobile.jpg"
+      ],
+      "before": {
+        "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+        "url": "https://lusion.co/",
+        "scrollY": 0,
+        "height": 1000,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          },
+          {
+            "width": 45,
+            "height": 45,
+            "rect": {
+              "width": 44.796875,
+              "height": 44.796875
+            }
+          },
+          {
+            "width": 1442,
+            "height": 1002,
+            "rect": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "color 0.25s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "color 0.5s",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "87.5px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(43, 46, 58)",
+            "radius": "87.5px",
+            "transition": "color 0.4s, background-color 0.4s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(228, 230, 239)",
+            "radius": "87.5px",
+            "transition": "color 0.4s, background-color 0.4s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "20px",
+            "lineHeight": "23px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      },
+      "after": {
+        "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+        "url": "https://lusion.co/",
+        "scrollY": 0,
+        "height": 1000,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          },
+          {
+            "width": 45,
+            "height": 45,
+            "rect": {
+              "width": 44.796875,
+              "height": 44.796875
+            }
+          },
+          {
+            "width": 1442,
+            "height": 1002,
+            "rect": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "color 0.25s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "color 0.5s",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "87.5px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgb(43, 46, 58)",
+            "radius": "87.5px",
+            "transition": "color 0.4s, background-color 0.4s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(228, 230, 239)",
+            "radius": "87.5px",
+            "transition": "color 0.4s, background-color 0.4s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "20px",
+            "lineHeight": "23px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      },
+      "mobile": {
+        "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+        "url": "https://lusion.co/",
+        "scrollY": 0,
+        "height": 844,
+        "canvases": [
+          {
+            "width": 390,
+            "height": 844,
+            "rect": {
+              "width": 390,
+              "height": 844
+            }
+          },
+          {
+            "width": 0,
+            "height": 0,
+            "rect": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "width": 392,
+            "height": 846,
+            "rect": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "color 0.25s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "color 0.5s",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "87.5px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "14px",
+            "lineHeight": "16.1px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(228, 230, 239)",
+            "radius": "87.5px",
+            "transition": "color 0.4s, background-color 0.4s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "16px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(255, 255, 255)",
+            "radius": "10px",
+            "transition": "transform 0.5s cubic-bezier(0.4, 0, 0.1, 1) 0.04s, opacity 0.5s cubic-bezier(0.4, 0, 0.1, 1) 0.04s",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "Aeonik",
+            "size": "16px",
+            "lineHeight": "18.4px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(0, 0, 0)",
+            "radius": "10px",
+            "transition": "transform 0.5s cubic-bezier(0.4, 0, 0.1, 1) 0.02s, opacity 0.5s cubic-bezier(0.4, 0, 0.1, 1) 0.02s",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "Aeonik",
+            "size": "23.4px",
+            "lineHeight": "25.74px",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "host": "zentry.com",
+      "errors": [],
+      "screenshots": [
+        "artifacts/research/deep/zentry.com-settled.jpg",
+        "artifacts/research/deep/zentry.com-wheel-1.jpg",
+        "artifacts/research/deep/zentry.com-wheel-2.jpg",
+        "artifacts/research/deep/zentry.com-wheel-3.jpg",
+        "artifacts/research/deep/zentry.com-mobile.jpg"
+      ],
+      "before": {
+        "title": "Zentry: Human-Agentic OS Where Life, AI, and Data Converge | Zentry",
+        "url": "https://zentry.com/",
+        "scrollY": 0,
+        "height": 14855,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          },
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "transform 0.5s",
+            "ease": "ease"
+          },
+          {
+            "tag": "NAV",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "9px",
+            "lineHeight": "9px",
+            "spacing": "0.18px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "9px",
+            "lineHeight": "9px",
+            "spacing": "0.18px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "NAV",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "lineHeight": "10.8px",
+            "spacing": "0.216px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "lineHeight": "10.8px",
+            "spacing": "0.216px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "lineHeight": "10.8px",
+            "spacing": "0.216px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ZentryScreamer, \"Helvetica Neue\", sans-serif",
+            "size": "180px",
+            "lineHeight": "147.6px",
+            "spacing": "-1.8px",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": false
+      },
+      "after": {
+        "title": "Zentry: Human-Agentic OS Where Life, AI, and Data Converge | Zentry",
+        "url": "https://zentry.com/",
+        "scrollY": 4800,
+        "height": 14855,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          },
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "transform 0.5s",
+            "ease": "ease"
+          },
+          {
+            "tag": "NAV",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "9px",
+            "lineHeight": "9px",
+            "spacing": "0.18px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "9px",
+            "lineHeight": "9px",
+            "spacing": "0.18px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "NAV",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "lineHeight": "17.28px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "lineHeight": "10.8px",
+            "spacing": "0.216px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "lineHeight": "10.8px",
+            "spacing": "0.216px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "lineHeight": "10.8px",
+            "spacing": "0.216px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ZentryScreamer, \"Helvetica Neue\", sans-serif",
+            "size": "180px",
+            "lineHeight": "147.6px",
+            "spacing": "-1.8px",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": false
+      },
+      "mobile": {
+        "title": "Zentry: Human-Agentic OS Where Life, AI, and Data Converge | Zentry",
+        "url": "https://zentry.com/",
+        "scrollY": 0,
+        "height": 13116,
+        "canvases": [
+          {
+            "width": 390,
+            "height": 844,
+            "rect": {
+              "width": 390,
+              "height": 844
+            }
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "rect": {
+              "width": 468,
+              "height": 1012.800048828125
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "normal",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "transform 0.5s",
+            "ease": "ease"
+          },
+          {
+            "tag": "NAV",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "normal",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "normal",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "normal",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.4px",
+            "lineHeight": "10.4px",
+            "spacing": "0.208px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "normal",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.4px",
+            "lineHeight": "10.4px",
+            "spacing": "0.208px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "NAV",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "normal",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.4px",
+            "lineHeight": "10.4px",
+            "spacing": "0.208px",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.4px",
+            "lineHeight": "10.4px",
+            "spacing": "0.208px",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.4px",
+            "lineHeight": "10.4px",
+            "spacing": "0.208px",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ZentryScreamer, \"Helvetica Neue\", sans-serif",
+            "size": "104px",
+            "lineHeight": "85.28px",
+            "spacing": "-1.04px",
+            "color": "rgb(223, 223, 242)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": true
+      }
+    },
+    {
+      "host": "kprverse.com",
+      "errors": [],
+      "screenshots": [
+        "artifacts/research/deep/kprverse.com-settled.jpg",
+        "artifacts/research/deep/kprverse.com-wheel-1.jpg",
+        "artifacts/research/deep/kprverse.com-wheel-2.jpg",
+        "artifacts/research/deep/kprverse.com-wheel-3.jpg",
+        "artifacts/research/deep/kprverse.com-mobile.jpg"
+      ],
+      "before": {
+        "title": "KPR | Story",
+        "url": "https://kprverse.com/",
+        "scrollY": 0,
+        "height": 17996,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "H1",
+            "font": "Hexaframe, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "273.6px",
+            "lineHeight": "218.88px",
+            "spacing": "-27.36px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "lineHeight": "133.661px",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "lineHeight": "133.661px",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "lineHeight": "133.661px",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "lineHeight": "42.12px",
+            "spacing": "-3.276px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "ABCWhyte",
+            "size": "16.2px",
+            "lineHeight": "16.2px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "lineHeight": "42.12px",
+            "spacing": "-3.276px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "lineHeight": "42.12px",
+            "spacing": "-3.276px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "Hexaframe, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "410px",
+            "lineHeight": "410px",
+            "spacing": "-41px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "lineHeight": "42.12px",
+            "spacing": "-3.276px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "18.9px",
+            "lineHeight": "22.68px",
+            "spacing": "-0.567px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "18.9px",
+            "lineHeight": "22.68px",
+            "spacing": "-0.567px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": false
+      },
+      "after": {
+        "title": "KPR | Story",
+        "url": "https://kprverse.com/",
+        "scrollY": 4800,
+        "height": 17996,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "H1",
+            "font": "Hexaframe, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "273.6px",
+            "lineHeight": "218.88px",
+            "spacing": "-27.36px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "lineHeight": "133.661px",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "lineHeight": "133.661px",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "lineHeight": "133.661px",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "lineHeight": "42.12px",
+            "spacing": "-3.276px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "ABCWhyte",
+            "size": "16.2px",
+            "lineHeight": "16.2px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "lineHeight": "42.12px",
+            "spacing": "-3.276px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "lineHeight": "42.12px",
+            "spacing": "-3.276px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "Hexaframe, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "410px",
+            "lineHeight": "410px",
+            "spacing": "-41px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "lineHeight": "42.12px",
+            "spacing": "-3.276px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "18.9px",
+            "lineHeight": "22.68px",
+            "spacing": "-0.567px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "18.9px",
+            "lineHeight": "22.68px",
+            "spacing": "-0.567px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": false
+      },
+      "mobile": {
+        "title": "KPR | Story",
+        "url": "https://kprverse.com/",
+        "scrollY": 4800,
+        "height": 14588,
+        "canvases": [
+          {
+            "width": 390,
+            "height": 844,
+            "rect": {
+              "width": 390,
+              "height": 844
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "H1",
+            "font": "Hexaframe, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "72.8px",
+            "lineHeight": "58.24px",
+            "spacing": "-7.28px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "56.16px",
+            "lineHeight": "53.04px",
+            "spacing": "-4.4928px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "56.16px",
+            "lineHeight": "53.04px",
+            "spacing": "-4.4928px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H1",
+            "font": "ABCWhytePlus",
+            "size": "56.16px",
+            "lineHeight": "53.04px",
+            "spacing": "-4.4928px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "ABCWhyte",
+            "size": "15.6px",
+            "lineHeight": "15.6px",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "26px",
+            "lineHeight": "24.7px",
+            "spacing": "-1.82px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "26px",
+            "lineHeight": "24.7px",
+            "spacing": "-1.82px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "Hexaframe, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "166.4px",
+            "lineHeight": "166.4px",
+            "spacing": "-16.64px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "26px",
+            "lineHeight": "24.7px",
+            "spacing": "-1.82px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "-0.4368px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "-0.4368px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "H2",
+            "font": "ABCWhytePlus",
+            "size": "14.56px",
+            "lineHeight": "17.472px",
+            "spacing": "-0.4368px",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": false
+      }
+    },
+    {
+      "host": "activetheory.net",
+      "errors": [],
+      "screenshots": [
+        "artifacts/research/deep/activetheory.net-settled.jpg",
+        "artifacts/research/deep/activetheory.net-wheel-1.jpg",
+        "artifacts/research/deep/activetheory.net-wheel-2.jpg",
+        "artifacts/research/deep/activetheory.net-wheel-3.jpg",
+        "artifacts/research/deep/activetheory.net-mobile.jpg"
+      ],
+      "before": {
+        "title": "Active Theory · Creative Digital Experiences",
+        "url": "https://activetheory.net/",
+        "scrollY": 0,
+        "height": 1000,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "nbarchitekt, monospace",
+            "size": "14px",
+            "lineHeight": "21px",
+            "spacing": "normal",
+            "color": "rgb(198, 198, 198)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Arial",
+            "size": "13.3333px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(156, 165, 255, 0.333)",
+            "radius": "500px",
+            "transition": "0.2s ease-out",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Arial",
+            "size": "13.3333px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0.333)",
+            "radius": "500px",
+            "transition": "0.2s ease-out",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "nbarchitekt, monospace",
+            "size": "14px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(255, 255, 255, 0.1)",
+            "radius": "5px",
+            "transition": "0.4s ease-out",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "nbarchitekt, monospace",
+            "size": "14px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)",
+            "background": "rgba(255, 255, 255, 0.1)",
+            "radius": "5px",
+            "transition": "0.4s ease-out",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 9000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 9000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      },
+      "after": {
+        "title": "Active Theory · Creative Digital Experiences",
+        "url": "https://activetheory.net/",
+        "scrollY": 0,
+        "height": 1000,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 9000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 9000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      },
+      "mobile": {
+        "title": "Active Theory · Creative Digital Experiences",
+        "url": "https://activetheory.net/work",
+        "scrollY": 0,
+        "height": 844,
+        "canvases": [
+          {
+            "width": 390,
+            "height": 844,
+            "rect": {
+              "width": 390,
+              "height": 844
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Times New Roman\"",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 750,
+              "direction": "alternate",
+              "duration": 1500,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "alternate",
+              "duration": 1500,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 1500,
+              "direction": "alternate",
+              "duration": 1500,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 9000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 9000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "host": "bruno-simon.com",
+      "errors": [],
+      "screenshots": [
+        "artifacts/research/deep/bruno-simon.com-settled.jpg",
+        "artifacts/research/deep/bruno-simon.com-wheel-1.jpg",
+        "artifacts/research/deep/bruno-simon.com-wheel-2.jpg",
+        "artifacts/research/deep/bruno-simon.com-wheel-3.jpg",
+        "artifacts/research/deep/bruno-simon.com-mobile.jpg"
+      ],
+      "before": {
+        "title": "Bruno          🚗   🌳         ",
+        "url": "https://bruno-simon.com/",
+        "scrollY": 0,
+        "height": 1000,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "BUTTON",
+            "font": "Nunito, sans-serif",
+            "size": "20px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Nunito, sans-serif",
+            "size": "20px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": false
+      },
+      "after": {
+        "title": "Bruno          🚗   🌳         ",
+        "url": "https://bruno-simon.com/",
+        "scrollY": 0,
+        "height": 1000,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "BUTTON",
+            "font": "Nunito, sans-serif",
+            "size": "20px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Nunito, sans-serif",
+            "size": "20px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": false
+      },
+      "mobile": {
+        "title": "Bruno          🚗   🌳         ",
+        "url": "https://bruno-simon.com/",
+        "scrollY": 0,
+        "height": 844,
+        "canvases": [
+          {
+            "width": 390,
+            "height": 844,
+            "rect": {
+              "width": 390,
+              "height": 844
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "BUTTON",
+            "font": "Nunito, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "BUTTON",
+            "font": "Nunito, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [],
+        "overflow": false
+      }
+    },
+    {
+      "host": "labs.noomoagency.com",
+      "errors": [],
+      "screenshots": [
+        "artifacts/research/deep/labs.noomoagency.com-settled.jpg",
+        "artifacts/research/deep/labs.noomoagency.com-wheel-1.jpg",
+        "artifacts/research/deep/labs.noomoagency.com-wheel-2.jpg",
+        "artifacts/research/deep/labs.noomoagency.com-wheel-3.jpg",
+        "artifacts/research/deep/labs.noomoagency.com-mobile.jpg"
+      ],
+      "before": {
+        "title": "Noomo Labs",
+        "url": "https://labs.noomoagency.com/",
+        "scrollY": 0,
+        "height": 10500,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"IBM Plex Mono\"",
+            "size": "13px",
+            "lineHeight": "13px",
+            "spacing": "0.39px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"IBM Plex Mono\"",
+            "size": "13px",
+            "lineHeight": "13px",
+            "spacing": "0.39px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"IBM Plex Mono\"",
+            "size": "13px",
+            "lineHeight": "13px",
+            "spacing": "0.39px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "108px",
+            "lineHeight": "82.08px",
+            "spacing": "-2.3px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "108px",
+            "lineHeight": "82.08px",
+            "spacing": "-2.3px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "108px",
+            "lineHeight": "82.08px",
+            "spacing": "-2.3px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      },
+      "after": {
+        "title": "Noomo Labs",
+        "url": "https://labs.noomoagency.com/",
+        "scrollY": 0,
+        "height": 10500,
+        "canvases": [
+          {
+            "width": 1440,
+            "height": 1000,
+            "rect": {
+              "width": 1440,
+              "height": 1000
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"IBM Plex Mono\"",
+            "size": "13px",
+            "lineHeight": "13px",
+            "spacing": "0.39px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"IBM Plex Mono\"",
+            "size": "13px",
+            "lineHeight": "13px",
+            "spacing": "0.39px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"IBM Plex Mono\"",
+            "size": "13px",
+            "lineHeight": "13px",
+            "spacing": "0.39px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "108px",
+            "lineHeight": "82.08px",
+            "spacing": "-2.3px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "108px",
+            "lineHeight": "82.08px",
+            "spacing": "-2.3px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "108px",
+            "lineHeight": "82.08px",
+            "spacing": "-2.3px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      },
+      "mobile": {
+        "title": "Noomo Labs",
+        "url": "https://labs.noomoagency.com/",
+        "scrollY": 0,
+        "height": 10422,
+        "canvases": [
+          {
+            "width": 390,
+            "height": 844,
+            "rect": {
+              "width": 390,
+              "height": 844
+            }
+          }
+        ],
+        "typography": [
+          {
+            "tag": "HEADER",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "48px",
+            "lineHeight": "44.64px",
+            "spacing": "0.96px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "48px",
+            "lineHeight": "44.64px",
+            "spacing": "0.96px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "48px",
+            "lineHeight": "44.64px",
+            "spacing": "0.96px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "48px",
+            "lineHeight": "44.64px",
+            "spacing": "0.96px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "38px",
+            "lineHeight": "35.34px",
+            "spacing": "0.76px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "38px",
+            "lineHeight": "35.34px",
+            "spacing": "0.76px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "38px",
+            "lineHeight": "35.34px",
+            "spacing": "0.76px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "38px",
+            "lineHeight": "35.34px",
+            "spacing": "0.76px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "\"Source Sans Pro\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "size": "16px",
+            "lineHeight": "normal",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 238)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          },
+          {
+            "tag": "A",
+            "font": "DrukMedium",
+            "size": "59.67px",
+            "lineHeight": "45.3492px",
+            "spacing": "-2.3px",
+            "color": "rgb(0, 0, 0)",
+            "background": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "transition": "all",
+            "ease": "ease"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ]
+}

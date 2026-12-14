@@ -1,0 +1,125 @@
+{
+  "researchDate": "2026-12-13",
+  "purpose": "Reference review evidence only; not site runtime assets",
+  "items": [
+    {
+      "name": "igloo",
+      "url": "https://www.igloo.inc/",
+      "desktop": "captures/igloo-desktop.jpg",
+      "mobile": "captures/igloo-mobile.jpg",
+      "scroll": "captures/igloo-scroll.jpg",
+      "desktopSource": "deep/www.igloo.inc-settled.jpg",
+      "mobileSource": "deep/www.igloo.inc-mobile.jpg"
+    },
+    {
+      "name": "lusion",
+      "url": "https://lusion.co/",
+      "desktop": "captures/lusion-desktop.jpg",
+      "mobile": "captures/lusion-mobile.jpg",
+      "scroll": "captures/lusion-scroll.jpg",
+      "desktopSource": "deep/lusion.co-settled.jpg",
+      "mobileSource": "lusion.co-mobile.jpg"
+    },
+    {
+      "name": "zentry",
+      "url": "https://zentry.com/",
+      "desktop": "captures/zentry-desktop.jpg",
+      "mobile": "captures/zentry-mobile.jpg",
+      "scroll": "captures/zentry-scroll.jpg",
+      "desktopSource": "deep/zentry.com-settled.jpg",
+      "mobileSource": "deep/zentry.com-mobile.jpg"
+    },
+    {
+      "name": "kpr",
+      "url": "https://kprverse.com/",
+      "desktop": "captures/kpr-desktop.jpg",
+      "mobile": "captures/kpr-mobile.jpg",
+      "scroll": "captures/kpr-scroll.jpg",
+      "desktopSource": "deep/kprverse.com-settled.jpg",
+      "mobileSource": "deep/kprverse.com-mobile.jpg"
+    },
+    {
+      "name": "active-theory",
+      "url": "https://activetheory.net/",
+      "desktop": "captures/active-theory-desktop.jpg",
+      "mobile": "captures/active-theory-mobile.jpg",
+      "scroll": "captures/active-theory-scroll.jpg",
+      "desktopSource": "deep/activetheory.net-settled.jpg",
+      "mobileSource": "deep/activetheory.net-mobile.jpg"
+    },
+    {
+      "name": "bruno",
+      "url": "https://bruno-simon.com/",
+      "desktop": "captures/bruno-desktop.jpg",
+      "mobile": "captures/bruno-mobile.jpg",
+      "scroll": "captures/bruno-scroll.jpg",
+      "desktopSource": "deep/bruno-simon.com-entered.jpg",
+      "mobileSource": "deep/bruno-simon.com-mobile.jpg",
+      "interaction": "captures/bruno-interaction.jpg"
+    },
+    {
+      "name": "noomo",
+      "url": "https://labs.noomoagency.com/",
+      "desktop": "captures/noomo-desktop.jpg",
+      "mobile": "captures/noomo-mobile.jpg",
+      "scroll": "captures/noomo-scroll.jpg",
+      "desktopSource": "deep/labs.noomoagency.com-entered.jpg",
+      "mobileSource": "labs.noomoagency.com-mobile.jpg",
+      "interaction": "captures/noomo-interaction.jpg"
+    },
+    {
+      "name": "linear",
+      "url": "https://linear.app/",
+      "desktop": "captures/linear-desktop.jpg",
+      "mobile": "captures/linear-mobile.jpg",
+      "scroll": "captures/linear-scroll.jpg",
+      "desktopSource": "linear.app-top.jpg",
+      "mobileSource": "linear.app-mobile.jpg"
+    },
+    {
+      "name": "raycast",
+      "url": "https://raycast.com/",
+      "desktop": "captures/raycast-desktop.jpg",
+      "mobile": "captures/raycast-mobile.jpg",
+      "scroll": "captures/raycast-scroll.jpg",
+      "desktopSource": "raycast.com-top.jpg",
+      "mobileSource": "raycast.com-mobile.jpg"
+    },
+    {
+      "name": "stripe",
+      "url": "https://stripe.com/",
+      "desktop": "captures/stripe-desktop.jpg",
+      "mobile": "captures/stripe-mobile.jpg",
+      "scroll": "captures/stripe-scroll.jpg",
+      "desktopSource": "stripe.com-top.jpg",
+      "mobileSource": "stripe.com-mobile.jpg"
+    },
+    {
+      "name": "vercel",
+      "url": "https://vercel.com/",
+      "desktop": "captures/vercel-desktop.jpg",
+      "mobile": "captures/vercel-mobile.jpg",
+      "scroll": "captures/vercel-scroll.jpg",
+      "desktopSource": "vercel.com-top.jpg",
+      "mobileSource": "vercel.com-mobile.jpg"
+    },
+    {
+      "name": "apple",
+      "url": "https://www.apple.com/",
+      "desktop": "captures/apple-desktop.jpg",
+      "mobile": "captures/apple-mobile.jpg",
+      "scroll": "captures/apple-scroll.jpg",
+      "desktopSource": "www.apple.com-top.jpg",
+      "mobileSource": "www.apple.com-mobile.jpg"
+    },
+    {
+      "name": "lando",
+      "url": "https://landonorris.com/",
+      "desktop": "captures/lando-desktop.jpg",
+      "mobile": "captures/lando-mobile.jpg",
+      "scroll": "captures/lando-scroll.jpg",
+      "desktopSource": "landonorris.com-top.jpg",
+      "mobileSource": "deep/landonorris.com-mobile-fresh.jpg"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "unitTests": {
+    "passed": 18,
+    "failed": 0
+  },
+  "browserTests": {
+    "passed": 38,
+    "failed": 0
+  },
+  "typecheck": "passed; noUnusedLocals/noUnusedParameters enabled",
+  "formatCheck": "passed",
+  "productionBuild": "passed",
+  "livePublicFeed": {
+    "http": 200,
+    "valid": true,
+    "players": 1,
+    "events": 2,
+    "queues": 0
+  },
+  "browserLiveProductionPreview": {
+    "pageErrors": 0,
+    "failedRequests": 0
+  },
+  "viewportWidths": [320, 390, 768, 1024, 1920, 2560],
+  "initialResultVisibleAt": [320, 390, 1440],
+  "productionDeployed": false,
+  "remainingLimitations": [
+    "No physical mobile/Safari/Firefox/screen-reader certification",
+    "No GPU timestamp or long-session thermal/memory benchmark",
+    "Initial shader compilation still measured a 303ms lab task",
+    "Complete player career history is not available in public feed"
+  ]
+}

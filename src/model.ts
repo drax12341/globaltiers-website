@@ -96,7 +96,9 @@ export function ranked(
         (!filters.query.trim() ||
           (/^#\d+$/.test(filters.query.trim())
             ? p.rank === Number(filters.query.trim().slice(1))
-            : p.name.toLowerCase().includes(filters.query.trim().toLowerCase()))) &&
+            : p.name
+                .toLowerCase()
+                .includes(filters.query.trim().toLowerCase()))) &&
         (!filters.watchlist || saved.includes(p.uuid)) &&
         (filters.tier === "all" ||
           (filters.mode === "overall"
@@ -166,37 +168,81 @@ export function relativeTime(timestamp: number, now = Date.now()): string {
         : `${Math.floor(s / 86400)}d ago`;
 }
 export function validateFeed(value: unknown): value is Feed {
-  if (!value || typeof value !== "object") return false;
-  const v = value as Feed;
+  if (!isRecord(value)) return false;
+  const v = value;
   return (
     Array.isArray(v.players) &&
     v.players.every(
       (p) =>
-        /^[a-f0-9]{32}$/i.test(p.uuid) &&
-        /^[A-Za-z0-9_]{3,16}$/.test(p.name) &&
-        ["NA", "EU"].includes(p.region) &&
-        p.tiers &&
+        isRecord(p) &&
+        isMinecraftIdentity(p) &&
+        isRegion(p.region) &&
+        isRecord(p.tiers) &&
         Object.entries(p.tiers).every(
           ([mode, t]) =>
-            MODES.some((m) => m.id === mode && mode !== "overall") &&
-            t &&
-            TIERS.includes(t.tier) &&
-            TIERS.includes(t.peak) &&
-            Number.isFinite(t.updatedAt),
+            isGamemode(mode) &&
+            isRecord(t) &&
+            isTier(t.tier) &&
+            isTier(t.peak) &&
+            isTimestamp(t.updatedAt),
         ),
     ) &&
     Array.isArray(v.events) &&
     v.events.every(
       (e) =>
-        /^[a-f0-9]{32}$/i.test(e.uuid) &&
-        /^[A-Za-z0-9_]{3,16}$/.test(e.name) &&
-        MODES.some((m) => m.id === e.mode) &&
-        (e.tier === null || TIERS.includes(e.tier)) &&
-        Number.isFinite(e.at),
+        isRecord(e) &&
+        typeof e.id === "string" &&
+        e.id.length > 0 &&
+        isMinecraftIdentity(e) &&
+        isRegion(e.region) &&
+        isGamemode(e.mode) &&
+        (e.tier === null || isTier(e.tier)) &&
+        isTimestamp(e.at),
     ) &&
-    Number.isFinite(v.updatedAt) &&
-    v.sync &&
-    Number.isFinite(v.sync.checkedAt) &&
-    Array.isArray(v.queues)
+    isTimestamp(v.updatedAt) &&
+    isRecord(v.sync) &&
+    isTimestamp(v.sync.checkedAt) &&
+    (v.sync.status === "ready" || v.sync.status === "syncing") &&
+    isPositiveNumber(v.sync.intervalSeconds) &&
+    isPositiveNumber(v.sync.roleCheckSeconds) &&
+    Array.isArray(v.queues) &&
+    v.queues.every(
+      (q) =>
+        isRecord(q) &&
+        isGamemode(q.mode) &&
+        isRegion(q.region) &&
+        isCount(q.testers) &&
+        isCount(q.waiting),
+    )
   );
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function isMinecraftIdentity(value: Record<string, unknown>): boolean {
+  return (
+    typeof value.uuid === "string" &&
+    /^[a-f0-9]{32}$/i.test(value.uuid) &&
+    typeof value.name === "string" &&
+    /^[A-Za-z0-9_]{3,16}$/.test(value.name)
+  );
+}
+function isRegion(value: unknown): boolean {
+  return value === "NA" || value === "EU";
+}
+function isGamemode(value: unknown): boolean {
+  return MODES.some((mode) => mode.id !== "overall" && mode.id === value);
+}
+function isTier(value: unknown): value is Tier {
+  return typeof value === "string" && TIERS.includes(value as Tier);
+}
+function isTimestamp(value: unknown): boolean {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0;
+}
+function isPositiveNumber(value: unknown): boolean {
+  return typeof value === "number" && Number.isFinite(value) && value > 0;
+}
+function isCount(value: unknown): boolean {
+  return typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
 }

@@ -1,0 +1,27 @@
+﻿{
+  "recordedAt": "2026-12-14T15:39:31.9854262Z",
+  "browser": "Chrome 158.0.8127.108",
+  "chrome": {
+    "startTime": "2026-12-14T15:36:53.306Z",
+    "duration": 114125.09300000001,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unit": {
+    "passed": 23,
+    "failed": 0
+  },
+  "crossBrowser": {
+    "representativeChecksPassed": 14,
+    "webkit": "Playwright WebKit 27.2 on Windows",
+    "newFeatureChecksPassed": 8,
+    "firefox": "159.0",
+    "reference": "../CROSS_BROWSER.md"
+  },
+  "typecheck": "passed",
+  "format": "passed",
+  "productionBuild": "passed",
+  "deployed": false
+}

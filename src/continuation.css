@@ -1,0 +1,81 @@
+/* Data explanations stay beside the existing dense UI, with no ranking layout shift. */
+.rank-number {
+  position: relative;
+  min-height: 36px;
+}
+.rank-movement {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 8px;
+  font-weight: 650;
+  line-height: 11px;
+}
+.movement-up {
+  color: #a7d6ac;
+}
+.movement-down {
+  color: #e2af97;
+}
+.point-movement {
+  font-size: 8px;
+  white-space: nowrap;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.help-tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 100;
+  max-width: min(250px, calc(100vw - 24px));
+  width: max-content;
+  padding: 10px 12px;
+  border: 1px solid #e4c38440;
+  border-radius: 5px;
+  background: #232921;
+  color: #f0f0e9;
+  box-shadow: 0 6px 20px #0005;
+  font-size: 11px;
+  line-height: 1.6;
+  transform: translateY(-100%);
+  pointer-events: auto;
+}
+.help-tooltip[data-placement="below"] {
+  transform: none;
+}
+.tier:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.profile-card-export {
+  position: relative;
+  display: inline-flex;
+}
+.profile-card-feedback {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 9px);
+  min-width: 170px;
+  max-width: 230px;
+  padding: 8px 10px;
+  background: #232921;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--soft);
+  font-size: 10px;
+  line-height: 1.5;
+  z-index: 3;
+}
+@media (max-width: 760px) {
+  .rank-movement {
+    bottom: -2px;
+    font-size: 7px;
+  }
+  .point-movement {
+    font-size: 7px;
+  }
+}

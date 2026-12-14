@@ -1,0 +1,1511 @@
+{
+  "researchDate": "2026-12-13",
+  "method": "Isolated Playwright Google Chrome, desktop 1440x1000 and mobile 390x844, DPR 1",
+  "note": "Body and element copy omitted; raw private scratch capture remains ignored. Public technical rendering metadata only.",
+  "sites": [
+    {
+      "host": "www.igloo.inc",
+      "errors": [],
+      "status": 200,
+      "url": "https://www.igloo.inc/",
+      "title": "Igloo Inc.",
+      "rendering": {
+        "body": "rgb(160, 165, 177)",
+        "canvases": 0,
+        "headings": [],
+        "animations": [],
+        "height": 1000,
+        "resources": [
+          "https://www.igloo.inc/assets/images/scroll-datatexture.ktx2",
+          "https://www.igloo.inc/assets/images/frost-datatexture.ktx2",
+          "https://www.igloo.inc/assets/images/noises/blue-8-128-rgb.ktx2",
+          "https://www.igloo.inc/assets/images/ui/logo-datatexture.ktx2",
+          "https://www.igloo.inc/assets/fonts/IBMPlexMono-Medium-datatexture.ktx2",
+          "https://www.igloo.inc/assets/images/ui/sound-datatexture.ktx2",
+          "https://www.igloo.inc/assets/images/ui/close-datatexture.ktx2",
+          "https://www.igloo.inc/assets/images/ui/arrow-datatexture.ktx2",
+          "https://www.igloo.inc/assets/images/wind_noise.ktx2",
+          "https://www.igloo.inc/assets/images/perlin-datatexture.ktx2",
+          "https://www.igloo.inc/assets/images/cubes/dot_pattern.ktx2",
+          "https://www.igloo.inc/assets/images/igloo/triangles_tiling.ktx2"
+        ]
+      }
+    },
+    {
+      "host": "lusion.co",
+      "errors": [],
+      "status": 200,
+      "url": "https://lusion.co/",
+      "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+      "rendering": {
+        "body": "rgb(255, 255, 255)",
+        "canvases": 3,
+        "headings": [
+          {
+            "font": "Aeonik",
+            "size": "36px",
+            "weight": "400",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "font": "Aeonik",
+            "size": "21.6px",
+            "weight": "400",
+            "spacing": "normal",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "height": 1000,
+        "resources": [
+          "https://lusion.co/assets/fonts/Aeonik-Regular.woff2",
+          "https://lusion.co/assets/fonts/Aeonik-Medium.woff2",
+          "https://lusion.dev/assets/textures/reel/desktop.mp4",
+          "https://lusion.co/assets/fonts/Aeonik-RegularItalic.woff2",
+          "https://lusion.co/assets/fonts/IBMPlexMono-Regular.woff2",
+          "https://lusion.co/assets/fonts/IBMPlexMono-Medium.woff2",
+          "https://lusion.dev/assets/textures/reel/desktop.mp4",
+          "https://lusion.co/assets/fonts/LusionMono.woff2",
+          "https://lusion.dev/assets/textures/reel/desktop.mp4",
+          "https://lusion.dev/assets/textures/reel/desktop.mp4"
+        ]
+      }
+    },
+    {
+      "host": "zentry.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://zentry.com/",
+      "title": "Zentry: Human-Agentic OS Where Life, AI, and Data Converge | Zentry",
+      "rendering": {
+        "body": "rgb(85, 66, 255)",
+        "canvases": 3,
+        "headings": [
+          {
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "14.4px",
+            "weight": "400",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "weight": "500",
+            "spacing": "0.432px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "ZentryScreamer, \"Helvetica Neue\", sans-serif",
+            "size": "144px",
+            "weight": "900",
+            "spacing": "-1.44px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "weight": "500",
+            "spacing": "0.432px",
+            "color": "rgb(85, 66, 255)"
+          },
+          {
+            "font": "ZentryScreamer, \"Helvetica Neue\", sans-serif",
+            "size": "144px",
+            "weight": "900",
+            "spacing": "-1.44px",
+            "color": "rgb(85, 66, 255)"
+          },
+          {
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "weight": "500",
+            "spacing": "0.432px",
+            "color": "rgb(85, 66, 255)"
+          },
+          {
+            "font": "ZentryScreamer, \"Helvetica Neue\", sans-serif",
+            "size": "144px",
+            "weight": "900",
+            "spacing": "-1.44px",
+            "color": "rgb(85, 66, 255)"
+          },
+          {
+            "font": "\"Roboto Mono\", \"Helvetica Neue\", sans-serif",
+            "size": "10.8px",
+            "weight": "500",
+            "spacing": "0.432px",
+            "color": "rgb(85, 66, 255)"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSTransition",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 300,
+              "easing": "ease-out",
+              "endDelay": 0,
+              "fill": "backwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          }
+        ],
+        "height": 14855,
+        "resources": [
+          "https://zentry.com/fonts/zentry/ZENTRY-Regular.woff2",
+          "https://cdn.zentry.com/video/upload/v1754305969/zentry/Zentry_Token.mp4",
+          "https://cdn.zentry.com/video/upload/v1754305969/zentry/Zentry_Token.mp4",
+          "https://cdn.zentry.com/zentry/cache/assets/c3-_cropped-81130419930699.mp4",
+          "https://cdn.zentry.com/zentry/cache/assets/c2_cropped-81130367174208.mp4",
+          "https://cdn.zentry.com/zentry/cache/assets/c1z-updated-81441658533434.mp4",
+          "https://cdn.zentry.com/zentry/cache/assets/radiant_desktop_nav_v9-15422933.mp4",
+          "https://cdn.zentry.com/zentry/cache/assets/zigma_desktop_nav-lg-14883875.mp4",
+          "https://cdn.zentry.com/video/upload/v1750333838/datahub/78mf2Psna26EXFkHOhsnruHdg.mp4",
+          "https://cdn.zentry.com/video/upload/v1755844035/zentry/F1_Updated.mp4",
+          "https://cdn.zentry.com/video/upload/v1755844088/zentry/C1z_updated.mp4",
+          "https://cdn.zentry.com/video/upload/v1755493401/zentry/C2_Cropped.mp4"
+        ]
+      }
+    },
+    {
+      "host": "kprverse.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://kprverse.com/",
+      "title": "KPR | Story",
+      "rendering": {
+        "body": "rgb(255, 255, 255)",
+        "canvases": 1,
+        "headings": [
+          {
+            "font": "Hexaframe, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "273.6px",
+            "weight": "700",
+            "spacing": "-27.36px",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "weight": "350",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "weight": "350",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "ABCWhytePlus",
+            "size": "159.12px",
+            "weight": "350",
+            "spacing": "-12.7296px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "weight": "650",
+            "spacing": "-3.276px",
+            "color": "rgb(0, 0, 0)"
+          },
+          {
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "weight": "650",
+            "spacing": "-3.276px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "ABCWhytePlus",
+            "size": "46.8px",
+            "weight": "650",
+            "spacing": "-3.276px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "Hexaframe, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "410px",
+            "weight": "700",
+            "spacing": "-41px",
+            "color": "rgb(0, 0, 0)"
+          }
+        ],
+        "animations": [],
+        "height": 17996,
+        "resources": [
+          "https://kprverse.com/_nuxt/ABCWhyteVariable.8506f1e8.woff2",
+          "https://kprverse.com/images/compressed/ktx/tableau/extras/pnoise0.ktx2"
+        ]
+      }
+    },
+    {
+      "host": "activetheory.net",
+      "errors": [],
+      "status": 200,
+      "url": "https://activetheory.net/",
+      "title": "Active Theory · Creative Digital Experiences",
+      "rendering": {
+        "body": "rgb(0, 0, 0)",
+        "canvases": 1,
+        "headings": [],
+        "animations": [
+          {
+            "type": "CSSTransition",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 2000,
+              "easing": "cubic-bezier(0.39, 0.575, 0.565, 1)",
+              "endDelay": 0,
+              "fill": "backwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSTransition",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 2000,
+              "easing": "cubic-bezier(0.445, 0.05, 0.55, 0.95)",
+              "endDelay": 0,
+              "fill": "backwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 9000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 9000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "height": 1000,
+        "resources": [
+          "https://activetheory.net/assets/fonts/NBArchitektStd-Regular-export/NBArchitektStd-Regular.woff2",
+          "https://activetheory.net/assets/video/reel-texture.mp4",
+          "https://activetheory.net/assets/video/reel.mp4",
+          "https://activetheory.net/assets/fonts/NBArchitektStd-Bold-export/NBArchitektStd-Bold.woff2"
+        ]
+      }
+    },
+    {
+      "host": "bruno-simon.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://bruno-simon.com/",
+      "title": "Bruno's",
+      "rendering": {
+        "body": "rgba(0, 0, 0, 0)",
+        "canvases": 1,
+        "headings": [
+          {
+            "font": "\"Amatic SC\", sans-serif",
+            "size": "40px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "\"Amatic SC\", sans-serif",
+            "size": "40px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "\"Amatic SC\", sans-serif",
+            "size": "40px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "\"Amatic SC\", sans-serif",
+            "size": "40px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "\"Amatic SC\", sans-serif",
+            "size": "40px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "\"Amatic SC\", sans-serif",
+            "size": "40px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "animations": [],
+        "height": 1000,
+        "resources": [
+          "https://bruno-simon.com/respawns/respawnsReferences-compressed.glb",
+          "https://bruno-simon.com/fonts/Pally-Medium.woff2",
+          "https://bruno-simon.com/respawns/respawnsReferences-compressed.glb?cb=1",
+          "https://bruno-simon.com/bushes/bushesReferences-compressed.glb?cb=1",
+          "https://bruno-simon.com/vehicle/default-compressed.glb?cb=1",
+          "https://bruno-simon.com/playground/playgroundVisual-compressed.glb?cb=1",
+          "https://bruno-simon.com/playground/playgroundPhysical-compressed.glb?cb=1",
+          "https://bruno-simon.com/flowers/flowersReferences-compressed.glb?cb=1",
+          "https://bruno-simon.com/bricks/bricks-compressed.glb?cb=1",
+          "https://bruno-simon.com/fences/fences-compressed.glb?cb=1",
+          "https://bruno-simon.com/benches/benches-compressed.glb?cb=1",
+          "https://bruno-simon.com/explosiveCrates/explosiveCrates-compressed.glb?cb=1"
+        ]
+      }
+    },
+    {
+      "host": "labs.noomoagency.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://labs.noomoagency.com/",
+      "title": "Noomo Labs",
+      "rendering": {
+        "body": "rgba(0, 0, 0, 0)",
+        "canvases": 1,
+        "headings": [],
+        "animations": [
+          {
+            "type": "CSSTransition",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 300,
+              "easing": "ease-in-out",
+              "endDelay": 0,
+              "fill": "backwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "height": 10500,
+        "resources": [
+          "https://labs.noomoagency.com/hdri/photo_studio_01_1k.hdr",
+          "https://labs.noomoagency.com/models/Scene14.glb",
+          "https://labs.noomoagency.com/models/half4.glb"
+        ]
+      }
+    },
+    {
+      "host": "linear.app",
+      "errors": [],
+      "status": 200,
+      "url": "https://linear.app/",
+      "title": "Linear – Plan, build, and review software",
+      "rendering": {
+        "body": "rgb(255, 255, 255)",
+        "canvases": 0,
+        "headings": [
+          {
+            "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "44px",
+            "weight": "590",
+            "spacing": "-0.44px",
+            "color": "rgb(247, 248, 248)"
+          },
+          {
+            "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "32px",
+            "weight": "590",
+            "spacing": "-0.16px",
+            "color": "rgb(247, 248, 248)"
+          },
+          {
+            "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "32px",
+            "weight": "590",
+            "spacing": "-0.16px",
+            "color": "rgb(247, 248, 248)"
+          },
+          {
+            "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "32px",
+            "weight": "590",
+            "spacing": "-0.16px",
+            "color": "rgb(247, 248, 248)"
+          },
+          {
+            "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "32px",
+            "weight": "590",
+            "spacing": "-0.16px",
+            "color": "rgb(247, 248, 248)"
+          },
+          {
+            "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "32px",
+            "weight": "590",
+            "spacing": "-0.16px",
+            "color": "rgb(247, 248, 248)"
+          },
+          {
+            "font": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+            "size": "72px",
+            "weight": "510",
+            "spacing": "-1.44px",
+            "color": "rgb(247, 248, 248)"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": "auto",
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "backwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": "auto",
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "backwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": "auto",
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          }
+        ],
+        "height": 8819,
+        "resources": [
+          "https://static.linear.app/fonts/InterVariable.woff2?v=4.1"
+        ]
+      }
+    },
+    {
+      "host": "raycast.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://www.raycast.com/",
+      "title": "Raycast - Your shortcut to everything",
+      "rendering": {
+        "body": "rgb(7, 8, 10)",
+        "canvases": 1,
+        "headings": [
+          {
+            "font": "Inter, \"Inter Fallback\", sans-serif",
+            "size": "64px",
+            "weight": "600",
+            "spacing": "-1.28px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "Inter, \"Inter Fallback\", sans-serif",
+            "size": "20px",
+            "weight": "500",
+            "spacing": "0.2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "Inter, \"Inter Fallback\", sans-serif",
+            "size": "20px",
+            "weight": "500",
+            "spacing": "0.2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "Inter, \"Inter Fallback\", sans-serif",
+            "size": "20px",
+            "weight": "500",
+            "spacing": "0.2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "Inter, \"Inter Fallback\", sans-serif",
+            "size": "32px",
+            "weight": "500",
+            "spacing": "-0.8px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "Inter, \"Inter Fallback\", sans-serif",
+            "size": "20px",
+            "weight": "500",
+            "spacing": "0.2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "Inter, \"Inter Fallback\", sans-serif",
+            "size": "20px",
+            "weight": "500",
+            "spacing": "0.2px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "\"Segoe UI Variable\", \"Segoe UI\", Inter, \"Inter Fallback\", sans-serif",
+            "size": "22px",
+            "weight": "600",
+            "spacing": "-0.15px",
+            "color": "rgb(255, 255, 255)"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 1000,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": -640,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": -640,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 1000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 100,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 180,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 260,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 340,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 420,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 500,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 580,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 660,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 740,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 820,
+              "direction": "normal",
+              "duration": 700,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          }
+        ],
+        "height": 16069,
+        "resources": [
+          "https://www.raycast.com/_next/static/immutable/media/591c50bbc7585aef-s.p.0bh8ttrlmx6iv.woff2",
+          "https://www.raycast.com/_next/static/immutable/media/5f7025a340c0f0da-s.p.3w8xekxek_6pc.woff2",
+          "https://www.raycast.com/_next/static/immutable/media/GeistMono_Variable.p.2u63thiw2vdry.woff2",
+          "https://www.raycast.com/_next/static/immutable/media/d902bc2bfdd0a4cb-s.p.2rlzm4mj5kw8e.woff2",
+          "https://www.raycast.com/_next/static/immutable/media/JetBrainsMono_Variable-s.p.3vxh1q15renkm.woff2",
+          "https://www.raycast.com/_next/static/immutable/media/ec33ee2db8337cf3-s.027kfvr58ebu4.woff2"
+        ]
+      }
+    },
+    {
+      "host": "stripe.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://stripe.com/en-nl",
+      "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+      "rendering": {
+        "body": "rgba(0, 0, 0, 0)",
+        "canvases": 4,
+        "headings": [
+          {
+            "font": "sohne-var, \"SF Pro Display\", sans-serif",
+            "size": "48px",
+            "weight": "300",
+            "spacing": "-0.96px",
+            "color": "rgb(129, 184, 26)"
+          },
+          {
+            "font": "sohne-var, \"SF Pro Display\", sans-serif",
+            "size": "48px",
+            "weight": "300",
+            "spacing": "-0.96px",
+            "color": "rgba(0, 14, 255, 0.5)"
+          },
+          {
+            "font": "sohne-var, \"SF Pro Display\", sans-serif",
+            "size": "32px",
+            "weight": "300",
+            "spacing": "-0.64px",
+            "color": "rgb(6, 27, 49)"
+          },
+          {
+            "font": "sohne-var, \"SF Pro Display\", sans-serif",
+            "size": "56px",
+            "weight": "300",
+            "spacing": "-1.4px",
+            "color": "rgb(6, 27, 49)"
+          },
+          {
+            "font": "sohne-var, \"SF Pro Display\", sans-serif",
+            "size": "32px",
+            "weight": "300",
+            "spacing": "-0.64px",
+            "color": "rgb(6, 27, 49)"
+          },
+          {
+            "font": "sohne-var, \"SF Pro Display\", sans-serif",
+            "size": "32px",
+            "weight": "300",
+            "spacing": "-0.64px",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "font": "sohne-var, \"SF Pro Display\", sans-serif",
+            "size": "32px",
+            "weight": "300",
+            "spacing": "-0.64px",
+            "color": "rgb(6, 27, 49)"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": "auto",
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 600,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 4000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 470,
+              "direction": "normal",
+              "duration": 5000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 940,
+              "direction": "normal",
+              "duration": 6000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 1410,
+              "direction": "normal",
+              "duration": 7000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 1880,
+              "direction": "normal",
+              "duration": 4000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 2349.9999999999995,
+              "direction": "normal",
+              "duration": 5000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 2820,
+              "direction": "normal",
+              "duration": 6000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 3290,
+              "direction": "normal",
+              "duration": 7000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": null
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": "auto",
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "none",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "Animation",
+            "timing": {
+              "delay": 0,
+              "direction": "normal",
+              "duration": 0,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "Animation",
+            "timing": {
+              "delay": 450,
+              "direction": "normal",
+              "duration": 325,
+              "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "Animation",
+            "timing": {
+              "delay": 450,
+              "direction": "normal",
+              "duration": 325,
+              "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          }
+        ],
+        "height": 14912,
+        "resources": [
+          "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/Sohne.cb178166.woff2",
+          "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/SourceCodePro-Medium.f5ba3e6a.woff2"
+        ]
+      }
+    },
+    {
+      "host": "vercel.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://vercel.com/",
+      "title": "Agentic Infrastructure - Vercel",
+      "rendering": {
+        "body": "rgb(250, 250, 250)",
+        "canvases": 1,
+        "headings": [
+          {
+            "font": "GeistSans, \"GeistSans Fallback\"",
+            "size": "64px",
+            "weight": "400",
+            "spacing": "-3.84px",
+            "color": "rgb(23, 23, 23)"
+          },
+          {
+            "font": "GeistSans, \"GeistSans Fallback\"",
+            "size": "56px",
+            "weight": "450",
+            "spacing": "-3.36px",
+            "color": "rgb(23, 23, 23)"
+          },
+          {
+            "font": "GeistSans, \"GeistSans Fallback\"",
+            "size": "56px",
+            "weight": "450",
+            "spacing": "-3.36px",
+            "color": "rgb(23, 23, 23)"
+          },
+          {
+            "font": "GeistSans, \"GeistSans Fallback\"",
+            "size": "56px",
+            "weight": "450",
+            "spacing": "-3.36px",
+            "color": "rgb(23, 23, 23)"
+          },
+          {
+            "font": "GeistSans, \"GeistSans Fallback\"",
+            "size": "56px",
+            "weight": "450",
+            "spacing": "-3.36px",
+            "color": "rgb(23, 23, 23)"
+          },
+          {
+            "font": "GeistSans, \"GeistSans Fallback\"",
+            "size": "56px",
+            "weight": "450",
+            "spacing": "-3.36px",
+            "color": "rgb(23, 23, 23)"
+          },
+          {
+            "font": "GeistSans, \"GeistSans Fallback\"",
+            "size": "14px",
+            "weight": "500",
+            "spacing": "normal",
+            "color": "rgb(23, 23, 23)"
+          },
+          {
+            "font": "GeistSans, \"GeistSans Fallback\"",
+            "size": "14px",
+            "weight": "500",
+            "spacing": "normal",
+            "color": "rgb(23, 23, 23)"
+          }
+        ],
+        "animations": [],
+        "height": 5433,
+        "resources": [
+          "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/07a39a8a4660cc7c.p.1v5bejj26fx9h.woff2",
+          "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Grid.p.2u9udzfirdsy9.woff2",
+          "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Circle.p.33ptqjycga8_k.woff2",
+          "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Line.p.2mkbez_3692ug.woff2",
+          "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Square.p.3i-voztpvqxl2.woff2",
+          "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/GeistPixel_Triangle.p.2yt1keahkoo6c.woff2",
+          "https://vercel.com/vc-ap-vercel-marketing/_next/static/immutable/media/Geist_Variable-s.p.2wz-lhd5-5z0-.woff2"
+        ]
+      }
+    },
+    {
+      "host": "www.apple.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://www.apple.com/",
+      "title": "Apple",
+      "rendering": {
+        "body": "rgb(255, 255, 255)",
+        "canvases": 0,
+        "headings": [
+          {
+            "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "size": "34px",
+            "weight": "600",
+            "spacing": "-0.374px",
+            "color": "rgb(29, 29, 31)"
+          },
+          {
+            "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "size": "12px",
+            "weight": "400",
+            "spacing": "-0.12px",
+            "color": "rgb(110, 110, 115)"
+          },
+          {
+            "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "size": "12px",
+            "weight": "400",
+            "spacing": "-0.12px",
+            "color": "rgb(110, 110, 115)"
+          },
+          {
+            "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "size": "12px",
+            "weight": "400",
+            "spacing": "-0.12px",
+            "color": "rgb(110, 110, 115)"
+          },
+          {
+            "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "size": "12px",
+            "weight": "400",
+            "spacing": "-0.12px",
+            "color": "rgb(110, 110, 115)"
+          },
+          {
+            "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "size": "12px",
+            "weight": "400",
+            "spacing": "-0.12px",
+            "color": "rgb(110, 110, 115)"
+          },
+          {
+            "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "size": "12px",
+            "weight": "400",
+            "spacing": "-0.12px",
+            "color": "rgb(110, 110, 115)"
+          },
+          {
+            "font": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+            "size": "12px",
+            "weight": "400",
+            "spacing": "-0.12px",
+            "color": "rgb(110, 110, 115)"
+          }
+        ],
+        "animations": [
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 200,
+              "direction": "normal",
+              "duration": 320,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 220,
+              "direction": "normal",
+              "duration": 320,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 240.00000000000003,
+              "direction": "normal",
+              "duration": 320,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 260,
+              "direction": "normal",
+              "duration": 320,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 280,
+              "direction": "normal",
+              "duration": 320,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 300.00000000000006,
+              "direction": "normal",
+              "duration": 320,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "both",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          },
+          {
+            "type": "CSSAnimation",
+            "timing": {
+              "delay": 840,
+              "direction": "normal",
+              "duration": 3000,
+              "easing": "linear",
+              "endDelay": 0,
+              "fill": "forwards",
+              "iterationStart": 0,
+              "iterations": 1
+            }
+          }
+        ],
+        "height": 5955,
+        "resources": [
+          "https://www.apple.com/wss/fonts/SF-Pro-Text/v3/sf-pro-text_semibold.woff2",
+          "https://www.apple.com/wss/fonts/SF-Pro-Text/v3/sf-pro-text_regular.woff2",
+          "https://www.apple.com/wss/fonts/SF-Pro-Display/v3/sf-pro-display_semibold.woff2",
+          "https://www.apple.com/wss/fonts/SF-Pro-Display/v3/sf-pro-display_regular.woff2",
+          "https://www.apple.com/wss/fonts/SF-Pro-Display/v3/sf-pro-display_bold.woff2",
+          "https://www.apple.com/wss/fonts/SF-Pro-Icons/v3/sf-pro-icons_light.woff2",
+          "https://www.apple.com/wss/fonts/SF-Pro-Text/v3/sf-pro-text_light.woff2",
+          "https://www.apple.com/105/media/us/homepage/2026/5c860636-9312-49bb-9597-d145f535822c/anim/hero-blue/largetall.mp4"
+        ]
+      }
+    },
+    {
+      "host": "landonorris.com",
+      "errors": [],
+      "status": 200,
+      "url": "https://landonorris.com/",
+      "title": "McLaren Formula 1 Driver — Lando Norris",
+      "rendering": {
+        "body": "rgb(40, 44, 32)",
+        "canvases": 21,
+        "headings": [
+          {
+            "font": "\"Mona Sans Variable\", Arial, sans-serif",
+            "size": "38px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(17, 17, 18)"
+          },
+          {
+            "font": "\"Mona Sans Variable\", Arial, sans-serif",
+            "size": "32px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(17, 17, 18)"
+          },
+          {
+            "font": "\"Mona Sans Variable\", Arial, sans-serif",
+            "size": "32px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(40, 44, 32)"
+          },
+          {
+            "font": "Brier, Arial, sans-serif",
+            "size": "97.5px",
+            "weight": "700",
+            "spacing": "-2.91667px",
+            "color": "rgb(40, 44, 32)"
+          },
+          {
+            "font": "\"Mona Sans Variable\", Arial, sans-serif",
+            "size": "32px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(40, 44, 32)"
+          },
+          {
+            "font": "\"Mona Sans Variable\", Arial, sans-serif",
+            "size": "93.3333px",
+            "weight": "700",
+            "spacing": "-3.33333px",
+            "color": "rgb(40, 44, 32)"
+          },
+          {
+            "font": "\"Mona Sans Variable\", Arial, sans-serif",
+            "size": "32px",
+            "weight": "700",
+            "spacing": "normal",
+            "color": "rgb(40, 44, 32)"
+          },
+          {
+            "font": "Brier, Arial, sans-serif",
+            "size": "97.5px",
+            "weight": "700",
+            "spacing": "-2.91667px",
+            "color": "rgb(40, 44, 32)"
+          }
+        ],
+        "animations": [],
+        "height": 14364,
+        "resources": [
+          "https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67bc6274c5b4108b123aa4d5_MonaSans-VariableFont_wdth%2Cwght.woff2",
+          "https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67b6113a220f85ad6497495a_Brier-Bold.woff2",
+          "https://lando.itsoffbrand.io/gl/models/helmet-21.glb",
+          "https://lando.itsoffbrand.io/gl/models/disco-02.glb",
+          "https://lando.itsoffbrand.io/gl/models/tracks/tracks-06-test.glb",
+          "https://lando.itsoffbrand.io/gl/hdri/studio_small_08_1k--light.hdr",
+          "https://lando.itsoffbrand.io/gl/hdri/studio_small_08_1k--faded.hdr"
+        ]
+      }
+    }
+  ]
+}
