@@ -1,0 +1,111 @@
+{
+  "capturedAt": "2026-12-15T20:41:53.820Z",
+  "browser": "158.0.8127.108",
+  "method": "Isolated headless Chrome; local production preview; genuine public feed and skin requests; 1440x900 DPR1. One laboratory paint sample; default cached profile checks before explicit 3D activation; four loaded idle-skin open/close cycles, first cycle warms paths. Not physical-device, GPU timestamp or long-session heap measurements.",
+  "initial": {
+    "lcpMs": 2208,
+    "cls": 0.058756441846305935,
+    "longTasksMs": [],
+    "canvases": 0,
+    "infiniteAnimations": 11,
+    "modules": [
+      "index-_OPztVMT.js"
+    ]
+  },
+  "lightSamples": [
+    {
+      "location": "top",
+      "active": 8,
+      "offscreen": 0,
+      "running": 8,
+      "runningStars": 3
+    },
+    {
+      "location": "footer",
+      "active": 2,
+      "offscreen": 0,
+      "running": 2,
+      "runningStars": 0
+    },
+    {
+      "location": "returned-top",
+      "active": 8,
+      "offscreen": 0,
+      "running": 8,
+      "runningStars": 3
+    }
+  ],
+  "defaultProfile": {
+    "canvases": 0,
+    "skinModuleRequested": false
+  },
+  "profileCycles": [
+    {
+      "cycle": "warm",
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 680
+    },
+    {
+      "cycle": 1,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 680
+    },
+    {
+      "cycle": 2,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 680
+    },
+    {
+      "cycle": 3,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 680
+    }
+  ],
+  "mobileSkinControls": {
+    "canvas": {
+      "x": 72.30652618408203,
+      "y": 92.14234924316406,
+      "width": 245.37129974365234,
+      "height": 269.91001892089844
+    },
+    "controls": {
+      "x": 105.2246322631836,
+      "y": 377.9678649902344,
+      "width": 179.5507583618164,
+      "height": 29.9927978515625
+    },
+    "overlap": false
+  },
+  "bundles": [
+    {
+      "name": "gsap-BB-jB0zI.js",
+      "bytes": 69989,
+      "gzip": 27199
+    },
+    {
+      "name": "index-BkwfdE6z.css",
+      "bytes": 81483,
+      "gzip": 17410
+    },
+    {
+      "name": "index-_OPztVMT.js",
+      "bytes": 274373,
+      "gzip": 84051
+    },
+    {
+      "name": "profileCard-BoOhuYsm.js",
+      "bytes": 2972,
+      "gzip": 1586
+    },
+    {
+      "name": "skinview3d-7l7tgULS.js",
+      "bytes": 517337,
+      "gzip": 127877
+    }
+  ],
+  "errors": []
+}

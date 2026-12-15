@@ -1,0 +1,406 @@
+/* Reference-led interaction: moving artwork, metallic rows and a quiet sky. */
+#root {
+  isolation: isolate;
+  position: relative;
+}
+.mode-nav button {
+  isolation: isolate;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.22s;
+}
+.mode-nav button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--mode-color) 20%, transparent),
+    transparent 70%
+  );
+  opacity: 0.25;
+  transform: translateX(40%);
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.25s;
+}
+.mode-nav button > .mode-tab-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.25s var(--ease);
+}
+.mode-nav button > .mode-tab-art {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+  opacity: 0.12;
+  z-index: 0;
+  transform: translate(10px, -50%) rotate(-12deg);
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.25s;
+}
+.mode-tab-art .mode-icon {
+  width: 60px;
+  height: 60px;
+  filter: saturate(0.8);
+}
+.mode-nav button:is(:hover, :focus-visible) {
+  color: #fff7e2;
+  border-color: color-mix(in srgb, var(--mode-color) 80%, #fff0c1);
+  box-shadow:
+    inset 0 1px color-mix(in srgb, var(--mode-color) 80%, white),
+    inset 0 0 22px color-mix(in srgb, var(--mode-color) 15%, transparent),
+    0 0 14px color-mix(in srgb, var(--mode-color) 22%, transparent);
+}
+.mode-nav button:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+.mode-nav button:is(:hover, :focus-visible) .mode-tab-content {
+  transform: translateX(-5px);
+}
+.mode-nav button:is(:hover, :focus-visible) .mode-tab-art {
+  opacity: 0.38;
+  transform: translate(-12px, -50%) rotate(-5deg);
+}
+.mode-nav button .mode-tab-content .mode-icon {
+  transition: transform 0.25s var(--ease);
+}
+.mode-nav button:is(:hover, :focus-visible) .mode-tab-content .mode-icon {
+  transform: rotate(-7deg) scale(1.08);
+}
+.mode-nav button[aria-selected="true"] .mode-tab-art {
+  opacity: 0.23;
+}
+.player-row {
+  --row-light: #edcc82;
+  isolation: isolate;
+  transition: border-color 0.22s;
+}
+.podium-1 {
+  --row-light: #ffda7c;
+}
+.podium-2 {
+  --row-light: #d3e2ec;
+}
+.podium-3 {
+  --row-light: #e6ac72;
+}
+.player-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--row-light) 14%, transparent),
+    transparent 62%
+  );
+  opacity: 0;
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--row-light) 16%, transparent),
+    inset 0 1px color-mix(in srgb, var(--row-light) 45%, transparent);
+  transition: opacity 0.25s;
+}
+.player-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--row-light) 25%,
+    #fff5d5 50%,
+    var(--row-light) 75%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.player-row > * {
+  position: relative;
+  z-index: 1;
+}
+.player-row:is(:hover, :focus-within) {
+  border-color: var(--row-light);
+}
+.player-row:is(:hover, :focus-within)::before,
+.player-row:is(:hover, :focus-within)::after {
+  opacity: 1;
+}
+.player-identity b {
+  transition:
+    color 0.2s,
+    text-shadow 0.2s;
+}
+.player-row:is(:hover, :focus-within) .player-identity b {
+  color: #fff4d9;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--row-light) 35%, transparent);
+}
+.ranking-portrait {
+  transition: transform 0.25s var(--ease);
+  transform-origin: bottom center;
+}
+.player-row:is(:hover, :focus-within) .ranking-portrait {
+  transform: translateY(-3px);
+}
+.row-tiers .placement-icon {
+  transition: transform 0.25s var(--ease);
+}
+.player-row:is(:hover, :focus-within) .placement-icon {
+  transform: translateY(-2px);
+}
+.row-tiers .mode-placement:is(:hover, :focus-visible) .placement-icon {
+  transform: translateY(-4px) scale(1.07);
+}
+.site-nav nav > :is(a, button) {
+  position: relative;
+  overflow: hidden;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.22s;
+}
+.site-nav nav > :is(a, button)::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #d19b35, #ffe8ad, #d19b35);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s var(--ease);
+}
+.site-nav nav > :is(a, button):is(:hover, :focus-visible) {
+  color: #fff0be;
+  background-color: #d6aa3420;
+  box-shadow:
+    inset 0 0 0 1px #eec45d44,
+    0 0 16px #f4c35d1c;
+}
+.site-nav nav > :is(a, button):is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.site-nav nav svg {
+  transition: transform 0.22s var(--ease);
+}
+.site-nav nav > :is(a, button):is(:hover, :focus-visible) svg {
+  transform: translateY(-1px) rotate(-6deg);
+}
+.command-trigger:is(:hover, :focus-visible),
+.atmosphere-button:is(:hover, :focus-visible) {
+  border-color: #e8c16c9c;
+  background: #d6aa3417;
+  box-shadow: 0 0 18px #f2bf4120;
+}
+.ranked-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  min-height: 38px;
+  background: linear-gradient(120deg, #4c3a183d, #14130f);
+  border: 1px solid #dcb96745;
+  border-radius: 6px;
+  color: #e6c87f;
+  white-space: nowrap;
+}
+.ranked-count-label {
+  color: #cabb9b;
+  font-size: 9px;
+  font-weight: 700;
+}
+.ranked-count strong {
+  font-size: 18px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: #ffe4a0;
+  text-shadow: 0 0 12px #edbd4825;
+  animation: count-settle 0.3s var(--ease);
+}
+@keyframes count-settle {
+  from {
+    opacity: 0.3;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sky-trails {
+  --star-travel: min(48vw, 760px);
+  position: absolute;
+  inset: 0 0 auto;
+  height: 560px;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  contain: paint;
+}
+.sky-trails > i {
+  position: absolute;
+  width: 160px;
+  height: 2px;
+  left: 92%;
+  top: 13%;
+  opacity: 0;
+  background: linear-gradient(90deg, #fff1bf, #e7bd5d70 28%, transparent);
+  border-radius: 2px;
+  transform: translate3d(0, 0, 0) rotate(-12deg);
+  animation: sky-trail 15s linear infinite;
+  animation-play-state: paused;
+}
+.sky-trails > i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff6d8;
+  box-shadow: 0 0 8px #f4d18c;
+}
+.sky-trails > i:nth-child(2) {
+  left: 70%;
+  top: 0%;
+  animation-delay: -5s;
+}
+.sky-trails > i:nth-child(3) {
+  left: 108%;
+  top: 6%;
+  animation-delay: -10s;
+}
+.sky-trails[data-running="true"] > i {
+  animation-play-state: running;
+}
+.sky-trails[data-quality="calm"] > i {
+  animation-duration: 20s;
+}
+.sky-trails[data-quality="calm"] > i:nth-child(n + 2) {
+  display: none;
+}
+.sky-trails[data-quality="off"] {
+  display: none;
+}
+@keyframes sky-trail {
+  0%,
+  64% {
+    transform: translate3d(0, 0, 0) rotate(-12deg);
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.65;
+  }
+  84%,
+  100% {
+    transform: translate3d(
+        calc(-1 * var(--star-travel)),
+        calc(var(--star-travel) * 0.213),
+        0
+      )
+      rotate(-12deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 1250px) {
+  .ranked-count-label {
+    display: none;
+  }
+  .ranked-count {
+    padding: 7px;
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .mode-nav button:is(:hover, :focus-visible) .mode-tab-content {
+    transform: translateX(-3px);
+  }
+  .ranked-count {
+    min-height: 30px;
+    padding: 4px 7px;
+    gap: 5px;
+  }
+  .ranked-count strong {
+    font-size: 16px;
+  }
+  .ranked-count svg {
+    width: 12px;
+    height: 12px;
+  }
+  .sky-trails {
+    height: 520px;
+  }
+  .sky-trails > i {
+    width: 110px;
+    top: 20%;
+  }
+  .sky-trails > i:nth-child(2) {
+    top: 12%;
+  }
+  .sky-trails > i:nth-child(3) {
+    top: 16%;
+  }
+}
+@media (max-width: 500px) {
+  .site-nav .nav-discord {
+    display: none;
+  }
+}
+html[data-effects="off"] .ranked-count strong {
+  animation: none;
+}
+html[data-effects="off"]
+  :is(
+    .mode-tab-content,
+    .ranking-portrait,
+    .placement-icon,
+    .site-nav nav svg
+  ) {
+  transform: none !important;
+}
+html[data-effects="off"] .mode-tab-art {
+  transform: translate(10px, -50%) rotate(-12deg) !important;
+}
+html[data-effects="off"] .sky-trails > i {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-trails > i,
+  .ranked-count strong {
+    animation: none !important;
+  }
+  :is(
+    .mode-tab-content,
+    .ranking-portrait,
+    .placement-icon,
+    .site-nav nav svg
+  ) {
+    transform: none !important;
+  }
+  .mode-tab-art {
+    transition: none !important;
+    transform: translate(10px, -50%) rotate(-12deg) !important;
+  }
+}

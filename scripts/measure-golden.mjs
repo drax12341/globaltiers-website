@@ -77,6 +77,13 @@ try {
               animation.animationName === "golden-sheen" &&
               animation.playState === "running",
           ).length,
+        runningStars: document
+          .getAnimations()
+          .filter(
+            (animation) =>
+              animation.animationName === "sky-trail" &&
+              animation.playState === "running",
+          ).length,
       };
     });
   const lightSamples = [{ location: "top", ...(await lightInventory()) }];
@@ -89,6 +96,7 @@ try {
   for (const sample of lightSamples) {
     expect(sample.offscreen).toBe(0);
     expect(sample.active).toBeLessThanOrEqual(16);
+    expect(sample.runningStars).toBeLessThanOrEqual(3);
   }
   const profileCycles = [];
   await page.locator(".player-identity").first().click();

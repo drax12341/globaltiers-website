@@ -1,5 +1,15 @@
 # GlobalTiers design research
 
+## Recording study - 15 December 2026
+
+Inspected the user-supplied `Recording 2026-12-15 211935.mp4` through Video Understanding: 27.1 seconds, 1910x910, 30fps. Eleven sparse overview frames cover 0-25s; six denser frames sample 9-10.25s at 250ms intervals. Audio was available but not requested because this task concerns visual interactions.
+
+Verified observations: mode tabs reveal larger translucent item artwork, brighter mode-colored rims and a horizontal artwork/content shift during pointer movement (9-10.25s; further mode hovers at 12.5, 15, 20 and 22.5s). The leaderboard uses broad metallic gold/silver/bronze rows, rank plates, standing skins and brighter row lighting (5-7.5s). Top navigation highlights the hovered control (17.5s). Diagonal bright streaks cross the background (7.5, 10, 12.5 and 22.5s). The upper-right counter shows a source-specific cumulative tested total.
+
+Adaptation: use GlobalTiers' own mode artwork, warm palette and real public players; move ghost artwork farther and give hovered rows a full-width metallic glow. Use small gold CSS star trails behind the interface, with motion/visibility gates. The header reports the actual current ranked-player count from the authoritative feed. The reference's counter value, holiday artwork, sponsor branding and extra modes are not imported.
+
+The video's exact CSS, easing curves and renderer internals were not inspected. GlobalTiers' 220-300ms hover timing, transform/opacity implementation and three-trail budget are original implementation choices, rather than claimed source-code extraction. Current behavior and verification are in [INTERACTION_REPORT.md](INTERACTION_REPORT.md).
+
 Research date: 13 December 2026. Target: a practical Minecraft PvP ranking application with a distinctive competitive identity.
 
 ## Method and evidence boundary

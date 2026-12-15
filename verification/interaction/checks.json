@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-15",
+  "build": "index-_OPztVMT.js",
+  "url": "http://127.0.0.1:4173/globaltiers-website/",
+  "chrome": {
+    "initial": {
+      "total": 18,
+      "passed": 17,
+      "failed": 1,
+      "duration": "50.7s"
+    },
+    "failure": "Star timeline probe used Web Animations play(), overriding CSS pause control.",
+    "correction": "Seek time without forcing playback; retain zero-offscreen assertion.",
+    "affected": {
+      "total": 5,
+      "passed": 5,
+      "duration": "20.8s"
+    },
+    "command": "node node_modules/@playwright/test/cli.js test e2e/reference-motion.spec.ts e2e/radiance.spec.ts e2e/golden-tierlist.spec.ts e2e/continuation.spec.ts --config artifacts/radiance.config.ts --reporter line"
+  },
+  "crossEngine": {
+    "initial": {
+      "total": 16,
+      "passed": 15,
+      "failed": 1,
+      "duration": "1.1m"
+    },
+    "firefoxInitialPassed": 8,
+    "webkitInitialPassed": 7,
+    "failure": "Existing mobile-budget assertion read desktop count before asynchronous WebKit media-query change.",
+    "correction": "Poll the same <=10 target after resize; no limit relaxed.",
+    "affectedWebkit": {
+      "total": 1,
+      "passed": 1,
+      "duration": "2.2s"
+    },
+    "command": "node node_modules/@playwright/test/cli.js test --config artifacts/radiance-engines.config.ts --grep \"reference:|radiance:|ranking rows stay|rankings and profiles meet\" --reporter line"
+  },
+  "finalTrajectoryRerun": {
+    "chrome": {
+      "passed": 1,
+      "duration": "5.1s"
+    },
+    "firefoxWebkit": {
+      "passed": 2,
+      "duration": "8.4s"
+    },
+    "scope": "shooting-star movement, pause, quality and motion preferences after visual path refinement"
+  },
+  "temporaryConfigOverrides": {
+    "testDir": "process.cwd()+\"/e2e\"",
+    "use.baseURL": "http://127.0.0.1:4173/globaltiers-website/",
+    "webServer": "undefined; preview started separately",
+    "workers": 1,
+    "crossEngineTestMatch": [
+      "radiance.spec.ts",
+      "golden-tierlist.spec.ts",
+      "reference-motion.spec.ts"
+    ]
+  },
+  "captureEnvironment": {
+    "GT_QA_DIR": "verification/interaction/qa",
+    "PLAYWRIGHT_BROWSERS_PATH": "artifacts/browsers"
+  },
+  "unit": {
+    "passed": 23,
+    "command": "npm.cmd test"
+  },
+  "static": ["npm.cmd run build", "npm.cmd run format:check"],
+  "motionAndDataAssertions": [
+    "Artwork moves visibly while hover does not select a mode",
+    "Player glow leaves the row transform free for reordering",
+    "Top navigation and player actions still operate",
+    "Header count remains global through filters and changes only with actual feed changes",
+    "Counter remains visible at320/390/768/1280/1440",
+    "Star transforms move and fade to an invisible reset",
+    "Trails pause offscreen/in dialogs; reduced motion and Performance disable them; Balanced uses one"
+  ],
+  "referenceEvidence": {
+    "file": "Recording 2026-12-15 211935.mp4",
+    "durationSeconds": 27.1,
+    "size": [1910, 910],
+    "sourceFps": 30,
+    "overviewFrames": 11,
+    "denseHoverFrames": 6,
+    "audioRequested": false
+  },
+  "limits": [
+    "Windows WebKit is not Safari",
+    "Headless tab switching previously kept both pages visible; actual hidden-tab pause is not certified",
+    "Single laboratory paint sample is not field or FPS certification"
+  ],
+  "data": "Fixtures intercepted only in regression tests; genuine public data captures/measurements separate; no service mutation."
+}
