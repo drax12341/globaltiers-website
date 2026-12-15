@@ -6,7 +6,7 @@ Production URL: https://drax12341.github.io/globaltiers-website/
 
 Public ranking authority: https://globaltiers-discord-bot.draxion0.chatgpt.site/public/rankings
 
-GitHub Pages publishes the generated `main/docs` directory. The golden redesign is under review on `feat/golden-tierlist` in [PR #2](https://github.com/drax12341/globaltiers-website/pull/2); it has not been merged or deployed. Ranking data remains authoritative in the separate Discord service.
+GitHub Pages publishes the generated `main/docs` directory. The golden redesign was published through [PR #2](https://github.com/drax12341/globaltiers-website/pull/2). Ranking data remains authoritative in the separate Discord service.
 
 ## Product
 
@@ -18,6 +18,7 @@ GitHub Pages publishes the generated `main/docs` directory. The golden redesign 
 - Full-width ranking rows with cached Minecraft body images, metallic gold/silver/bronze top-three finishes, eight aligned mode/tier emblems and explicit untested states. Brown-to-espresso gradients and pale-gold accents are shared by every interface surface.
 - A compact default toolbar keeps search and regions visible, with sorting, tier filters, saved views and downloads under Filters & tools. Visible chips disclose active advanced filters. Desktop shortcuts jump to rankings, real activity, the watchlist and guide.
 - Short CSS control/dialog transitions, an animated mode indicator and GSAP positional continuity only when ranked rows actually move. Native scrolling stays immediate. Reduced motion is respected live.
+- Rich gold gradients, metallic podiums and brief light sweeps on tested tier emblems and interactive controls. Shine plays once on entry or interaction, clears offscreen and in hidden tabs, and stops for reduced motion and Performance mode.
 - Performance / Balanced / Ultra settings retain the existing stored `off` / `calm` / `full` preference values. The homepage has no decorative WebGL scene or continuous background animation. Profiles open with cached skin imagery; Show interactive skin explicitly loads the optional viewer, which remains static at idle and stops when hidden. Performance mode keeps the cached image and disables 3D.
 - Public testing queue counts, mode participation and a device-local hypothetical points planner. The planner never changes published tiers.
 
@@ -47,7 +48,7 @@ Local application: http://127.0.0.1:5173/globaltiers-website/
 
 Production preview: `npm run preview -- --port 4173`.
 
-Playwright uses installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another executable. The automated suite includes axe-core checks, responsive/keyboard/data workflows and optional-render failure tests. See [REFINEMENT_REPORT.md](REFINEMENT_REPORT.md) for the latest design and verification, [GOLDEN_REPORT.md](GOLDEN_REPORT.md) for the first golden pass, and [CONTINUATION_REPORT.md](CONTINUATION_REPORT.md) for the previous release.
+Playwright uses installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another executable. The automated suite includes axe-core checks, responsive/keyboard/data workflows and optional-render failure tests. See [RADIANCE_REPORT.md](RADIANCE_REPORT.md) for the latest colors, sheen and verification, [REFINEMENT_REPORT.md](REFINEMENT_REPORT.md) for the prior layout pass, [GOLDEN_REPORT.md](GOLDEN_REPORT.md) for the first golden pass, and [CONTINUATION_REPORT.md](CONTINUATION_REPORT.md) for the previous release.
 
 Firefox and WebKit have a separate configuration, so the Chrome executable override is not applied to them. To reproduce in PowerShell, install isolated browsers into the ignored workspace directory:
 

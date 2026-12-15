@@ -6,6 +6,7 @@ import "./dialogs.css";
 import "./competitive.css";
 import "./continuation.css";
 import "./golden-responsive.css";
+import "./radiance.css";
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />
