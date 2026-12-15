@@ -1,0 +1,40 @@
+﻿{
+  "recordedAt": "2026-12-15T16:16:53.7003619Z",
+  "chromeIntegration": {
+    "startTime": "2026-12-15T16:09:10.448Z",
+    "duration": 113794.695,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalGoldenFirefoxWebKit": {
+    "startTime": "2026-12-15T16:12:05.473Z",
+    "duration": 54984.168,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalProfileExportChrome": {
+    "startTime": "2026-12-15T16:13:50.982Z",
+    "duration": 10864.054,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "finalProfileExportFirefoxWebKit": {
+    "startTime": "2026-12-15T16:14:02.514Z",
+    "duration": 20138.586,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "unitTestsPassed": 23,
+  "typecheck": "passed",
+  "format": "passed",
+  "productionBuild": "passed with lazy profile chunk size advisory",
+  "crossBrowserScope": "../GOLDEN_BROWSER.md"
+}

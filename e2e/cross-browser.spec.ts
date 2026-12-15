@@ -134,7 +134,7 @@ test("cross-browser: narrow eight-mode rows have no overflow or occluded tier bu
     await expect(page.locator(".player-row")).toHaveCount(20);
     await page.evaluate(() => document.fonts.ready);
     const row = page.locator(".player-row").first();
-    await row.scrollIntoViewIfNeeded();
+    await expect(row).toBeVisible();
     const geometry = await row.evaluate((el) => {
       const bounds = el.getBoundingClientRect();
       return {
@@ -164,33 +164,22 @@ test("cross-browser: narrow eight-mode rows have no overflow or occluded tier bu
   }
 });
 
-test("cross-browser: Performance mode keeps posters and avoids optional WebGL modules", async ({
+test("cross-browser: Performance mode avoids optional profile WebGL modules", async ({
   page,
 }) => {
   await setup(page);
   await page.addInitScript(() =>
     localStorage.setItem("gt.effects", JSON.stringify("off")),
   );
-  const requests: string[] = [];
+  const requests = [];
   page.on("request", (r) => {
     if (/ArenaCanvas|skinview3d/.test(r.url())) requests.push(r.url());
   });
   await page.goto("./");
-  await page.locator(".arena-stage").scrollIntoViewIfNeeded();
-  await expect(page.locator(".arena-canvas")).toHaveCount(0);
-  await expect(page.locator(".arena-controls")).toHaveCount(0);
-  await expect
-    .poll(() =>
-      page
-        .locator(".arena-poster img")
-        .evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
-    )
-    .toBe(true);
+  await expect(page.locator(".arena-canvas,.arena-controls")).toHaveCount(0);
+  await expect(page.locator(".ranking-portrait img").first()).toBeVisible();
   await page.getByRole("tab", { name: "Mace", exact: true }).click();
-  await expect(page.locator(".arena-poster img")).toHaveAttribute(
-    "src",
-    "/globaltiers-website/scene/mace-poster.png",
-  );
+  await expect(page).toHaveURL(/mode=mace/);
   await page.locator(".player-identity").first().click();
   await expect(
     page.getByText("3D preview disabled in Performance mode"),
@@ -198,55 +187,41 @@ test("cross-browser: Performance mode keeps posters and avoids optional WebGL mo
   expect(requests).toEqual([]);
 });
 
-test("cross-browser: failed optional graphics do not blank rankings", async ({
+test("cross-browser: failed body renders do not blank rankings", async ({
   page,
 }) => {
   await setup(page);
-  await page.route("**/*ArenaCanvas*", (route) => route.abort());
+  await page.route("**/mc-heads.net/player/**", (route) => route.abort());
   await page.goto("./");
-  await page.locator(".arena-stage").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(600);
   await expect(page.locator(".player-row")).toHaveCount(20);
-  await expect(page.locator(".arena-poster img")).toBeVisible();
+  await expect(page.locator(".ranking-portrait").first()).toHaveClass(
+    /portrait-fallback/,
+  );
   await page.getByRole("tab", { name: "Mace", exact: true }).click();
   await expect(page).toHaveURL(/mode=mace/);
 });
 
-test("cross-browser: default arena renders or supplies its designed fallback", async ({
+test("cross-browser: optional profile renderer loads only when a profile opens and can fail safely", async ({
   page,
-}, testInfo) => {
+}) => {
   await setup(page);
+  const requests = [];
+  page.on("request", (r) => {
+    if (/skinview3d/.test(r.url())) requests.push(r.url());
+  });
+  await page.route("**/*skinview3d*", (route) => route.abort());
   await page.goto("./");
-  await page.locator(".arena-stage").scrollIntoViewIfNeeded();
-  const canvas = page.locator(".arena-canvas");
-  await expect
-    .poll(() => canvas.getAttribute("data-state"), { timeout: 20000 })
-    .toMatch(/^(ready|fallback)$/);
-  const state = await canvas.getAttribute("data-state");
-  console.log(
-    "CROSS_BROWSER_GRAPHICS",
-    JSON.stringify({
-      engine: testInfo.project.name,
-      state,
-      environment: await canvas.getAttribute("data-environment"),
-    }),
-  );
-  if (state === "ready") {
-    await page
-      .getByRole("button", { name: "Pause arena animation", exact: true })
-      .click();
-    await expect(canvas).toHaveAttribute("data-running", "false");
-    await page
-      .getByRole("button", { name: "Resume arena animation", exact: true })
-      .click();
-    await expect(canvas).toHaveAttribute("data-running", "true");
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect(canvas).toHaveAttribute("data-running", "false");
-  } else {
-    await expect(page.locator(".arena-poster img")).toBeVisible();
-    await expect(page.locator(".arena-controls")).not.toBeVisible();
-  }
   await expect(page.locator(".player-row")).toHaveCount(20);
+  expect(requests).toEqual([]);
+  await expect(page.locator(".arena-stage,.earth-canvas")).toHaveCount(0);
+  await page.locator(".player-identity").first().click();
+  await expect(
+    page.getByText("Skin preview unavailable", { exact: true }),
+  ).toBeVisible();
+  expect(requests.length).toBeGreaterThan(0);
+  await expect(
+    page.getByRole("heading", { name: players[0].name, exact: true }),
+  ).toBeVisible();
 });
 
 test("cross-browser: desktop and phone interface passes automated WCAG AA checks", async ({

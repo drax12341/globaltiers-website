@@ -2,7 +2,11 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: ["cross-browser.spec.ts", "continuation.spec.ts"],
+  testMatch: [
+    "cross-browser.spec.ts",
+    "continuation.spec.ts",
+    "golden-tierlist.spec.ts",
+  ],
   outputDir: "artifacts/cross-browser-results",
   timeout: 45000,
   expect: { timeout: 10000 },

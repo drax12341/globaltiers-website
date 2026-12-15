@@ -1,14 +1,16 @@
 import { useLayoutEffect, useRef } from "react";
 import {
   Trophy,
+  Gem,
   Star,
   GitCompareArrows,
   ArrowUp,
   ArrowDown,
 } from "lucide-react";
-import { Avatar, TierBadge } from "./Dialogs";
+import { TierBadge } from "./Dialogs";
 import { ModeIcon } from "./ModeIcon";
 import { MODES, combatTitle, points, type Player, type Mode } from "./model";
+import { RankingPortrait } from "./RankingPortrait";
 import type { RankMovement } from "./rankMovement";
 
 type RankedPlayer = Player & { rank: number; points: number };
@@ -49,6 +51,11 @@ export function RankingRows({
       matchMedia("(prefers-reduced-motion: reduce)").matches
     )
       return;
+    const movedRows = rows.filter((row) => {
+      const before = old.get(row.dataset.uuid!);
+      return before !== undefined && before !== next.get(row.dataset.uuid!);
+    });
+    if (!movedRows.length) return;
     // FLIP translation from stable row IDs. CSS owns hover, GSAP owns layout continuity.
     let disposed = false;
     let cleanup: (() => void) | undefined;
@@ -56,7 +63,7 @@ export function RankingRows({
       .then(({ gsap }) => {
         if (disposed) return;
         const context = gsap.context(() => {
-          for (const row of rows) {
+          for (const row of movedRows) {
             const id = row.dataset.uuid!,
               before = old.get(id),
               after = next.get(id)!;
@@ -114,51 +121,75 @@ export function RankingRows({
                 </span>
               )}
             </span>
-            <button className="player-identity" onClick={() => onPlayer(p)}>
-              <Avatar player={p} />
-              <span>
-                <b>{p.name}</b>
-                <small>{combatTitle(points(p))}</small>
-              </span>
-            </button>
-            <span className={`region region-${p.region}`}>{p.region}</span>
-            <div className="row-tiers">
+            <div className="player-summary">
+              <button className="player-identity" onClick={() => onPlayer(p)}>
+                <RankingPortrait
+                  key={p.uuid}
+                  player={p}
+                  priority={p.rank <= 3}
+                />
+                <span>
+                  <b>{p.name}</b>
+                  <small>{combatTitle(points(p))}</small>
+                </span>
+              </button>
+              <div className="player-meta">
+                <span className={`region region-${p.region}`}>{p.region}</span>
+                <span className="row-points">
+                  <Gem size={12} />
+                  {p.points}
+                  <small>pts</small>
+                  {movement && movement.points !== 0 && (
+                    <span
+                      className={`point-movement ${movement.points > 0 ? "movement-up" : "movement-down"}`}
+                      tabIndex={0}
+                      data-help="Point change since the previous observed update. This session only."
+                    >
+                      {movement.points > 0 ? "+" : ""}
+                      {movement.points} pts
+                    </span>
+                  )}
+                </span>
+              </div>
+            </div>
+            <div
+              className={`row-tiers ${mode !== "overall" ? "single-placement" : ""}`}
+            >
               {mode === "overall" ? (
                 MODES.slice(1).map((m) => {
                   const placement = p.tiers[m.id as Exclude<Mode, "overall">];
-                  return placement ? (
+                  return (
                     <button
+                      className={`mode-placement ${placement ? "placement-" + placement.tier.slice(-1) : "untested"}`}
                       key={m.id}
                       onClick={() => onMode(m.id)}
-                      data-help={`${m.name} / ${placement.tier} / ${points(p, m.id)} points. Open ${m.name} rankings.`}
-                      aria-label={`${m.name}: ${placement.tier}. View rankings`}
+                      data-help={`${m.name} / ${placement ? placement.tier + " / " + points(p, m.id) + " points" : "Not tested"}. Open ${m.name} rankings.`}
+                      aria-label={`${m.name}: ${placement?.tier ?? "Not tested"}. View rankings`}
                     >
-                      <ModeIcon mode={m.id} />
-                      <TierBadge tier={placement.tier} />
+                      <span className="placement-icon">
+                        <ModeIcon mode={m.id} />
+                      </span>
+                      {placement ? (
+                        <TierBadge tier={placement.tier} />
+                      ) : (
+                        <span className="untested-label" aria-hidden="true">
+                          {"\u2014"}
+                        </span>
+                      )}
                     </button>
-                  ) : null;
+                  );
                 })
               ) : (
-                <TierBadge tier={p.tiers[mode]!.tier} interactive />
+                <div
+                  className={`mode-placement placement-${p.tiers[mode]!.tier.slice(-1)}`}
+                >
+                  <span className="placement-icon">
+                    <ModeIcon mode={mode} />
+                  </span>
+                  <TierBadge tier={p.tiers[mode]!.tier} interactive />
+                </div>
               )}
             </div>
-            <span className="row-points">
-              {p.points}
-              <small>
-                {movement && movement.points !== 0 ? (
-                  <span
-                    className={`point-movement ${movement.points > 0 ? "movement-up" : "movement-down"}`}
-                    tabIndex={0}
-                    data-help={`Points changed by ${movement.points > 0 ? "+" : ""}${movement.points} since the previous observed update. This session only.`}
-                  >
-                    {movement.points > 0 ? "+" : ""}
-                    {movement.points} pts
-                  </span>
-                ) : (
-                  "pts"
-                )}
-              </small>
-            </span>
             <div className="row-actions">
               <button
                 aria-label={`${saved.includes(p.uuid) ? "Unwatch" : "Watch"} ${p.name}`}
