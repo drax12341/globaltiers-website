@@ -1,5 +1,7 @@
 # Sunlight and seamless gold reflections
 
+Historical sunlight pass. The later video-inspired hover behavior, current counter and star trails are recorded in [INTERACTION_REPORT.md](INTERACTION_REPORT.md).
+
 Continues the published gold theme from `d72f260`. Immediate publication is authorized by the user's latest instruction.
 
 - Placed a warm light source and soft ray fan behind the leaderboard heading, plus a clipped sunlight reflection in the official testing banner. The light stays behind content and does not intercept input. Existing rankings, tiers, player data and skin features remain intact.

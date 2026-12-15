@@ -197,7 +197,9 @@ test("radiance: dialog isolation and mobile budgets keep repeating light on usab
   await page.getByRole("button", { name: "Close dialog", exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect.poll(() => runningShine(page)).toBeGreaterThan(0);
-  expect(await page.locator("[data-gleam]").count()).toBeLessThanOrEqual(10);
+  await expect
+    .poll(() => page.locator("[data-gleam]").count())
+    .toBeLessThanOrEqual(10);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

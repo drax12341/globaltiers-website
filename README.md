@@ -19,7 +19,8 @@ GitHub Pages publishes the generated `main/docs` directory. The golden redesign 
 - A compact default toolbar keeps search and regions visible, with sorting, tier filters, saved views and downloads under Filters & tools. Visible chips disclose active advanced filters. Desktop shortcuts jump to rankings, real activity, the watchlist and guide.
 - Short CSS control/dialog transitions, an animated mode indicator and GSAP positional continuity only when ranked rows actually move. Native scrolling stays immediate. Reduced motion is respected live.
 - Warm sunlight behind the leaderboard heading and testing banner, metallic podiums and seamless moving reflections on tested tier emblems and selected controls. Visible loops are capped at 16 desktop / 10 mobile / 4 Balanced surfaces, stop offscreen and behind dialogs, pause in hidden tabs, and disable for reduced motion and Performance mode.
-- Performance / Balanced / Ultra settings retain the existing stored `off` / `calm` / `full` preference values. The homepage has no decorative WebGL scene or continuous background animation. Profiles open with cached skin imagery; Show interactive skin explicitly loads the optional viewer, which remains static at idle and stops when hidden. Performance mode keeps the cached image and disables 3D.
+- Video-inspired sliding gamemode artwork, mode-colored hover lighting, metallic row glow and navigation underlines. A truthful global ranked-player count stays visible in the header. Three small background star trails pause offscreen and behind dialogs; Balanced uses one, and reduced motion / Performance mode disable them.
+- Performance / Balanced / Ultra settings retain the existing stored `off` / `calm` / `full` preference values. The homepage uses a small CSS trail layer and bounded reflections. Profiles open with cached skin imagery; Show interactive skin explicitly loads the optional viewer, which remains static at idle and stops when hidden. Performance mode keeps the cached image and disables 3D and trails.
 - Public testing queue counts, mode participation and a device-local hypothetical points planner. The planner never changes published tiers.
 
 ## Data and integrations
@@ -48,7 +49,7 @@ Local application: http://127.0.0.1:5173/globaltiers-website/
 
 Production preview: `npm run preview -- --port 4173`.
 
-Playwright uses installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another executable. The automated suite includes axe-core checks, responsive/keyboard/data workflows and optional-render failure tests. See [SOLAR_REPORT.md](SOLAR_REPORT.md) for the latest sunlight, looping sheen and verification, [REFINEMENT_REPORT.md](REFINEMENT_REPORT.md) for the prior layout pass, [GOLDEN_REPORT.md](GOLDEN_REPORT.md) for the first golden pass, and [CONTINUATION_REPORT.md](CONTINUATION_REPORT.md) for the previous release.
+Playwright uses installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another executable. The automated suite includes axe-core checks, responsive/keyboard/data workflows and optional-render failure tests. See [INTERACTION_REPORT.md](INTERACTION_REPORT.md) for the latest video-inspired interactions and verification, [SOLAR_REPORT.md](SOLAR_REPORT.md) for the prior sunlight pass, [REFINEMENT_REPORT.md](REFINEMENT_REPORT.md) for the prior layout pass, [GOLDEN_REPORT.md](GOLDEN_REPORT.md) for the first golden pass, and [CONTINUATION_REPORT.md](CONTINUATION_REPORT.md) for the previous release.
 
 Firefox and WebKit have a separate configuration, so the Chrome executable override is not applied to them. To reproduce in PowerShell, install isolated browsers into the ignored workspace directory:
 

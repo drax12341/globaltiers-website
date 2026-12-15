@@ -61,6 +61,8 @@ import { RankingShortcuts } from "./RankingShortcuts";
 import { HelpTooltip } from "./HelpTooltip";
 import { useRankMovement } from "./useRankMovement";
 import { useGoldenSheen } from "./useGoldenSheen";
+import { RankedCount } from "./RankedCount";
+import { SkyTrails } from "./SkyTrails";
 function stored<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -299,6 +301,7 @@ export default function App() {
       </a>
       <ScrollTools />
       <HelpTooltip />
+      <SkyTrails effects={effects} />
       <RankingShortcuts
         watching={filters.watchlist}
         onRankings={() => {
@@ -352,6 +355,7 @@ export default function App() {
           </button>
         </nav>
         <div className="nav-actions">
+          <RankedCount count={data ? data.players.length : null} />
           <button
             className="command-trigger"
             onClick={() => setCommandOpen(true)}

@@ -76,12 +76,19 @@ export function ModeTabs({
                 [next]?.focus();
             }
           }}
-          style={{ "--mode-color": m.color } as React.CSSProperties}
+          style={
+            {
+              "--mode-color": m.id === "overall" ? "#f3cf75" : m.color,
+            } as React.CSSProperties
+          }
         >
-          <span>
+          <span className="mode-tab-content">
+            <ModeIcon mode={m.id} />
+            <span>{m.name}</span>
+          </span>
+          <span className="mode-tab-art" aria-hidden="true">
             <ModeIcon mode={m.id} />
           </span>
-          {m.name}
         </button>
       ))}
     </div>
