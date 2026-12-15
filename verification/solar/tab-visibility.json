@@ -1,0 +1,10 @@
+{
+  "actualTabVisibilitySupported": false,
+  "background": {
+    "hidden": false,
+    "paused": false,
+    "running": 8
+  },
+  "foreground": null,
+  "note": "Headless tab surfaces stayed visible; source handling exists but real hidden-tab behavior is not certified by this probe."
+}

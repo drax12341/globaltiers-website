@@ -1,0 +1,108 @@
+{
+  "capturedAt": "2026-12-15T20:12:30.315Z",
+  "browser": "158.0.8127.108",
+  "method": "Isolated headless Chrome; local production preview; genuine public feed and skin requests; 1440x900 DPR1. One laboratory paint sample; default cached profile checks before explicit 3D activation; four loaded idle-skin open/close cycles, first cycle warms paths. Not physical-device, GPU timestamp or long-session heap measurements.",
+  "initial": {
+    "lcpMs": 2372,
+    "cls": 0.058756441846305935,
+    "longTasksMs": [],
+    "canvases": 0,
+    "infiniteAnimations": 8,
+    "modules": [
+      "index-DSBsSRds.js"
+    ]
+  },
+  "lightSamples": [
+    {
+      "location": "top",
+      "active": 8,
+      "offscreen": 0,
+      "running": 8
+    },
+    {
+      "location": "footer",
+      "active": 2,
+      "offscreen": 0,
+      "running": 2
+    },
+    {
+      "location": "returned-top",
+      "active": 8,
+      "offscreen": 0,
+      "running": 8
+    }
+  ],
+  "defaultProfile": {
+    "canvases": 0,
+    "skinModuleRequested": false
+  },
+  "profileCycles": [
+    {
+      "cycle": "warm",
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 641
+    },
+    {
+      "cycle": 1,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 641
+    },
+    {
+      "cycle": 2,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 641
+    },
+    {
+      "cycle": 3,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 641
+    }
+  ],
+  "mobileSkinControls": {
+    "canvas": {
+      "x": 72.265625,
+      "y": 91.765625,
+      "width": 245.453125,
+      "height": 270
+    },
+    "controls": {
+      "x": 105.203125,
+      "y": 377.765625,
+      "width": 179.59375,
+      "height": 30
+    },
+    "overlap": false
+  },
+  "bundles": [
+    {
+      "name": "gsap-BB-jB0zI.js",
+      "bytes": 69989,
+      "gzip": 27199
+    },
+    {
+      "name": "index-DSBsSRds.js",
+      "bytes": 272682,
+      "gzip": 83625
+    },
+    {
+      "name": "index-JrPik7OK.css",
+      "bytes": 74376,
+      "gzip": 16024
+    },
+    {
+      "name": "profileCard-CWOfPcw5.js",
+      "bytes": 2972,
+      "gzip": 1584
+    },
+    {
+      "name": "skinview3d-7l7tgULS.js",
+      "bytes": 517337,
+      "gzip": 127877
+    }
+  ],
+  "errors": []
+}

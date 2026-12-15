@@ -18,7 +18,7 @@ GitHub Pages publishes the generated `main/docs` directory. The golden redesign 
 - Full-width ranking rows with cached Minecraft body images, metallic gold/silver/bronze top-three finishes, eight aligned mode/tier emblems and explicit untested states. Brown-to-espresso gradients and pale-gold accents are shared by every interface surface.
 - A compact default toolbar keeps search and regions visible, with sorting, tier filters, saved views and downloads under Filters & tools. Visible chips disclose active advanced filters. Desktop shortcuts jump to rankings, real activity, the watchlist and guide.
 - Short CSS control/dialog transitions, an animated mode indicator and GSAP positional continuity only when ranked rows actually move. Native scrolling stays immediate. Reduced motion is respected live.
-- Rich gold gradients, metallic podiums and brief light sweeps on tested tier emblems and interactive controls. Shine plays once on entry or interaction, clears offscreen and in hidden tabs, and stops for reduced motion and Performance mode.
+- Warm sunlight behind the leaderboard heading and testing banner, metallic podiums and seamless moving reflections on tested tier emblems and selected controls. Visible loops are capped at 16 desktop / 10 mobile / 4 Balanced surfaces, stop offscreen and behind dialogs, pause in hidden tabs, and disable for reduced motion and Performance mode.
 - Performance / Balanced / Ultra settings retain the existing stored `off` / `calm` / `full` preference values. The homepage has no decorative WebGL scene or continuous background animation. Profiles open with cached skin imagery; Show interactive skin explicitly loads the optional viewer, which remains static at idle and stops when hidden. Performance mode keeps the cached image and disables 3D.
 - Public testing queue counts, mode participation and a device-local hypothetical points planner. The planner never changes published tiers.
 
@@ -48,7 +48,7 @@ Local application: http://127.0.0.1:5173/globaltiers-website/
 
 Production preview: `npm run preview -- --port 4173`.
 
-Playwright uses installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another executable. The automated suite includes axe-core checks, responsive/keyboard/data workflows and optional-render failure tests. See [RADIANCE_REPORT.md](RADIANCE_REPORT.md) for the latest colors, sheen and verification, [REFINEMENT_REPORT.md](REFINEMENT_REPORT.md) for the prior layout pass, [GOLDEN_REPORT.md](GOLDEN_REPORT.md) for the first golden pass, and [CONTINUATION_REPORT.md](CONTINUATION_REPORT.md) for the previous release.
+Playwright uses installed Google Chrome on Windows. Set `PLAYWRIGHT_CHROME_PATH` for another executable. The automated suite includes axe-core checks, responsive/keyboard/data workflows and optional-render failure tests. See [SOLAR_REPORT.md](SOLAR_REPORT.md) for the latest sunlight, looping sheen and verification, [REFINEMENT_REPORT.md](REFINEMENT_REPORT.md) for the prior layout pass, [GOLDEN_REPORT.md](GOLDEN_REPORT.md) for the first golden pass, and [CONTINUATION_REPORT.md](CONTINUATION_REPORT.md) for the previous release.
 
 Firefox and WebKit have a separate configuration, so the Chrome executable override is not applied to them. To reproduce in PowerShell, install isolated browsers into the ignored workspace directory:
 

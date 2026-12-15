@@ -1,5 +1,7 @@
 # Gold gradients and tier sheen
 
+Historical first sheen pass. The later sunlight and seamless repeating motion are recorded in [SOLAR_REPORT.md](SOLAR_REPORT.md).
+
 Continues the published golden tierlist from `7c32719`. The user's latest instruction explicitly authorizes immediate publication after verification.
 
 ## Changes

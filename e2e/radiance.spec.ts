@@ -58,7 +58,7 @@ const runningShine = (page: Page) =>
         ).length,
   );
 
-test("radiance: visible tier sheen is finite, cancels offscreen and does not replay on unchanged polls", async ({
+test("radiance: shine travels and loops invisibly without restarting on identical polls", async ({
   page,
 }) => {
   await setup(page);
@@ -66,21 +66,70 @@ test("radiance: visible tier sheen is finite, cancels offscreen and does not rep
   const first = page.locator(".player-row").first();
   await expect(first).toBeVisible();
   await expect(first.locator(".tier")).toHaveText(tiers);
-  await expect.poll(() => page.locator("[data-gleam]").count()).toBe(0);
-  const placement = first.locator(".mode-placement").first();
-  await placement.hover();
   await expect.poll(() => runningShine(page)).toBeGreaterThan(0);
-  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-  await expect.poll(() => first.locator("[data-gleam]").count()).toBe(0);
-  await expect.poll(() => runningShine(page)).toBe(0);
-  await page.mouse.move(0, 0);
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.waitForTimeout(1700);
-  await expect.poll(() => runningShine(page)).toBe(0);
+  expect(await page.locator("[data-gleam]").count()).toBeLessThanOrEqual(16);
+  const icon = first.locator(".placement-icon").first();
+  await expect(icon).toHaveAttribute("data-gleam", "");
+  const sample = (progress: number) =>
+    icon.evaluate((element, progress) => {
+      const animation = element
+        .getAnimations({ subtree: true })
+        .find((a) => (a as CSSAnimation).animationName === "golden-sheen")!;
+      const duration = Number(animation.effect!.getTiming().duration);
+      animation.pause();
+      animation.currentTime =
+        duration * (1 + progress) + Number(animation.effect!.getTiming().delay);
+      const style = getComputedStyle(element, "::after");
+      const result = {
+        opacity: Number(style.opacity),
+        transform: style.transform,
+      };
+      animation.play();
+      return result;
+    }, progress);
+  const start = await sample(0);
+  const middleA = await sample(0.12);
+  const middleB = await sample(0.24);
+  const end = await sample(0.999);
+  expect(start.opacity).toBe(0);
+  expect(end.opacity).toBe(0);
+  expect(middleA.opacity).toBeGreaterThan(0);
+  expect(middleB.opacity).toBeGreaterThan(0);
+  expect(middleA.transform).not.toBe(middleB.transform);
+  const animation = await icon.evaluateHandle((element) =>
+    element
+      .getAnimations({ subtree: true })
+      .find((a) => (a as CSSAnimation).animationName === "golden-sheen")!,
+  );
+  const before = await animation.evaluate((a) => Number(a.currentTime));
   await page.waitForResponse(
     (response) => response.url().endsWith("/public/rankings") && response.ok(),
   );
-  expect(await runningShine(page)).toBe(0);
+  expect(
+    await icon.evaluate(
+      (element, a) => element.getAnimations({ subtree: true }).includes(a),
+      animation,
+    ),
+  ).toBe(true);
+  expect(
+    await animation.evaluate((a) => Number(a.currentTime)),
+  ).toBeGreaterThan(before);
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await expect(icon).not.toHaveAttribute("data-gleam");
+  await expect
+    .poll(() =>
+      page.locator("[data-gleam]").evaluateAll(
+        (elements) =>
+          elements.filter((element) => {
+            const r = element.getBoundingClientRect();
+            return r.bottom <= 0 || r.top >= innerHeight;
+          }).length,
+      ),
+    )
+    .toBe(0);
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(icon).toHaveAttribute("data-gleam", "");
   await expect(first.locator(".tier")).toHaveText(tiers);
   await expect(page.locator("canvas")).toHaveCount(0);
 });
@@ -92,7 +141,7 @@ test("radiance: live reduced motion and Performance mode cancel shine while tier
   await page.goto("./");
   const first = page.locator(".player-row").first();
   await expect(first).toBeVisible();
-  await expect.poll(() => page.locator("[data-gleam]").count()).toBe(0);
+  await expect.poll(() => runningShine(page)).toBeGreaterThan(0);
   await first.locator(".mode-placement").first().hover();
   await expect.poll(() => runningShine(page)).toBeGreaterThan(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -106,6 +155,16 @@ test("radiance: live reduced motion and Performance mode cancel shine while tier
     .getByRole("banner")
     .getByRole("button", { name: "Visual settings", exact: true })
     .click();
+  await page.getByRole("button", { name: /Balanced \/ Keep it calm/ }).click();
+  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+  await expect
+    .poll(() => page.locator("[data-gleam]").count())
+    .toBeGreaterThan(0);
+  expect(await page.locator("[data-gleam]").count()).toBeLessThanOrEqual(4);
+  await page
+    .getByRole("banner")
+    .getByRole("button", { name: "Visual settings", exact: true })
+    .click();
   await page
     .getByRole("button", { name: /Performance \/ Effects off/ })
     .click();
@@ -115,4 +174,33 @@ test("radiance: live reduced motion and Performance mode cancel shine while tier
   expect(await runningShine(page)).toBe(0);
   await expect(page.locator("[data-gleam]")).toHaveCount(0);
   await expect(first.locator(".tier")).toHaveText(tiers);
+});
+
+test("radiance: dialog isolation and mobile budgets keep repeating light on usable surfaces", async ({
+  page,
+}) => {
+  await setup(page);
+  await page.goto("./");
+  await page.locator(".player-identity").first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect
+    .poll(() => dialog.locator("[data-gleam]").count())
+    .toBeGreaterThan(0);
+  expect(
+    await page
+      .locator("[data-gleam]")
+      .evaluateAll((elements) =>
+        elements.every((element) => !!element.closest("dialog:modal")),
+      ),
+  ).toBe(true);
+  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => runningShine(page)).toBeGreaterThan(0);
+  expect(await page.locator("[data-gleam]").count()).toBeLessThanOrEqual(10);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });
