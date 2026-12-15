@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-15",
+  "build": "index-DSBsSRds.js",
+  "url": "http://127.0.0.1:4173/globaltiers-website/",
+  "chrome": {
+    "passed": 15,
+    "failed": 0,
+    "duration": "47.9s",
+    "command": "node node_modules/@playwright/test/cli.js test e2e/radiance.spec.ts e2e/golden-tierlist.spec.ts e2e/continuation.spec.ts --config artifacts/radiance.config.ts --reporter line"
+  },
+  "firefoxWebkit": {
+    "passed": 10,
+    "failed": 0,
+    "duration": "55.8s",
+    "perEngine": 5,
+    "command": "node node_modules/@playwright/test/cli.js test --config artifacts/radiance-engines.config.ts --grep \"radiance:|ranking rows stay|rankings and profiles meet\" --reporter line"
+  },
+  "temporaryConfigOverrides": {
+    "testDir": "process.cwd()+\"/e2e\"",
+    "use.baseURL": "http://127.0.0.1:4173/globaltiers-website/",
+    "webServer": "undefined; preview started separately",
+    "workers": 1,
+    "crossEngineTestMatch": ["radiance.spec.ts", "golden-tierlist.spec.ts"]
+  },
+  "captureEnvironment": {
+    "GT_QA_DIR": "verification/solar/qa",
+    "PLAYWRIGHT_BROWSERS_PATH": "artifacts/browsers"
+  },
+  "unit": {
+    "passed": 23,
+    "command": "npm.cmd test"
+  },
+  "static": ["npm.cmd run build", "npm.cmd run format:check"],
+  "motionAssertions": [
+    "Rendered transform changes between visible samples",
+    "Zero opacity at cycle reset boundaries",
+    "Same animation object and advancing time across an identical feed poll",
+    "Offscreen targets lose animations",
+    "Reduced motion and Performance mode cancel effects",
+    "Balanced budget <=4, mobile <=10, desktop <=16",
+    "Only modal descendants animate while dialog is open"
+  ],
+  "hiddenTabProbe": "Headless environment kept both pages visible; see tab-visibility.json. No false certification of actual hidden-tab pause.",
+  "data": "Fixtures intercepted only in regression tests; separate genuine public data captures and measurements; no service mutation."
+}

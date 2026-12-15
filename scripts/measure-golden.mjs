@@ -61,6 +61,35 @@ try {
       openDialogs: document.querySelectorAll("dialog[open]").length,
       nodes: document.getElementsByTagName("*").length,
     }));
+  const lightInventory = () =>
+    page.evaluate(() => {
+      const active = [...document.querySelectorAll("[data-gleam]")];
+      return {
+        active: active.length,
+        offscreen: active.filter((element) => {
+          const bounds = element.getBoundingClientRect();
+          return bounds.bottom <= 0 || bounds.top >= innerHeight;
+        }).length,
+        running: document
+          .getAnimations()
+          .filter(
+            (animation) =>
+              animation.animationName === "golden-sheen" &&
+              animation.playState === "running",
+          ).length,
+      };
+    });
+  const lightSamples = [{ location: "top", ...(await lightInventory()) }];
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(200);
+  lightSamples.push({ location: "footer", ...(await lightInventory()) });
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(200);
+  lightSamples.push({ location: "returned-top", ...(await lightInventory()) });
+  for (const sample of lightSamples) {
+    expect(sample.offscreen).toBe(0);
+    expect(sample.active).toBeLessThanOrEqual(16);
+  }
   const profileCycles = [];
   await page.locator(".player-identity").first().click();
   await expect(page.locator(".profile-still img")).toBeVisible();
@@ -122,6 +151,7 @@ try {
     method:
       "Isolated headless Chrome; local production preview; genuine public feed and skin requests; 1440x900 DPR1. One laboratory paint sample; default cached profile checks before explicit 3D activation; four loaded idle-skin open/close cycles, first cycle warms paths. Not physical-device, GPU timestamp or long-session heap measurements.",
     initial,
+    lightSamples,
     defaultProfile,
     profileCycles,
     mobileSkinControls: {
