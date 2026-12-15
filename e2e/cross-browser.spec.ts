@@ -201,7 +201,7 @@ test("cross-browser: failed body renders do not blank rankings", async ({
   await expect(page).toHaveURL(/mode=mace/);
 });
 
-test("cross-browser: optional profile renderer loads only when a profile opens and can fail safely", async ({
+test("cross-browser: optional profile renderer loads only after explicit activation and can fail safely", async ({
   page,
 }) => {
   await setup(page);
@@ -215,6 +215,9 @@ test("cross-browser: optional profile renderer loads only when a profile opens a
   expect(requests).toEqual([]);
   await expect(page.locator(".arena-stage,.earth-canvas")).toHaveCount(0);
   await page.locator(".player-identity").first().click();
+  await page
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .click();
   await expect(
     page.getByText("Skin preview unavailable", { exact: true }),
   ).toBeVisible();

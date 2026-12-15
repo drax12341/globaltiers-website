@@ -23,8 +23,16 @@ export function HelpTooltip() {
     };
     const target = (node: EventTarget | null) =>
       node instanceof Element ? node.closest<HTMLElement>("[data-help]") : null;
+    const available = (el: HTMLElement) => {
+      if (!el.isConnected) return false;
+      const modal = [...document.querySelectorAll("dialog:modal")].at(-1);
+      return !modal || modal.contains(el);
+    };
     const place = (el: HTMLElement) => {
-      if (!el.isConnected) return;
+      if (!available(el)) {
+        close();
+        return;
+      }
       setHelp({
         target: el,
         text: el.dataset.help || "",
@@ -32,6 +40,10 @@ export function HelpTooltip() {
     };
     const show = (el: HTMLElement | null, delay: number) => {
       if (!el || el === suppressed) return;
+      if (!available(el)) {
+        close();
+        return;
+      }
       if (active === el) return;
       cancel();
       active = el;
@@ -70,12 +82,23 @@ export function HelpTooltip() {
     };
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape" && active) {
-        e.preventDefault();
-        e.stopPropagation();
+        // Background or pending help must never consume the modal's Escape.
+        if (available(active)) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
         suppressed = active;
         close();
       }
     };
+    const modalChanges = new MutationObserver(() => {
+      if (active && !available(active)) close();
+    });
+    modalChanges.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["open"],
+      subtree: true,
+    });
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);
     document.addEventListener("focusin", focus);
@@ -85,6 +108,7 @@ export function HelpTooltip() {
     addEventListener("resize", reposition);
     return () => {
       cancel();
+      modalChanges.disconnect();
       document.removeEventListener("pointerover", over);
       document.removeEventListener("pointerout", out);
       document.removeEventListener("focusin", focus);

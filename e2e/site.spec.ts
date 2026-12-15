@@ -1,3 +1,4 @@
+import { openAdvancedTools } from "./actions";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const uuidA = "a".repeat(32),
@@ -404,6 +405,9 @@ test("3D skin controls and profile accessibility work with a valid skin texture"
     .filter({ hasText: "AstraTest" })
     .click();
   const dialog = page.getByRole("dialog", { name: "AstraTest player profile" });
+  await dialog
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .click();
   await expect(dialog.locator("canvas")).toBeVisible();
   await dialog.getByRole("button", { name: "Walk", exact: true }).click();
   await expect(
@@ -430,6 +434,7 @@ test("advanced ranking tools filter, share URL state and export real rows", asyn
 }) => {
   await feed(page, true);
   await page.goto("./");
+  await openAdvancedTools(page);
   await page
     .getByRole("combobox", { name: "Sort rankings" })
     .selectOption("name");
@@ -441,6 +446,7 @@ test("advanced ranking tools filter, share URL state and export real rows", asyn
   await expect(page.locator(".player-identity")).toContainText("CobaltTest");
   await expect(page.locator(".rank-number")).toHaveText("2");
   await page.reload();
+  await openAdvancedTools(page);
   await expect(
     page.getByRole("combobox", { name: "Filter by tier" }),
   ).toHaveValue("HT3");
@@ -584,6 +590,7 @@ test("saved leaderboard views persist, restore filters and can be removed", asyn
 }) => {
   await feed(page, true);
   await page.goto("./");
+  await openAdvancedTools(page);
   await page.getByRole("tab", { name: "Sword", exact: true }).click();
   await page.getByRole("button", { name: "EU", exact: true }).click();
   await page
@@ -593,6 +600,7 @@ test("saved leaderboard views persist, restore filters and can be removed", asyn
     page.getByRole("button", { name: "Sword / EU", exact: true }),
   ).toBeVisible();
   await page.reload();
+  await openAdvancedTools(page);
   await page.getByRole("tab", { name: "Overall", exact: true }).click();
   await page.getByRole("button", { name: "Sword / EU", exact: true }).click();
   await expect(page).toHaveURL(/mode=sword/);
@@ -602,6 +610,7 @@ test("saved leaderboard views persist, restore filters and can be removed", asyn
     .getByRole("button", { name: "Delete saved view Sword / EU", exact: true })
     .click();
   await page.reload();
+  await openAdvancedTools(page);
   await expect(
     page.getByRole("button", { name: "Sword / EU", exact: true }),
   ).toHaveCount(0);
@@ -667,6 +676,7 @@ test("focus mode and compact density persist without changing the ranking data",
     .getByRole("button", { name: "Focus rankings", exact: true })
     .click();
   await expect(page.locator(".activity-rail")).not.toBeVisible();
+  await openAdvancedTools(page);
   await page.getByRole("button", { name: "Compact", exact: true }).click();
   await page.reload();
   await expect(

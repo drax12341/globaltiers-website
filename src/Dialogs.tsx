@@ -31,7 +31,7 @@ import {
 } from "./model";
 import { ModeIcon, Mark } from "./ModeIcon";
 import type { Effects } from "./Scene";
-import { SkinPreview as Skin } from "./SkinPreview";
+import { ProfilePortrait } from "./ProfilePortrait";
 import { ProfileCardButton } from "./ProfileCardButton";
 export const DISCORD = "https://discord.gg/e56tCJDME2";
 function navigateDialogTabs(event: KeyboardEvent<HTMLDivElement>) {
@@ -202,7 +202,11 @@ export function ProfileDialog({
             </span>
           </div>
           <div className="profile-layout">
-            <Skin player={player} effects={effects} />
+            <ProfilePortrait
+              key={`${player.uuid}-${open}`}
+              player={player}
+              effects={effects}
+            />
             <div className="profile-info">
               <p className="subtle">Player profile</p>
               <h2>{player.name}</h2>

@@ -194,6 +194,9 @@ test("review: failed optional profile renderer preserves readable profiles and r
   await page.goto("./");
   await expect(page.locator(".player-row")).toHaveCount(20);
   await page.locator(".player-identity").first().click();
+  await page
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .click();
   await expect(
     page.getByText("Skin preview unavailable", { exact: true }),
   ).toBeVisible();

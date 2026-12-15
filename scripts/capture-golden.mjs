@@ -20,6 +20,16 @@ try {
   page.on("requestfailed", (r) =>
     failures.push({ url: r.url(), error: r.failure()?.errorText }),
   );
+  const settleImages = () =>
+    page.locator("img").evaluateAll(async (images) => {
+      for (const image of images) image.loading = "eager";
+      await Promise.all(
+        images.map((image) => image.decode().catch(() => null)),
+      );
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+    });
   const liveResponse = page.waitForResponse(
     (response) => response.url().endsWith("/public/rankings") && response.ok(),
   );
@@ -33,16 +43,38 @@ try {
     .locator(".ranking-portrait img")
     .first()
     .evaluate((el) => el.decode());
-  await page.screenshot({ path: `${directory}/live-desktop.png` });
+  await settleImages();
   await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/live-desktop.png`,
+  });
+  await page.screenshot({
+    animations: "disabled",
     path: `${directory}/live-full-page.png`,
     fullPage: true,
   });
-  await page.locator(".player-identity").first().click();
+  await page.setViewportSize({ width: 1920, height: 907 });
+  await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/live-wide.png`,
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page
-    .locator(".skin-stage canvas[data-ready=true],.skin-fallback")
-    .waitFor({ timeout: 20000 });
-  await page.screenshot({ path: `${directory}/live-profile-desktop.png` });
+    .getByRole("button", { name: "Filters & tools", exact: true })
+    .click();
+  await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/live-tools.png`,
+  });
+  await page
+    .getByRole("button", { name: "Filters & tools", exact: true })
+    .click();
+  await page.locator(".player-identity").first().click();
+  await page.locator(".profile-still img").evaluate((image) => image.decode());
+  await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/live-profile-desktop.png`,
+  });
   const download = page.waitForEvent("download");
   await page
     .getByRole("button", { name: "Download player profile card", exact: true })
@@ -50,13 +82,29 @@ try {
   await (await download).saveAs(`${directory}/live-profile-card.png`);
   await page.getByRole("button", { name: "Close dialog", exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${directory}/live-mobile.png` });
+  await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/live-mobile.png`,
+  });
   await page.locator(".player-identity").first().click();
-  await page
-    .locator(".skin-stage canvas[data-ready=true],.skin-fallback")
-    .waitFor({ timeout: 20000 });
-  await page.screenshot({ path: `${directory}/live-profile.png` });
+  await page.locator(".profile-still img").evaluate((image) => image.decode());
+  await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/live-profile.png`,
+  });
   await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole("tab", { name: "Mace", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Tier board view", exact: true })
+    .click();
+  await expect(page.locator(".tier-board")).toBeVisible();
+  await settleImages();
+  await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/live-mace-board.png`,
+  });
+  await page.getByRole("button", { name: "List view", exact: true }).click();
 
   // REVIEW FIXTURES ONLY: demonstrate ranking density and all tier colors without
   // changing the real feed or importing invented results into the application.
@@ -128,12 +176,19 @@ try {
     for (const image of images) image.loading = "eager";
     await Promise.all(images.map((image) => image.decode()));
   });
-  await page.screenshot({ path: `${directory}/fixture-desktop.png` });
-  await page
-    .locator(".ranking-rows")
-    .screenshot({ path: `${directory}/fixture-rows.png` });
+  await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/fixture-desktop.png`,
+  });
+  await page.locator(".ranking-rows").screenshot({
+    animations: "disabled",
+    path: `${directory}/fixture-rows.png`,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: `${directory}/fixture-mobile.png` });
+  await page.screenshot({
+    animations: "disabled",
+    path: `${directory}/fixture-mobile.png`,
+  });
   await writeFile(
     `${directory}/capture-check.json`,
     JSON.stringify(

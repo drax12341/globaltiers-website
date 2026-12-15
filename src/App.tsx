@@ -57,6 +57,7 @@ import { RecentPlayers } from "./RecentPlayers";
 import { SavedViews } from "./SavedViews";
 import { CommunityBanner } from "./CommunityBanner";
 import { RankingRows } from "./RankingRows";
+import { RankingShortcuts } from "./RankingShortcuts";
 import { HelpTooltip } from "./HelpTooltip";
 import { useRankMovement } from "./useRankMovement";
 function stored<T>(key: string, fallback: T): T {
@@ -127,6 +128,7 @@ export default function App() {
     [commandOpen, setCommandOpen] = useState(false),
     [toast, setToast] = useState(""),
     [page, setPage] = useState(1),
+    [toolsOpen, setToolsOpen] = useState(false),
     [layout, setLayout] = useState<"list" | "board">("list");
   const search = useRef<HTMLInputElement>(null),
     toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -295,6 +297,18 @@ export default function App() {
       </a>
       <ScrollTools />
       <HelpTooltip />
+      <RankingShortcuts
+        watching={filters.watchlist}
+        onRankings={() => {
+          update({ watchlist: false });
+          scrollRanks();
+        }}
+        onWatchlist={() => {
+          update({ watchlist: !filters.watchlist });
+          scrollRanks();
+        }}
+        onGuide={() => setGuideOpen(true)}
+      />
       <header className="site-nav">
         <a className="brand" href="#top" aria-label="GlobalTiers home">
           <span className="brand-mark">
@@ -508,14 +522,33 @@ export default function App() {
                     </>
                   )}
                 </div>
+                <button
+                  className="advanced-toggle"
+                  aria-label="Filters & tools"
+                  aria-expanded={toolsOpen}
+                  data-active={
+                    filters.tier !== "all" || filters.sort !== "rank"
+                  }
+                  aria-controls="ranking-advanced-tools"
+                  onClick={() => setToolsOpen((value) => !value)}
+                >
+                  <SlidersHorizontal size={14} />
+                  Filters &amp; tools
+                </button>
               </div>
-              <RankingTools
-                filters={filters}
-                update={update}
-                results={results}
-                notify={notify}
-              />
-              <SavedViews filters={filters} update={update} />
+              <div
+                className="advanced-panel"
+                id="ranking-advanced-tools"
+                hidden={!toolsOpen}
+              >
+                <RankingTools
+                  filters={filters}
+                  update={update}
+                  results={results}
+                  notify={notify}
+                />
+                <SavedViews filters={filters} update={update} />
+              </div>
               {(filters.tier !== "all" ||
                 filters.sort !== "rank" ||
                 filters.query ||
@@ -541,6 +574,16 @@ export default function App() {
                     <span className="filter-chip">
                       <Star size={11} />
                       Watching
+                    </span>
+                  )}
+                  {filters.tier !== "all" && (
+                    <span className="filter-chip">Tier {filters.tier}</span>
+                  )}
+                  {filters.sort !== "rank" && (
+                    <span className="filter-chip">
+                      {filters.sort === "name"
+                        ? "Name A-Z"
+                        : "Latest placement"}
                     </span>
                   )}
                   <button onClick={reset}>Clear filters</button>
@@ -574,9 +617,7 @@ export default function App() {
                       </h3>
                       {["HT", "LT"].map((part) => (
                         <div className="tier-lane" key={part}>
-                          <span>
-                            {part === "HT" ? "High tier" : "Low tier"}
-                          </span>
+                          <span>{part + level}</span>
                           {results
                             .filter(
                               (p) =>
@@ -600,7 +641,7 @@ export default function App() {
                               p.tiers[filters.mode as Exclude<Mode, "overall">]
                                 ?.tier ===
                               part + level,
-                          ) && <i>Open arena</i>}
+                          ) && <i>No players</i>}
                         </div>
                       ))}
                     </div>
@@ -612,7 +653,15 @@ export default function App() {
                     <span>Rank</span>
                     <span>Player</span>
                     <span>
-                      {filters.mode === "overall" ? "Tiers" : "Placement"}
+                      {filters.mode === "overall" ? (
+                        <span className="tier-column-headings">
+                          {MODES.slice(1).map((item) => (
+                            <span key={item.id}>{item.name}</span>
+                          ))}
+                        </span>
+                      ) : (
+                        "Placement"
+                      )}
                     </span>
                     <span className="sr-only">Player actions</span>
                   </div>

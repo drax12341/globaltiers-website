@@ -1394,3 +1394,700 @@ html[data-density="compact"] .player-meta {
     font-size: 8px;
   }
 }
+/* Second pass: a compact competitive index with progressive disclosure. */
+body {
+  background: linear-gradient(115deg, #251a10 0%, #120f0c 48%, #1b140e 100%);
+}
+:root {
+  --border: #c4a87826;
+}
+.ranking-shortcuts {
+  display: none;
+}
+.advanced-panel[hidden] {
+  display: none;
+}
+.advanced-panel {
+  background: #211a12;
+  border-top: 1px solid var(--border);
+}
+.advanced-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 9px 10px;
+  white-space: nowrap;
+  color: var(--soft);
+  font-size: 10px;
+  min-height: 34px;
+}
+.advanced-toggle[aria-expanded="true"] {
+  border-color: #b28b4699;
+  color: var(--gold);
+  background: #ab80331c;
+}
+.section-heading {
+  margin-bottom: 16px;
+}
+.section-heading h1 {
+  font-size: 24px;
+}
+.section-heading p {
+  display: none;
+}
+.world-summary {
+  margin-top: 8px;
+}
+.community-banner {
+  min-height: 70px;
+  padding: 10px 18px;
+  border-color: #b8985745;
+  background: linear-gradient(105deg, #47331f, #231b14 55%, #1b1611);
+}
+.community-symbol {
+  width: 44px;
+  height: 44px;
+}
+.banner-copy h2 {
+  font-size: 17px;
+  margin: 0;
+}
+.banner-copy > span {
+  font-size: 8px;
+  margin-bottom: 4px;
+}
+.banner-copy p {
+  display: none;
+}
+.banner-actions .button {
+  min-height: 34px;
+  font-size: 11px;
+}
+.mode-nav {
+  background: #16120e;
+  border-color: #bc9a582b;
+}
+.mode-nav button {
+  border-color: #b6a27a18;
+  background: linear-gradient(120deg, #30251c44, #17130f);
+}
+.ranking-panel {
+  background: #16120ee8;
+  border-color: #bca17428;
+}
+.table-header {
+  padding-top: 17px;
+  padding-bottom: 23px;
+}
+.tier-column-headings {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  letter-spacing: 0;
+  font-size: 8px;
+  color: #b9a98d;
+}
+.tier-column-headings > span {
+  text-align: center;
+}
+.player-row {
+  background: linear-gradient(100deg, #2c2218aa, #1b1712 35%, #15120f);
+  border-color: #c6b28b22;
+  min-height: 88px;
+}
+.player-identity {
+  min-height: 87px;
+}
+.player-identity b {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.player-identity small {
+  font-size: 9px;
+  color: #c4b598;
+}
+.player-meta {
+  bottom: 11px;
+}
+.ranking-portrait,
+.ranking-portrait > img {
+  height: 108px;
+}
+.podium-row {
+  min-height: 108px;
+}
+.podium-row .player-identity {
+  min-height: 107px;
+}
+.podium-row .ranking-portrait,
+.podium-row .ranking-portrait > img {
+  height: 128px;
+}
+.podium-row .player-meta {
+  bottom: 17px;
+}
+.podium-row .player-identity b {
+  font-size: 22px;
+}
+.podium-1 {
+  border-color: #d6ad55b3;
+  background: linear-gradient(100deg, #72502170, #332719 38%, #1b1712 80%);
+  box-shadow:
+    inset 0 1px #ffe4a342,
+    0 0 16px #cf9f3812;
+}
+.podium-2 {
+  border-color: #b2b0a96b;
+  background: linear-gradient(100deg, #77736a35, #28231c 38%, #191612);
+}
+.podium-3 {
+  border-color: #bb8b566b;
+  background: linear-gradient(100deg, #85572e4a, #2e2319 38%, #191511);
+}
+.row-tiers .placement-icon {
+  width: 38px;
+  height: 38px;
+}
+.row-tiers .placement-icon .mode-icon {
+  width: 26px;
+  height: 26px;
+}
+.row-tiers .tier {
+  font-size: 10px;
+  min-width: 32px;
+}
+.untested .placement-icon {
+  background: none;
+  clip-path: none;
+}
+.untested .placement-icon::before {
+  display: none;
+}
+.untested .mode-icon {
+  opacity: 0.3;
+}
+.untested-label {
+  color: #ad9c7d;
+}
+.profile-layout {
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+  margin-top: 16px;
+}
+.profile-layout:has(.profile-appearance[data-expanded="true"]) {
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.profile-appearance {
+  min-width: 0;
+}
+.profile-still {
+  min-height: 222px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  background: linear-gradient(0deg, #9a712719, transparent 65%);
+  border-bottom: 1px solid #c9a65a32;
+}
+.profile-still > img {
+  width: 100px;
+  height: 200px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 8px #0005);
+}
+.profile-still > .profile-avatar-fallback {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 40px;
+}
+.portrait-unavailable {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 50px 10px;
+  text-align: center;
+}
+.skin-view-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 10px 3px;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.skin-disabled-note {
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.5;
+  text-align: center;
+  margin: 8px 0 0;
+}
+.profile-info > .subtle {
+  display: none;
+}
+.profile-info h2 {
+  font-size: 34px;
+  margin: 0 0 8px;
+  letter-spacing: -0.8px;
+}
+.combat-title {
+  margin-bottom: 16px;
+}
+.profile-stats {
+  padding: 14px 0;
+  margin-bottom: 16px;
+  gap: 28px;
+}
+.profile-stats b {
+  font-size: 26px;
+}
+.profile-performance {
+  margin-top: 18px;
+}
+.profile-tier-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 22px;
+}
+.profile-tier-cell {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 8px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  border-radius: 0;
+  padding: 12px 0;
+  min-height: 57px;
+}
+.profile-tier-cell .mode-icon {
+  width: 24px;
+  height: 24px;
+}
+.profile-tier-cell > span:nth-child(2) {
+  font-size: 11px;
+}
+.profile-tier-cell small {
+  grid-column: 2/-1;
+  font-size: 9px;
+  margin-top: -5px;
+}
+.profile-tier-cell .unranked {
+  font-size: 10px;
+}
+.profile-modal .dialog-tabs {
+  margin-block: 18px;
+}
+.tier-column {
+  border-radius: 5px;
+  background: #1c1712;
+}
+.tier-column h3 {
+  padding: 16px 12px;
+  font-size: 16px;
+  background: linear-gradient(120deg, #ba975118, transparent);
+}
+.tier-lane > span {
+  font-weight: 800;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+.tier-player {
+  padding: 8px 4px;
+}
+.tier-player:hover {
+  background: #c29a4f15;
+  border-radius: 4px;
+}
+.insights-section {
+  margin-top: 26px;
+}
+.activity-panel,
+.network-panel,
+.recent-players,
+.mode-insights,
+.queue-insight {
+  background: #1a1510;
+  border-color: #c4a87824;
+}
+@media (min-width: 1280px) {
+  .content-shell,
+  .site-footer {
+    width: min(1600px, calc(100% - 192px));
+  }
+  .ranking-shortcuts {
+    position: fixed;
+    top: 126px;
+    left: max(16px, calc((100vw - 1740px) / 2));
+    width: 60px;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    gap: 5px;
+    border: 1px solid #c4a87830;
+    border-radius: 10px;
+    background: #18130fe8;
+  }
+  .ranking-shortcuts > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 13px 0;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: #b7a688;
+  }
+  .ranking-shortcuts span {
+    font-size: 7px;
+    font-weight: 700;
+  }
+  .ranking-shortcuts > :hover,
+  .ranking-shortcuts [aria-pressed="true"] {
+    color: var(--gold);
+    background: linear-gradient(135deg, #9871282b, #3e2d1a26);
+    border-color: #b28b4655;
+  }
+  .ranking-shortcuts > :first-child {
+    color: var(--gold);
+  }
+}
+@media (max-width: 1250px) {
+  .row-tiers .placement-icon {
+    width: 33px;
+    height: 33px;
+  }
+  .row-tiers .placement-icon .mode-icon {
+    width: 23px;
+    height: 23px;
+  }
+  .player-identity b {
+    font-size: 17px;
+  }
+  .podium-row .player-identity b {
+    font-size: 19px;
+  }
+  .row-tiers .tier {
+    font-size: 9px;
+    min-width: 28px;
+  }
+  .tier-column-headings {
+    font-size: 7px;
+  }
+}
+@media (max-width: 1000px) {
+  .ranking-toolbar {
+    gap: 8px;
+  }
+  .player-search {
+    min-width: 140px;
+  }
+  .advanced-toggle {
+    font-size: 9px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .row-tiers .placement-icon {
+    width: 28px;
+    height: 29px;
+  }
+  .row-tiers .placement-icon .mode-icon {
+    width: 21px;
+    height: 21px;
+  }
+  .row-tiers .tier {
+    font-size: 8px;
+    min-width: 27px;
+  }
+  .player-identity b {
+    font-size: 15px;
+  }
+  .podium-row .player-identity b {
+    font-size: 17px;
+  }
+  .profile-layout {
+    gap: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .content-shell {
+    padding-top: 16px;
+  }
+  .section-heading h1 {
+    font-size: 22px;
+  }
+  .section-heading {
+    margin-bottom: 14px;
+  }
+  .community-banner {
+    padding: 9px 10px;
+    min-height: 60px;
+  }
+  .community-symbol {
+    width: 35px;
+    height: 35px;
+  }
+  .banner-copy h2 {
+    font-size: 13px;
+  }
+  .banner-copy > span {
+    font-size: 6px;
+    letter-spacing: 0.3px;
+  }
+  .banner-actions .button {
+    font-size: 9px;
+    padding-inline: 8px;
+    min-height: 30px;
+  }
+  .ranking-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 9px;
+    gap: 7px;
+  }
+  .player-search {
+    grid-column: 1/-1;
+  }
+  .region-controls {
+    grid-column: 1/-1;
+  }
+  .table-view-controls {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+  }
+  .advanced-toggle {
+    grid-column: 2;
+    grid-row: 3;
+    padding-block: 7px;
+    min-height: 30px;
+    font-size: 9px;
+  }
+  .table-header {
+    padding-top: 13px;
+    padding-bottom: 16px;
+  }
+  .tier-column-headings {
+    display: block;
+    font-size: 0;
+  }
+  .tier-column-headings::after {
+    content: "TIERS";
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .tier-column-headings > span {
+    display: none;
+  }
+  .player-row,
+  .podium-row {
+    min-height: 133px;
+  }
+  .player-identity,
+  .podium-row .player-identity {
+    min-height: 80px;
+  }
+  .ranking-portrait,
+  .ranking-portrait > img,
+  .podium-row .ranking-portrait,
+  .podium-row .ranking-portrait > img {
+    height: 88px;
+  }
+  .player-identity b,
+  .podium-row .player-identity b {
+    font-size: 14px;
+    letter-spacing: -0.3px;
+  }
+  .player-identity small {
+    font-size: 7px;
+  }
+  .player-meta,
+  .podium-row .player-meta {
+    bottom: 12px;
+  }
+  .row-tiers .placement-icon {
+    width: 27px;
+    height: 27px;
+  }
+  .row-tiers .placement-icon .mode-icon {
+    width: 19px;
+    height: 19px;
+  }
+  .row-tiers .tier {
+    font-size: 8px;
+    min-width: 26px;
+  }
+  .profile-layout {
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .profile-layout:has(.profile-appearance[data-expanded="true"]) {
+    grid-template-columns: 1fr;
+  }
+  .profile-still {
+    min-height: 187px;
+  }
+  .profile-still > img {
+    width: 80px;
+    height: 170px;
+  }
+  .skin-view-toggle {
+    font-size: 8px;
+    padding: 8px 3px;
+    gap: 3px;
+    line-height: 1.5;
+  }
+  .skin-view-toggle svg {
+    width: 11px;
+    height: 11px;
+  }
+  .skin-disabled-note {
+    font-size: 8px;
+  }
+  .profile-info h2 {
+    font-size: 25px;
+    letter-spacing: -0.6px;
+  }
+  .combat-title {
+    font-size: 11px;
+    margin-bottom: 13px;
+  }
+  .profile-stats {
+    padding: 12px 0;
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+  .profile-stats b {
+    font-size: 22px;
+  }
+  .profile-stats span {
+    font-size: 8px;
+  }
+  .profile-stats b small {
+    font-size: 12px;
+  }
+  .profile-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .profile-actions .button {
+    flex-basis: 100%;
+    justify-content: center;
+    min-height: 31px;
+    font-size: 9px;
+  }
+  .profile-actions .icon-button {
+    width: 31px;
+    height: 31px;
+  }
+  .profile-performance {
+    margin-top: 14px;
+  }
+  .profile-performance h3 {
+    font-size: 9px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .performance-bars {
+    height: 30px;
+    gap: 3px;
+  }
+  .performance-caption {
+    font-size: 7px;
+    gap: 5px;
+  }
+  .profile-tier-grid {
+    gap: 0 12px;
+  }
+  .profile-tier-cell {
+    grid-template-columns: 21px minmax(0, 1fr) auto;
+    padding: 11px 0;
+    gap: 6px;
+    min-height: 55px;
+  }
+  .profile-tier-cell .mode-icon {
+    width: 21px;
+    height: 21px;
+  }
+  .profile-tier-cell > span:nth-child(2) {
+    font-size: 9px;
+  }
+  .profile-tier-cell .tier {
+    font-size: 9px;
+  }
+  .profile-tier-cell .unranked {
+    font-size: 8px;
+  }
+}
+@media (max-width: 400px) {
+  .banner-copy h2 {
+    font-size: 11px;
+  }
+  .banner-copy > span {
+    font-size: 5.7px;
+  }
+  .community-symbol {
+    width: 30px;
+    height: 30px;
+  }
+  .banner-actions .button {
+    padding-inline: 6px;
+    font-size: 8px;
+    gap: 3px;
+  }
+  .section-heading h1 {
+    font-size: 20px;
+  }
+  .player-identity b,
+  .podium-row .player-identity b {
+    font-size: 12px;
+  }
+  .player-identity small {
+    font-size: 6px;
+  }
+  .row-tiers .placement-icon {
+    width: 25px;
+    height: 26px;
+  }
+  .row-tiers .tier {
+    min-width: 24px;
+  }
+  .profile-layout {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .profile-still > img {
+    width: 72px;
+    height: 160px;
+  }
+  .profile-info h2 {
+    font-size: 23px;
+  }
+  .profile-stats {
+    gap: 13px;
+  }
+  .profile-stats b {
+    font-size: 20px;
+  }
+  .profile-tier-grid {
+    gap: 0 10px;
+  }
+  .profile-tier-cell {
+    gap: 4px;
+  }
+  .profile-tier-cell > span:nth-child(2) {
+    font-size: 8px;
+  }
+}
+.advanced-toggle[data-active="true"] {
+  color: var(--gold);
+  border-color: #b28b4699;
+}

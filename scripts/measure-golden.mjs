@@ -2,6 +2,7 @@ import { chromium, expect } from "@playwright/test";
 import { mkdir, writeFile, readdir, readFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 
+const directory = process.env.GT_MEASURE_DIR || "verification/golden";
 const browser = await chromium.launch({
   executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe",
   headless: true,
@@ -61,8 +62,23 @@ try {
       nodes: document.getElementsByTagName("*").length,
     }));
   const profileCycles = [];
+  await page.locator(".player-identity").first().click();
+  await expect(page.locator(".profile-still img")).toBeVisible();
+  await page.locator(".profile-still img").evaluate((image) => image.decode());
+  const defaultProfile = await page.evaluate(() => ({
+    canvases: document.querySelectorAll("canvas").length,
+    skinModuleRequested: performance
+      .getEntriesByType("resource")
+      .some((entry) => entry.name.includes("/assets/skinview3d-")),
+  }));
+  expect(defaultProfile.canvases).toBe(0);
+  expect(defaultProfile.skinModuleRequested).toBe(false);
+  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
   for (let i = 0; i < 4; i++) {
     await page.locator(".player-identity").first().click();
+    await page
+      .getByRole("button", { name: "Show interactive skin", exact: true })
+      .click();
     await expect(page.locator(".skin-stage canvas")).toHaveAttribute(
       "data-ready",
       "true",
@@ -81,6 +97,9 @@ try {
   const bundles = [];
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator(".player-identity").first().click();
+  await page
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .click();
   const mobileCanvas = page.locator(".skin-stage canvas");
   await expect(mobileCanvas).toHaveAttribute("data-ready", "true", {
     timeout: 20000,
@@ -101,8 +120,9 @@ try {
     capturedAt: new Date().toISOString(),
     browser: browser.version(),
     method:
-      "Isolated headless Chrome; local production preview; genuine public feed and skin requests; 1440x900 DPR1. One laboratory paint sample and four loaded idle-skin open/close cycles, first cycle warms paths. Not physical-device, GPU timestamp or long-session heap measurements.",
+      "Isolated headless Chrome; local production preview; genuine public feed and skin requests; 1440x900 DPR1. One laboratory paint sample; default cached profile checks before explicit 3D activation; four loaded idle-skin open/close cycles, first cycle warms paths. Not physical-device, GPU timestamp or long-session heap measurements.",
     initial,
+    defaultProfile,
     profileCycles,
     mobileSkinControls: {
       canvas: mobileSkinBounds,
@@ -112,9 +132,9 @@ try {
     bundles,
     errors,
   };
-  await mkdir("verification/golden", { recursive: true });
+  await mkdir(directory, { recursive: true });
   await writeFile(
-    "verification/golden/performance.json",
+    `${directory}/performance.json`,
     JSON.stringify(report, null, 2),
   );
   console.log(JSON.stringify(report));

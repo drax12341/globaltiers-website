@@ -1,5 +1,7 @@
 # GlobalTiers golden tierlist redesign
 
+This document records the first golden pass. The subsequent cleaner-layout refinement, current screenshots and new measurements are recorded in [REFINEMENT_REPORT.md](REFINEMENT_REPORT.md). Its later results supersede the measurements below for the current review branch.
+
 Implemented from the published `4c71294` on `feat/golden-tierlist` for the existing [GitHub Pages website](https://drax12341.github.io/globaltiers-website/). The supplied tierlist screenshot is the composition reference; the interface uses GlobalTiers branding, its actual eight modes and authoritative public rankings.
 
 ## Changes

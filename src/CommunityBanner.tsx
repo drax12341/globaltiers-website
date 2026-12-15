@@ -12,8 +12,8 @@ export function CommunityBanner({ onGuide }: { onGuide: () => void }) {
         <span>
           <ShieldCheck size={12} /> Official GlobalTiers testing
         </span>
-        <h2>Your next tier starts here.</h2>
-        <p>Get tested. Earn your placement. Join the competition.</p>
+        <h2>Get ranked. Join the competition.</h2>
+        <p>Eight gamemodes. Official tests through Discord.</p>
       </div>
       <div className="banner-actions">
         <button onClick={onGuide}>How to get ranked</button>

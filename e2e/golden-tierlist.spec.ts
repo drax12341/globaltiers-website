@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
+import { openAdvancedTools } from "./actions";
 
 const modes = [
   "crystal",
@@ -167,9 +168,9 @@ test("golden: ranking rows stay aligned, visible and operable across viewport si
       const third = await page.locator(".player-row").nth(2).boundingBox();
       expect(third!.y + third!.height).toBeLessThan(viewport.height);
     }
-    await mkdir("artifacts/golden-review", { recursive: true });
+    await mkdir("verification/refined/qa", { recursive: true });
     await page.screenshot({
-      path: `artifacts/golden-review/${info.project.name || "chrome"}-${viewport.width}-fixture.png`,
+      path: `verification/refined/qa/${info.project.name || "chrome"}-${viewport.width}-fixture.png`,
     });
   }
 });
@@ -307,8 +308,192 @@ test("golden: rankings and profiles meet WCAG AA while empty data remains honest
   await expect(
     page.getByText("The first rank is still up for grabs."),
   ).toBeVisible();
-  await mkdir("artifacts/golden-review", { recursive: true });
+  await mkdir("verification/refined/qa", { recursive: true });
   await page.screenshot({
-    path: `artifacts/golden-review/${info.project.name || "chrome"}-empty-fixture.png`,
+    path: `verification/refined/qa/${info.project.name || "chrome"}-empty-fixture.png`,
   });
+});
+
+test("golden: advanced tools collapse without losing filters, density or published ranks", async ({
+  page,
+}) => {
+  await setup(page);
+  await page.goto("./");
+  const toggle = page.getByRole("button", {
+    name: "Filters & tools",
+    exact: true,
+  });
+  const tier = page.getByRole("combobox", { name: "Filter by tier" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(tier).not.toBeVisible();
+  await expect(
+    page.getByRole("searchbox", { name: "Search Minecraft players" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "NA", exact: true }),
+  ).toBeVisible();
+  await openAdvancedTools(page);
+  await tier.selectOption("HT3");
+  await page.getByRole("button", { name: "Compact", exact: true }).click();
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await expect(page.locator(".rank-number")).toHaveText("4");
+  await expect(page.locator(".row-points")).toContainText("14");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(tier).not.toBeVisible();
+  await expect(page).toHaveURL(/tier=HT3/);
+  await expect(page.locator(".rank-number")).toHaveText("4");
+  await openAdvancedTools(page);
+  await expect(tier).toHaveValue("HT3");
+  await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+  await page.reload();
+  await openAdvancedTools(page);
+  await expect(tier).toHaveValue("HT3");
+  await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+  await expect(page.locator(".rank-number")).toHaveText("4");
+});
+
+test("golden: compact profiles use a cached image and request 3D only after explicit activation", async ({
+  page,
+}, info) => {
+  await setup(page);
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (/skinview3d|\/skin\//.test(request.url())) requests.push(request.url());
+  });
+  await page.route("**/*skinview3d*", (route) => route.abort());
+  const dialog = page.getByRole("dialog", {
+    name: "GoldenChampion player profile",
+  });
+  for (const viewport of [
+    { width: 320, height: 780 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto(`./?player=${players[0].uuid}`);
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator(".profile-still img")).toHaveAttribute(
+      "src",
+      `https://mc-heads.net/player/${players[0].uuid}/180`,
+    );
+    await expect(dialog.locator(".skin-stage,canvas")).toHaveCount(0);
+    await expect(dialog.locator(".profile-tier-cell")).toHaveCount(8);
+    const tiersFit = await dialog.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return [...el.querySelectorAll(".profile-tier-cell")].every((cell) => {
+        const c = cell.getBoundingClientRect();
+        return (
+          c.left >= r.left &&
+          c.right <= r.right &&
+          c.top >= r.top &&
+          c.bottom <= r.bottom
+        );
+      });
+    });
+    expect(tiersFit, `all profile tiers fit at ${viewport.width}px`).toBe(true);
+    await mkdir("verification/refined/qa", { recursive: true });
+    await page.screenshot({
+      path: `verification/refined/qa/${info.project.name || "chrome"}-profile-${viewport.width}-fixture.png`,
+    });
+  }
+  expect(requests).toEqual([]);
+  const show = dialog.getByRole("button", {
+    name: "Show interactive skin",
+    exact: true,
+  });
+  await expect(show).toHaveAttribute("aria-expanded", "false");
+  await show.click();
+  await expect(dialog.locator(".skin-stage")).toBeVisible();
+  await expect(
+    dialog.getByText("Skin preview unavailable", { exact: true }),
+  ).toBeVisible();
+  expect(requests.length).toBeGreaterThan(0);
+  await dialog
+    .getByRole("button", { name: "Hide interactive skin", exact: true })
+    .click();
+  await expect(dialog.locator(".skin-stage,canvas")).toHaveCount(0);
+  await expect(dialog.locator(".profile-still img")).toBeVisible();
+  await expect(dialog.locator(".profile-stats")).toContainText("480");
+});
+
+test("golden: unavailable cached profile images preserve genuine tiers and optional controls", async ({
+  page,
+}) => {
+  await setup(page);
+  await page.route("**/mc-heads.net/**", (route) => route.abort());
+  await page.goto(`./?player=${players[3].uuid}`);
+  const dialog = page.getByRole("dialog", {
+    name: "SparsePlayer player profile",
+  });
+  await expect(
+    dialog.getByText("Skin image unavailable", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    dialog.getByRole("heading", { name: "SparsePlayer", exact: true }),
+  ).toBeVisible();
+  await expect(dialog.locator(".profile-stats")).toContainText("14");
+  await expect(dialog.locator(".profile-tier-cell .tier")).toHaveText([
+    "HT3",
+    "HT4",
+  ]);
+  await expect(dialog.locator(".profile-tier-cell .unranked")).toHaveCount(6);
+  await expect(
+    dialog.getByRole("button", {
+      name: "Download player profile card",
+      exact: true,
+    }),
+  ).toBeEnabled();
+  await expect(
+    dialog.getByRole("button", {
+      name: "Copy player profile link",
+      exact: true,
+    }),
+  ).toBeEnabled();
+  await expect(dialog.locator("canvas")).toHaveCount(0);
+});
+
+test("golden: desktop utility shortcuts operate the real rankings, watchlist, activity and guide", async ({
+  page,
+}) => {
+  await setup(page);
+  await page.goto("./");
+  const rail = page.getByRole("navigation", {
+    name: "Ranking shortcuts",
+    exact: true,
+  });
+  await expect(rail).toBeVisible();
+  await page
+    .getByRole("button", { name: "Watch GoldenChampion", exact: true })
+    .click();
+  await rail.getByRole("button", { name: "Watchlist", exact: true }).click();
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await expect(page.locator(".player-identity")).toContainText(
+    "GoldenChampion",
+  );
+  await rail
+    .getByRole("button", { name: "Jump to rankings", exact: true })
+    .click();
+  await expect(page.locator(".player-row")).toHaveCount(20);
+  const guideTrigger = rail.getByRole("button", {
+    name: "Testing guide",
+    exact: true,
+  });
+  await guideTrigger.hover();
+  await expect(page.getByRole("tooltip")).toContainText(
+    "Testing guide and ranking rules",
+  );
+  await guideTrigger.click();
+  await expect(
+    page.getByRole("dialog", { name: "How GlobalTiers works", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("dialog", { name: "How GlobalTiers works", exact: true }),
+  ).not.toBeVisible();
+  await rail
+    .getByRole("link", { name: "Recent activity", exact: true })
+    .click();
+  await expect(page).toHaveURL(/#activity$/);
+  await expect(page.locator("#activity")).toBeInViewport();
 });
