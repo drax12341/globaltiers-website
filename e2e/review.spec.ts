@@ -169,48 +169,42 @@ test("review: previous page responds once after live feed shrink", async ({
   await expect(page.locator(".table-footer")).toContainText("1–20");
 });
 
-test("review: arena pauses offscreen and degrades to poster on context loss", async ({
+test("review: rankings avoid retired decorative renderer requests", async ({
   page,
 }) => {
   await setup(page);
-  await page.goto("./");
-  await page.locator(".arena-stage").scrollIntoViewIfNeeded();
-  const canvas = page.locator(".arena-canvas");
-  await expect(canvas).toHaveAttribute("data-state", "ready", {
-    timeout: 20000,
+  const requests = [];
+  page.on("request", (r) => {
+    if (/ArenaCanvas|EarthGlobe|studio\.pmrem|scene\/.*poster/.test(r.url()))
+      requests.push(r.url());
   });
-  await expect(canvas).toHaveAttribute("data-running", "true");
-  await expect(canvas).toHaveAttribute("data-environment", "baked");
-  await page
-    .getByRole("button", { name: "Pause arena animation", exact: true })
-    .click();
-  await expect(canvas).toHaveAttribute("data-running", "false");
-  await page
-    .getByRole("button", { name: "Resume arena animation", exact: true })
-    .click();
-  await expect(canvas).toHaveAttribute("data-running", "true");
-  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-  await expect(canvas).toHaveAttribute("data-running", "false");
-  await page.locator(".arena-stage").scrollIntoViewIfNeeded();
-  await expect(canvas).toHaveAttribute("data-running", "true");
-  await canvas.dispatchEvent("webglcontextlost");
-  await expect(canvas).toHaveAttribute("data-state", "fallback");
-  await expect(page.locator(".arena-poster img")).toBeVisible();
+  await page.goto("./");
+  await expect(page.locator(".player-row")).toHaveCount(20);
+  await expect(page.locator(".arena-stage,.earth-canvas")).toHaveCount(0);
   await page.getByRole("tab", { name: "Mace", exact: true }).click();
   await expect(page).toHaveURL(/mode=mace/);
+  expect(requests).toEqual([]);
 });
 
-test("review: failed optional arena import preserves rankings", async ({
+test("review: failed optional profile renderer preserves readable profiles and rankings", async ({
   page,
 }) => {
   await setup(page);
-  await page.route("**/*ArenaCanvas*", (route) => route.abort());
+  await page.route("**/*skinview3d*", (route) => route.abort());
   await page.goto("./");
-  await page.locator(".arena-stage").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1000);
   await expect(page.locator(".player-row")).toHaveCount(20);
-  await expect(page.locator(".arena-poster img")).toBeVisible();
-  await expect(page.locator(".arena-controls")).not.toBeVisible();
+  await page.locator(".player-identity").first().click();
+  await page
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .click();
+  await expect(
+    page.getByText("Skin preview unavailable", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: players[0].name, exact: true }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".player-row")).toHaveCount(20);
 });
 
 test("review: deep-linked profile distinguishes loading from missing data", async ({
@@ -233,27 +227,22 @@ test("review: deep-linked profile distinguishes loading from missing data", asyn
   ).toBeVisible();
 });
 
-test("review: Performance mode never loads optional WebGL modules and changes mode posters", async ({
+test("review: Performance mode avoids optional profile WebGL and preserves real mode data", async ({
   page,
 }) => {
   await setup(page);
   await page.addInitScript(() =>
     localStorage.setItem("gt.effects", JSON.stringify("off")),
   );
-  const optional: string[] = [];
-  page.on("request", (request) => {
-    if (/ArenaCanvas|skinview3d/.test(request.url()))
-      optional.push(request.url());
+  const optional = [];
+  page.on("request", (r) => {
+    if (/ArenaCanvas|skinview3d/.test(r.url())) optional.push(r.url());
   });
   await page.goto("./");
-  await page.locator(".arena-stage").scrollIntoViewIfNeeded();
-  await expect(page.locator(".arena-canvas")).toHaveCount(0);
-  await expect(page.locator(".arena-controls")).toHaveCount(0);
+  await expect(page.locator(".arena-canvas,.arena-controls")).toHaveCount(0);
   await page.getByRole("tab", { name: "Mace", exact: true }).click();
-  await expect(page.locator(".arena-poster img")).toHaveAttribute(
-    "src",
-    "/globaltiers-website/scene/mace-poster.png",
-  );
+  await expect(page).toHaveURL(/mode=mace/);
+  await expect(page.locator(".player-row")).toHaveCount(20);
   await page.locator(".player-identity").first().click();
   await expect(
     page.getByText("3D preview disabled in Performance mode"),
@@ -261,24 +250,16 @@ test("review: Performance mode never loads optional WebGL modules and changes mo
   expect(optional).toEqual([]);
 });
 
-test("review: unavailable reflection atlas retains a working lit arena and ranking controls", async ({
+test("review: failed body renders fall back to avatars without blocking ranking controls", async ({
   page,
 }) => {
   await setup(page);
-  await page.route("**/scene/studio.pmrem.bin", (route) => route.abort());
+  await page.route("**/mc-heads.net/player/**", (route) => route.abort());
   await page.goto("./");
-  await page.locator(".arena-stage").scrollIntoViewIfNeeded();
-  await expect(page.locator(".arena-canvas")).toHaveAttribute(
-    "data-state",
-    "ready",
+  await expect(page.locator(".ranking-portrait").first()).toHaveClass(
+    /portrait-fallback/,
   );
-  await page
-    .getByRole("button", { name: "Pause arena animation", exact: true })
-    .click();
-  await expect(page.locator(".arena-canvas")).toHaveAttribute(
-    "data-running",
-    "false",
-  );
+  await expect(page.locator(".ranking-portrait .avatar").first()).toBeVisible();
   await page.getByRole("tab", { name: "Sword", exact: true }).click();
   await expect(page).toHaveURL(/mode=sword/);
   await expect(page.locator(".player-row")).toHaveCount(20);

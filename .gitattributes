@@ -1,0 +1,2 @@
+# Generated renderer bundles retain intentional whitespace inside vendor GLSL strings.
+docs/assets/skinview3d-*.js whitespace=-blank-at-eol

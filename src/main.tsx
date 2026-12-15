@@ -1,11 +1,11 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-import "./ui.css";
+import "./golden.css";
 import "./dialogs.css";
 import "./competitive.css";
-import "./responsive.css";
 import "./continuation.css";
+import "./golden-responsive.css";
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

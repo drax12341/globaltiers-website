@@ -1,0 +1,86 @@
+{
+  "capturedAt": "2026-12-15T16:18:45.126Z",
+  "browser": "158.0.8127.108",
+  "method": "Isolated headless Chrome; local production preview; genuine public feed and skin requests; 1440x900 DPR1. One laboratory paint sample and four loaded idle-skin open/close cycles, first cycle warms paths. Not physical-device, GPU timestamp or long-session heap measurements.",
+  "initial": {
+    "lcpMs": 1728,
+    "cls": 0.045143674597720555,
+    "longTasksMs": [
+      58
+    ],
+    "canvases": 0,
+    "infiniteAnimations": 0,
+    "modules": [
+      "index-Dzrr574Q.js"
+    ]
+  },
+  "profileCycles": [
+    {
+      "cycle": "warm",
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 597
+    },
+    {
+      "cycle": 1,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 597
+    },
+    {
+      "cycle": 2,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 597
+    },
+    {
+      "cycle": 3,
+      "canvases": 0,
+      "openDialogs": 0,
+      "nodes": 597
+    }
+  ],
+  "mobileSkinControls": {
+    "canvas": {
+      "x": 72.31539916992188,
+      "y": 76.23055267333984,
+      "width": 245.35357666015625,
+      "height": 269.8904800415039
+    },
+    "controls": {
+      "x": 105.22198486328125,
+      "y": 361.9463806152344,
+      "width": 179.5560302734375,
+      "height": 29.993682861328125
+    },
+    "overlap": false
+  },
+  "bundles": [
+    {
+      "name": "gsap-BB-jB0zI.js",
+      "bytes": 69989,
+      "gzip": 27199
+    },
+    {
+      "name": "index-B2tKj5FA.css",
+      "bytes": 58885,
+      "gzip": 12659
+    },
+    {
+      "name": "index-Dzrr574Q.js",
+      "bytes": 266411,
+      "gzip": 81930
+    },
+    {
+      "name": "profileCard-Cw--O08M.js",
+      "bytes": 2713,
+      "gzip": 1490
+    },
+    {
+      "name": "skinview3d-7l7tgULS.js",
+      "bytes": 517337,
+      "gzip": 127877
+    }
+  ],
+  "errors": []
+}

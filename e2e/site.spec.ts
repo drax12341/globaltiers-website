@@ -1,3 +1,4 @@
+import { openAdvancedTools } from "./actions";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 const uuidA = "a".repeat(32),
@@ -74,7 +75,7 @@ test("healthy startup does not flash a reconnect error during effect cleanup", a
   ).not.toContain("Connection interrupted");
 });
 
-test("mode navigation switches real rankings and the armory respects reduced motion", async ({
+test("mode navigation switches real rankings and reduced motion keeps rows still", async ({
   page,
 }) => {
   await feed(page, true);
@@ -82,15 +83,16 @@ test("mode navigation switches real rankings and the armory respects reduced mot
   await page.getByRole("tab", { name: "Sword", exact: true }).click();
   await expect(page).toHaveURL(/mode=sword/);
   await expect(page.locator(".player-row")).toHaveCount(2);
-  await page.locator(".arena-viewport").scrollIntoViewIfNeeded();
-  await expect(page.locator(".arena-canvas")).toHaveAttribute(
-    "data-state",
-    "ready",
-  );
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".arena-canvas")).toHaveAttribute(
-    "data-running",
-    "false",
+  expect(
+    await page.evaluate(
+      () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+    ),
+  ).toBe(true);
+  await expect(page.locator(".arena-canvas, .earth-canvas")).toHaveCount(0);
+  await expect(page.locator(".player-row").first()).toHaveCSS(
+    "animation-name",
+    "none",
   );
 });
 
@@ -156,7 +158,7 @@ test("supplied gamemode icons load with a code-only background", async ({
       "smp",
     ].map((mode) => `/globaltiers-website/icons/${mode}.svg`),
   );
-  await expect(page.locator(".backdrop-grid")).toHaveCount(1);
+  await expect(page.locator(".arena-stage, .earth-canvas")).toHaveCount(0);
   await expect(
     page.locator(
       ".arena-image, .aurora, .mist, .floating-crystal, .hero-orbit",
@@ -277,11 +279,11 @@ test("reduced motion and visual preferences persist", async ({ page }) => {
     .click();
   const dialog = page.getByRole("dialog", { name: "Visual settings" });
   await dialog.getByRole("button", { name: /Effects off/ }).click();
-  await dialog.getByRole("button", { name: "Afterglow", exact: true }).click();
+  await dialog.getByRole("button", { name: "Warm gold", exact: true }).click();
   await page.keyboard.press("Escape");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-effects", "off");
-  await expect(page.locator(".ambient")).toHaveClass(/scene-ember/);
+  await expect(page.locator("html")).toHaveAttribute("data-scene", "ember");
 });
 test("new live tiers appear without a page reload", async ({ page }) => {
   let populated = false;
@@ -403,6 +405,9 @@ test("3D skin controls and profile accessibility work with a valid skin texture"
     .filter({ hasText: "AstraTest" })
     .click();
   const dialog = page.getByRole("dialog", { name: "AstraTest player profile" });
+  await dialog
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .click();
   await expect(dialog.locator("canvas")).toBeVisible();
   await dialog.getByRole("button", { name: "Walk", exact: true }).click();
   await expect(
@@ -429,6 +434,7 @@ test("advanced ranking tools filter, share URL state and export real rows", asyn
 }) => {
   await feed(page, true);
   await page.goto("./");
+  await openAdvancedTools(page);
   await page
     .getByRole("combobox", { name: "Sort rankings" })
     .selectOption("name");
@@ -440,6 +446,7 @@ test("advanced ranking tools filter, share URL state and export real rows", asyn
   await expect(page.locator(".player-identity")).toContainText("CobaltTest");
   await expect(page.locator(".rank-number")).toHaveText("2");
   await page.reload();
+  await openAdvancedTools(page);
   await expect(
     page.getByRole("combobox", { name: "Filter by tier" }),
   ).toHaveValue("HT3");
@@ -528,7 +535,8 @@ test("new surfaces remain accessible at mobile size and motion can be disabled",
   await page.keyboard.press("Escape");
   expect(
     await page
-      .locator(".arena-stage h2")
+      .locator(".mode-nav button")
+      .first()
       .evaluate((el) => getComputedStyle(el).animationName),
   ).toBe("none");
 });
@@ -582,6 +590,7 @@ test("saved leaderboard views persist, restore filters and can be removed", asyn
 }) => {
   await feed(page, true);
   await page.goto("./");
+  await openAdvancedTools(page);
   await page.getByRole("tab", { name: "Sword", exact: true }).click();
   await page.getByRole("button", { name: "EU", exact: true }).click();
   await page
@@ -591,6 +600,7 @@ test("saved leaderboard views persist, restore filters and can be removed", asyn
     page.getByRole("button", { name: "Sword / EU", exact: true }),
   ).toBeVisible();
   await page.reload();
+  await openAdvancedTools(page);
   await page.getByRole("tab", { name: "Overall", exact: true }).click();
   await page.getByRole("button", { name: "Sword / EU", exact: true }).click();
   await expect(page).toHaveURL(/mode=sword/);
@@ -600,38 +610,27 @@ test("saved leaderboard views persist, restore filters and can be removed", asyn
     .getByRole("button", { name: "Delete saved view Sword / EU", exact: true })
     .click();
   await page.reload();
+  await openAdvancedTools(page);
   await expect(
     page.getByRole("button", { name: "Sword / EU", exact: true }),
   ).toHaveCount(0);
 });
 
-test("regional globe animates only in view and respects reduced motion", async ({
+test("regional summaries filter published rankings without a decorative globe", async ({
   page,
 }) => {
-  await feed(page);
+  await feed(page, true);
   await page.goto("./");
-  const canvas = page.locator(".earth-canvas");
-  await canvas.scrollIntoViewIfNeeded();
-  await expect(canvas).toHaveAttribute("data-ready", "true");
-  await expect(canvas).toHaveAttribute("data-running", "true");
-  const initial = await canvas.evaluate((el: HTMLCanvasElement) =>
-    el.toDataURL(),
-  );
-  await page.waitForTimeout(500);
-  expect(
-    await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL()),
-  ).not.toBe(initial);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(canvas).toHaveAttribute("data-running", "false");
-  const paused = await canvas.evaluate((el: HTMLCanvasElement) =>
-    el.toDataURL(),
-  );
-  await page.waitForTimeout(300);
-  expect(await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())).toBe(
-    paused,
-  );
+  await expect(page.locator(".earth-canvas")).toHaveCount(0);
   await page.getByRole("button", { name: "Europe", exact: true }).click();
   await expect(page).toHaveURL(/region=EU/);
+  await expect(page.locator(".player-row")).toHaveCount(1);
+  await expect(page.locator(".player-identity")).toContainText("AstraTest");
+  await page
+    .getByRole("button", { name: "North America", exact: true })
+    .click();
+  await expect(page).toHaveURL(/region=NA/);
+  await expect(page.locator(".rank-number")).toHaveText("2");
 });
 
 test("rank lookup opens a profile with Enter and recent profiles survive reload", async ({
@@ -652,7 +651,7 @@ test("rank lookup opens a profile with Enter and recent profiles survive reload"
   await page.keyboard.press("Escape");
   await page.reload();
   await page
-    .getByRole("button", { name: "Reopen CobaltTest profile", exact: true })
+    .getByRole("button", { name: /^Reopen CobaltTest .* profile$/ })
     .click();
   await expect(
     page.getByRole("dialog", { name: "CobaltTest player profile" }),
@@ -664,8 +663,7 @@ test("rank lookup opens a profile with Enter and recent profiles survive reload"
   await page.reload();
   await expect(
     page.getByRole("button", {
-      name: "Reopen CobaltTest profile",
-      exact: true,
+      name: /^Reopen CobaltTest .* profile$/,
     }),
   ).toHaveCount(0);
 });
@@ -678,6 +676,7 @@ test("focus mode and compact density persist without changing the ranking data",
     .getByRole("button", { name: "Focus rankings", exact: true })
     .click();
   await expect(page.locator(".activity-rail")).not.toBeVisible();
+  await openAdvancedTools(page);
   await page.getByRole("button", { name: "Compact", exact: true }).click();
   await page.reload();
   await expect(

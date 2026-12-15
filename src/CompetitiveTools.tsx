@@ -158,8 +158,8 @@ export function CommunityInsights({
     <section className="insights-section" aria-labelledby="insights-title">
       <div className="insights-heading">
         <div>
-          <h2 id="insights-title">Explore the field</h2>
-          <p>Find your gamemode. Plan your next placement.</p>
+          <h2 id="insights-title">Gamemodes &amp; testing</h2>
+          <p>Published placements and current testing availability.</p>
         </div>
         <button className="button secondary" onClick={() => setPlanner(true)}>
           <Calculator size={16} />
@@ -172,11 +172,13 @@ export function CommunityInsights({
           <div className="insight-totals">
             <span>
               <Users size={15} />
-              <b>{data ? data.players.length : "-"}</b> ranked players
+              <b>{data ? data.players.length : "-"}</b> ranked{" "}
+              {data?.players.length === 1 ? "player" : "players"}
             </span>
             <span>
               <Layers size={15} />
-              <b>{placements ?? "-"}</b> placements
+              <b>{placements ?? "-"}</b>{" "}
+              {placements === 1 ? "placement" : "placements"}
             </span>
             <small>
               {error
@@ -198,12 +200,15 @@ export function CommunityInsights({
                 <button
                   key={m.id}
                   onClick={() => onMode(m.id)}
-                  aria-label={`${m.name} ${count ?? "-"} players — Explore ${m.name} rankings`}
+                  aria-label={`${m.name} ${count ?? "-"} ${count === 1 ? "player" : "players"} — Explore ${m.name} rankings`}
                   style={{ "--mode-color": m.color } as React.CSSProperties}
                 >
                   <ModeIcon mode={m.id} />
                   <span>
-                    <b>{m.name}</b> <small>{count ?? "-"} players</small>
+                    <b>{m.name}</b>{" "}
+                    <small>
+                      {count ?? "-"} {count === 1 ? "player" : "players"}
+                    </small>
                   </span>
                   <i className="population-track">
                     <i style={{ width: percent + "%" }} />
@@ -263,7 +268,7 @@ export function CommunityInsights({
         className="planner-modal"
       >
         <p className="subtle">Your next milestone</p>
-        <h2>Plan your climb.</h2>
+        <h2>Points planner</h2>
         <p className="dialog-lead">
           Try a tier in each gamemode to see its overall points.
         </p>

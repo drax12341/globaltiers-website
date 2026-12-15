@@ -15,7 +15,9 @@ import {
   X,
   Check,
   Users,
-  Sparkles,
+  SlidersHorizontal,
+  Trophy,
+  BookOpen,
   WifiOff,
   Globe2,
   Maximize2,
@@ -32,7 +34,7 @@ import {
   type Player,
 } from "./model";
 import { ModeIcon } from "./ModeIcon";
-import { Scene, type Effects } from "./Scene";
+import type { Effects } from "./Scene";
 import {
   Avatar,
   TierBadge,
@@ -53,9 +55,9 @@ import { useFeed } from "./useFeed";
 import { ModeTabs } from "./ModeTabs";
 import { RecentPlayers } from "./RecentPlayers";
 import { SavedViews } from "./SavedViews";
-import { ArenaStage } from "./ArenaStage";
+import { CommunityBanner } from "./CommunityBanner";
 import { RankingRows } from "./RankingRows";
-import { EarthGlobe } from "./EarthGlobe";
+import { RankingShortcuts } from "./RankingShortcuts";
 import { HelpTooltip } from "./HelpTooltip";
 import { useRankMovement } from "./useRankMovement";
 function stored<T>(key: string, fallback: T): T {
@@ -126,25 +128,8 @@ export default function App() {
     [commandOpen, setCommandOpen] = useState(false),
     [toast, setToast] = useState(""),
     [page, setPage] = useState(1),
+    [toolsOpen, setToolsOpen] = useState(false),
     [layout, setLayout] = useState<"list" | "board">("list");
-  const motionBlocked =
-    profile !== null || compareOpen || guideOpen || settingsOpen || commandOpen;
-  useEffect(() => {
-    if (effects !== "full" || motionBlocked) return;
-    let disposed = false;
-    let cleanup: (() => void) | undefined;
-    void import("./motion")
-      .then(({ mountMotion }) => {
-        if (!disposed) cleanup = mountMotion(document.getElementById("root")!);
-      })
-      .catch(() => {
-        /* Optional motion never blocks rankings. */
-      });
-    return () => {
-      disposed = true;
-      cleanup?.();
-    };
-  }, [effects, motionBlocked]);
   const search = useRef<HTMLInputElement>(null),
     toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const players = data?.players || [],
@@ -226,7 +211,10 @@ export default function App() {
     document.documentElement.dataset.effects = effects;
     saveLocal("gt.effects", effects);
   }, [effects]);
-  useEffect(() => saveLocal("gt.scene", scene), [scene]);
+  useEffect(() => {
+    document.documentElement.dataset.scene = scene;
+    saveLocal("gt.scene", scene);
+  }, [scene]);
   useEffect(() => saveLocal("gt.watchlist", saved), [saved]);
   const update = (patch: Partial<Filters>) => {
     const next = { ...filters, ...patch };
@@ -308,8 +296,19 @@ export default function App() {
         Skip to rankings
       </a>
       <ScrollTools />
-      <Scene effects={effects} scene={scene} />
       <HelpTooltip />
+      <RankingShortcuts
+        watching={filters.watchlist}
+        onRankings={() => {
+          update({ watchlist: false });
+          scrollRanks();
+        }}
+        onWatchlist={() => {
+          update({ watchlist: !filters.watchlist });
+          scrollRanks();
+        }}
+        onGuide={() => setGuideOpen(true)}
+      />
       <header className="site-nav">
         <a className="brand" href="#top" aria-label="GlobalTiers home">
           <span className="brand-mark">
@@ -325,14 +324,18 @@ export default function App() {
             className={!filters.watchlist ? "active" : ""}
             onClick={() => update({ watchlist: false })}
           >
-            Rankings
+            <Trophy size={15} /> Rankings
           </a>
-          <button onClick={() => setGuideOpen(true)}>How it works</button>
+          <button onClick={() => setGuideOpen(true)}>
+            <BookOpen size={15} />
+            How it works
+          </button>
           <button
             onClick={() => {
               setCompareOpen(true);
             }}
           >
+            <GitCompareArrows size={15} />
             Compare
           </button>
           <button
@@ -342,6 +345,7 @@ export default function App() {
               scrollRanks();
             }}
           >
+            <Star size={15} />
             Watchlist{saved.length > 0 && <small>{saved.length}</small>}
           </button>
         </nav>
@@ -359,7 +363,7 @@ export default function App() {
             aria-label="Visual settings"
             onClick={() => setSettingsOpen(true)}
           >
-            <Sparkles size={18} />
+            <SlidersHorizontal size={18} />
           </button>
           <a
             className="button nav-discord"
@@ -381,10 +385,6 @@ export default function App() {
         >
           <div className="section-heading">
             <div>
-              <div className="section-caption">
-                <span className="caption-line" />
-                THE COMPETITIVE INDEX
-              </div>
               <h1>
                 {filters.watchlist
                   ? "Your watchlist"
@@ -396,8 +396,8 @@ export default function App() {
                 {filters.watchlist
                   ? "Keep your next rival in sight."
                   : filters.mode === "overall"
-                    ? "Minecraft PvP. One global playing field."
-                    : "A place for every tier. A challenge at every level."}
+                    ? "Minecraft PvP rankings. Every placement earned."
+                    : "Verified placements. Find your competition."}
               </p>
               <div className="world-summary">
                 <span>
@@ -445,6 +445,7 @@ export default function App() {
             </div>
           </div>
           <ModeTabs mode={filters.mode} onMode={changeMode} />
+          <CommunityBanner onGuide={() => setGuideOpen(true)} />
           <div className="leaderboard-layout">
             <section className="ranking-panel" aria-label="Player rankings">
               <div className="ranking-toolbar">
@@ -521,14 +522,33 @@ export default function App() {
                     </>
                   )}
                 </div>
+                <button
+                  className="advanced-toggle"
+                  aria-label="Filters & tools"
+                  aria-expanded={toolsOpen}
+                  data-active={
+                    filters.tier !== "all" || filters.sort !== "rank"
+                  }
+                  aria-controls="ranking-advanced-tools"
+                  onClick={() => setToolsOpen((value) => !value)}
+                >
+                  <SlidersHorizontal size={14} />
+                  Filters &amp; tools
+                </button>
               </div>
-              <RankingTools
-                filters={filters}
-                update={update}
-                results={results}
-                notify={notify}
-              />
-              <SavedViews filters={filters} update={update} />
+              <div
+                className="advanced-panel"
+                id="ranking-advanced-tools"
+                hidden={!toolsOpen}
+              >
+                <RankingTools
+                  filters={filters}
+                  update={update}
+                  results={results}
+                  notify={notify}
+                />
+                <SavedViews filters={filters} update={update} />
+              </div>
               {(filters.tier !== "all" ||
                 filters.sort !== "rank" ||
                 filters.query ||
@@ -554,6 +574,16 @@ export default function App() {
                     <span className="filter-chip">
                       <Star size={11} />
                       Watching
+                    </span>
+                  )}
+                  {filters.tier !== "all" && (
+                    <span className="filter-chip">Tier {filters.tier}</span>
+                  )}
+                  {filters.sort !== "rank" && (
+                    <span className="filter-chip">
+                      {filters.sort === "name"
+                        ? "Name A-Z"
+                        : "Latest placement"}
                     </span>
                   )}
                   <button onClick={reset}>Clear filters</button>
@@ -587,9 +617,7 @@ export default function App() {
                       </h3>
                       {["HT", "LT"].map((part) => (
                         <div className="tier-lane" key={part}>
-                          <span>
-                            {part === "HT" ? "High tier" : "Low tier"}
-                          </span>
+                          <span>{part + level}</span>
                           {results
                             .filter(
                               (p) =>
@@ -613,7 +641,7 @@ export default function App() {
                               p.tiers[filters.mode as Exclude<Mode, "overall">]
                                 ?.tier ===
                               part + level,
-                          ) && <i>Open arena</i>}
+                          ) && <i>No players</i>}
                         </div>
                       ))}
                     </div>
@@ -624,12 +652,18 @@ export default function App() {
                   <div className="table-header">
                     <span>Rank</span>
                     <span>Player</span>
-                    <span>Region</span>
                     <span>
-                      {filters.mode === "overall" ? "Tiers" : "Placement"}
+                      {filters.mode === "overall" ? (
+                        <span className="tier-column-headings">
+                          {MODES.slice(1).map((item) => (
+                            <span key={item.id}>{item.name}</span>
+                          ))}
+                        </span>
+                      ) : (
+                        "Placement"
+                      )}
                     </span>
-                    <span>Points</span>
-                    <span />
+                    <span className="sr-only">Player actions</span>
                   </div>
                   {loading && !data ? (
                     <div
@@ -737,7 +771,8 @@ export default function App() {
                   {results.length
                     ? `${(currentPage - 1) * 20 + 1}–${Math.min(currentPage * 20, results.length)}`
                     : "0"}{" "}
-                  of {results.length} players
+                  of {results.length}{" "}
+                  {results.length === 1 ? "player" : "players"}
                 </span>
                 <span className="feed-label">
                   <Radio size={12} />
@@ -762,7 +797,7 @@ export default function App() {
                 </div>
               </div>
             </section>
-            <aside className="activity-rail">
+            <aside className="activity-rail" id="activity">
               <div className="activity-panel">
                 <div className="rail-heading">
                   <h3>
@@ -839,7 +874,6 @@ export default function App() {
                     <Globe2 size={16} /> One global field
                   </h3>
                 </div>
-                <EarthGlobe effects={effects} />
                 <div className="network-regions">
                   <button
                     onClick={() => update({ region: "NA" })}
@@ -873,11 +907,6 @@ export default function App() {
               Understand the ranking system <ArrowUpRight size={14} />
             </button>
           </div>
-          <ArenaStage
-            mode={filters.mode}
-            effects={motionBlocked && effects === "full" ? "calm" : effects}
-            onRankings={scrollRanks}
-          />
           <CommunityInsights
             data={data}
             error={!!error}
@@ -886,24 +915,6 @@ export default function App() {
               scrollRanks();
             }}
           />
-          <section className="community-strip" aria-label="Community">
-            <div className="community-symbol">
-              <BrandLogo />
-            </div>
-            <div>
-              <h2>A good rival makes you better.</h2>
-              <p>Find your community. Test your limits. Earn your next tier.</p>
-            </div>
-            <a
-              className="button secondary"
-              href={DISCORD}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <DiscordIcon />
-              Join the community <ArrowUpRight size={15} />
-            </a>
-          </section>
         </div>
       </main>
       <footer className="site-footer">

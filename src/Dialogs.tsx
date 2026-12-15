@@ -31,7 +31,7 @@ import {
 } from "./model";
 import { ModeIcon, Mark } from "./ModeIcon";
 import type { Effects } from "./Scene";
-import { SkinPreview as Skin } from "./SkinPreview";
+import { ProfilePortrait } from "./ProfilePortrait";
 import { ProfileCardButton } from "./ProfileCardButton";
 export const DISCORD = "https://discord.gg/e56tCJDME2";
 function navigateDialogTabs(event: KeyboardEvent<HTMLDivElement>) {
@@ -202,7 +202,11 @@ export function ProfileDialog({
             </span>
           </div>
           <div className="profile-layout">
-            <Skin player={player} effects={effects} />
+            <ProfilePortrait
+              key={`${player.uuid}-${open}`}
+              player={player}
+              effects={effects}
+            />
             <div className="profile-info">
               <p className="subtle">Player profile</p>
               <h2>{player.name}</h2>
@@ -392,7 +396,7 @@ export function CompareDialog({
       className="compare-modal"
     >
       <p className="subtle">Side by side</p>
-      <h2>Let the tiers talk.</h2>
+      <h2>Player comparison</h2>
       <p className="dialog-lead">Compare two players across every gamemode.</p>
       <div className="compare-players">
         {[0, 1].map((i) =>
@@ -471,7 +475,7 @@ export function SettingsDialog({
       className="settings-modal"
     >
       <p className="subtle">Display preferences</p>
-      <h2>Make it comfortable.</h2>
+      <h2>Display settings</h2>
       <p className="dialog-lead">
         Choose a background tone and the amount of motion.
       </p>
@@ -486,10 +490,10 @@ export function SettingsDialog({
             <span className={`scene-preview preview-${s}`} />
             <b>
               {s === "rift"
-                ? "Graphite"
+                ? "Espresso"
                 : s === "midnight"
-                  ? "Midnight"
-                  : "Afterglow"}
+                  ? "Dark roast"
+                  : "Warm gold"}
             </b>
             {scene === s && <Check size={16} />}
           </button>
@@ -512,10 +516,10 @@ export function SettingsDialog({
             </b>
             <span>
               {q === "full"
-                ? "Live 3D armory, pointer lighting and coordinated motion"
+                ? "Smooth tier transitions and interactive profile skins"
                 : q === "calm"
-                  ? "Still 3D composition with essential interface feedback"
-                  : "Static poster and avatars. No optional 3D rendering"}
+                  ? "Quiet transitions and static profile skins"
+                  : "Static avatars and instant controls. No 3D rendering"}
             </span>
             {effects === q && <Check size={18} />}
           </button>
@@ -543,7 +547,7 @@ export function GuideDialog({
       className="guide-modal"
     >
       <p className="subtle">The field guide</p>
-      <h2>A rank you can stand behind.</h2>
+      <h2>How rankings work</h2>
       <div
         className="dialog-tabs"
         role="tablist"

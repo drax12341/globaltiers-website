@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-15",
+  "environment": {
+    "os": "Windows",
+    "server": "http://127.0.0.1:5173/globaltiers-website/",
+    "browserContexts": "isolated headless Playwright",
+    "playwright": "1.65.2",
+    "chrome": {
+      "version": "158.0.8127.108",
+      "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+    },
+    "firefox": { "version": "159.0", "playwrightBuild": "1572" },
+    "webkit": {
+      "version": "27.2",
+      "playwrightBuild": "2388",
+      "note": "Windows test build, not Safari"
+    },
+    "crossBrowserEnvironmentVariable": "$env:PLAYWRIGHT_BROWSERS_PATH='C:/Users/garbo/IdeaProjects/GlobalTiers/website/artifacts/browsers'",
+    "sandbox": "Approved browser execution outside the managed sandbox was required for local browser IPC.",
+    "data": "Intercepted public-feed and image fixtures only; no production data mutations."
+  },
+  "runs": [
+    {
+      "id": "chrome-complete-before-heading-fix",
+      "command": "node node_modules/@playwright/test/cli.js test --output artifacts/cleaner-chrome-results --workers 1 --reporter line",
+      "total": 50,
+      "passed": 48,
+      "failed": 2,
+      "elapsedAsReported": "2.8m",
+      "failures": [
+        "golden: rankings and profiles meet WCAG AA while empty data remains honest",
+        "mobile rankings meet automated WCAG AA checks"
+      ],
+      "rule": "aria-prohibited-attr",
+      "target": ".tier-column-headings",
+      "reason": "A generic span used aria-label without a role supporting naming.",
+      "correction": "Implementation owner removed the redundant aria-label; no axe rule was suppressed."
+    },
+    {
+      "id": "chrome-affected-after-heading-fix",
+      "command": "node node_modules/@playwright/test/cli.js test e2e/golden-tierlist.spec.ts e2e/site.spec.ts --grep 'rankings and profiles meet|mobile rankings meet|compact profiles use' --output artifacts/cleaner-chrome-retest --workers 1 --reporter line",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "elapsedAsReported": "23.5s"
+    },
+    {
+      "id": "cross-browser-complete-before-tooltip-fix",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.cross-browser.config.ts --output artifacts/cleaner-cross-browser-results --workers 1 --reporter line",
+      "total": 38,
+      "passed": 37,
+      "failed": 1,
+      "elapsedAsReported": "3.5m",
+      "projects": {
+        "firefox": { "passed": 19, "failed": 0 },
+        "webkit": { "passed": 18, "failed": 1 }
+      },
+      "failure": "golden: desktop utility shortcuts operate the real rankings, watchlist, activity and guide",
+      "reason": "After Escape the guide stayed open and intercepted the Activity click. A background or pending tooltip consumed the Escape."
+    },
+    {
+      "id": "webkit-tooltip-diagnosis-before-fix",
+      "command": "node node_modules/@playwright/test/cli.js test --config artifacts/utility-escape.config.ts --project webkit --repeat-each 2 --reporter line",
+      "scriptScope": "Ignored local diagnostic script; permanent regression is retained in e2e/golden-tierlist.spec.ts.",
+      "total": 4,
+      "passed": 0,
+      "failed": 4,
+      "dwellMilliseconds": [0, 250],
+      "observedBeforeEscape": "Guide open; activeElement was its Close button. BODY tooltip or pending background help remained active.",
+      "observedAfterOneEscape": "Tooltip/description removed, but guide remained open.",
+      "correction": "Implementation owner guarded tooltip targets against the active modal and observed modal open changes to clear background help."
+    },
+    {
+      "id": "final-chrome-affected-after-tooltip-fix",
+      "command": "node node_modules/@playwright/test/cli.js test e2e/golden-tierlist.spec.ts e2e/continuation.spec.ts --grep 'desktop utility shortcuts|tier details are|rankings and profiles meet' --output artifacts/cleaner-final-chrome --workers 1 --reporter line",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "elapsedAsReported": "17.3s"
+    },
+    {
+      "id": "final-firefox-webkit-affected-after-tooltip-fix",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.cross-browser.config.ts --grep 'desktop utility shortcuts|tier details are|rankings and profiles meet' --output artifacts/cleaner-final-cross-browser --workers 1 --reporter line",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "elapsedAsReported": "35.9s",
+      "projects": {
+        "firefox": { "passed": 3, "failed": 0 },
+        "webkit": { "passed": 3, "failed": 0 }
+      }
+    }
+  ],
+  "staticChecks": [
+    {
+      "command": "node node_modules/prettier/bin/prettier.cjs --check e2e",
+      "result": "passed"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "result": "passed"
+    }
+  ],
+  "warning": "The runner emitted the environment-only NO_COLOR/FORCE_COLOR warning.",
+  "limitations": [
+    "Complete and affected reruns are reported separately; no clean single final 50-case or 38-case run is claimed.",
+    "Fixtures verify behavior and layout, not live player-skin appearance.",
+    "No physical-device, actual Safari or screen-reader certification.",
+    "No production deployment or merge."
+  ]
+}

@@ -1,3 +1,4 @@
+import { openAdvancedTools } from "./actions";
 import { test, expect } from "@playwright/test";
 import { readFile, mkdir, copyFile } from "node:fs/promises";
 
@@ -50,6 +51,7 @@ test("session movements use real complete snapshots and ignore presentation filt
   await expect(page.locator(".rank-movement")).toHaveCount(0);
   await page.getByRole("button", { name: "EU", exact: true }).click();
   await expect(page.locator(".rank-number")).toHaveText("2");
+  await openAdvancedTools(page);
   await page
     .getByRole("combobox", { name: "Sort rankings" })
     .selectOption("name");

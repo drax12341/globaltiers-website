@@ -32,18 +32,18 @@ export function RecentPlayers({
           <button
             key={p.uuid}
             onClick={() => onOpen(p)}
-            aria-label={`Reopen ${p.name} profile`}
+            aria-label={`Reopen ${p.name} ${p.region} · ${Object.keys(p.tiers).length} ranked ${Object.keys(p.tiers).length === 1 ? "mode" : "modes"} ${points(p)} pts profile`}
           >
             <Avatar player={p} size={32} />
             <span>
-              <b>{p.name}</b>
+              <b>{p.name}</b>{" "}
               <small>
-                {p.region} · {Object.keys(p.tiers).length} ranked modes
+                {p.region} · {Object.keys(p.tiers).length} ranked{" "}
+                {Object.keys(p.tiers).length === 1 ? "mode" : "modes"}
               </small>
-            </span>
+            </span>{" "}
             <strong>
-              {points(p)}
-              <small>pts</small>
+              {points(p)} <small>pts</small>
             </strong>
           </button>
         ))}

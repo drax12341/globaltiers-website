@@ -1,0 +1,21 @@
+{
+  "capturedAt": "2026-12-15T16:18:50.856Z",
+  "url": "http://127.0.0.1:4173/globaltiers-website/",
+  "browser": "158.0.8127.108",
+  "liveData": {
+    "players": 1,
+    "events": 2,
+    "queues": 0
+  },
+  "errors": [],
+  "failures": [
+    {
+      "url": "https://globaltiers-discord-bot.draxion0.chatgpt.site/public/rankings",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "labels": {
+    "live-*": "Genuine unintercepted public rankings",
+    "fixture-*": "Intercepted eight-player review fixtures; never shipped"
+  }
+}
