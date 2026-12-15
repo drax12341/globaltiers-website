@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 import { openAdvancedTools } from "./actions";
+const qaDirectory = process.env.GT_QA_DIR || "artifacts/golden-qa";
 
 const modes = [
   "crystal",
@@ -168,9 +169,9 @@ test("golden: ranking rows stay aligned, visible and operable across viewport si
       const third = await page.locator(".player-row").nth(2).boundingBox();
       expect(third!.y + third!.height).toBeLessThan(viewport.height);
     }
-    await mkdir("verification/refined/qa", { recursive: true });
+    await mkdir(qaDirectory, { recursive: true });
     await page.screenshot({
-      path: `verification/refined/qa/${info.project.name || "chrome"}-${viewport.width}-fixture.png`,
+      path: `${qaDirectory}/${info.project.name || "chrome"}-${viewport.width}-fixture.png`,
     });
   }
 });
@@ -308,9 +309,9 @@ test("golden: rankings and profiles meet WCAG AA while empty data remains honest
   await expect(
     page.getByText("The first rank is still up for grabs."),
   ).toBeVisible();
-  await mkdir("verification/refined/qa", { recursive: true });
+  await mkdir(qaDirectory, { recursive: true });
   await page.screenshot({
-    path: `verification/refined/qa/${info.project.name || "chrome"}-empty-fixture.png`,
+    path: `${qaDirectory}/${info.project.name || "chrome"}-empty-fixture.png`,
   });
 });
 
@@ -391,9 +392,9 @@ test("golden: compact profiles use a cached image and request 3D only after expl
       });
     });
     expect(tiersFit, `all profile tiers fit at ${viewport.width}px`).toBe(true);
-    await mkdir("verification/refined/qa", { recursive: true });
+    await mkdir(qaDirectory, { recursive: true });
     await page.screenshot({
-      path: `verification/refined/qa/${info.project.name || "chrome"}-profile-${viewport.width}-fixture.png`,
+      path: `${qaDirectory}/${info.project.name || "chrome"}-profile-${viewport.width}-fixture.png`,
     });
   }
   expect(requests).toEqual([]);

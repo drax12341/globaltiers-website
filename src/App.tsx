@@ -60,6 +60,7 @@ import { RankingRows } from "./RankingRows";
 import { RankingShortcuts } from "./RankingShortcuts";
 import { HelpTooltip } from "./HelpTooltip";
 import { useRankMovement } from "./useRankMovement";
+import { useGoldenSheen } from "./useGoldenSheen";
 function stored<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -112,6 +113,7 @@ export default function App() {
         ? "calm"
         : "full";
   });
+  useGoldenSheen(effects);
   const [scene, setSceneState] = useState<"rift" | "midnight" | "ember">(() => {
     const v = stored<string>("gt.scene", "rift");
     return ["rift", "midnight", "ember"].includes(v)

@@ -6,6 +6,7 @@ export default defineConfig({
     "cross-browser.spec.ts",
     "continuation.spec.ts",
     "golden-tierlist.spec.ts",
+    "radiance.spec.ts",
   ],
   outputDir: "artifacts/cross-browser-results",
   timeout: 45000,

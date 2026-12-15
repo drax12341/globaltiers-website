@@ -1,0 +1,320 @@
+/* Golden light on dark bronze. Tier families retain their established colors. */
+:root {
+  --surface: #1d1911;
+  --surface-raised: #2e2719;
+  --gold: #ffdd8c;
+  --soft: #e7d9bb;
+  --muted: #c3b394;
+  --border: #e8c37332;
+  color: #fff5dd;
+  background: #100e0b;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 0, #cd941f22, transparent 760px),
+    radial-gradient(ellipse at 90% 15%, #e8bf5d0c, transparent 700px),
+    linear-gradient(120deg, #211c12, #100e0b 48%, #19160e);
+}
+html[data-scene="midnight"] body {
+  background:
+    radial-gradient(ellipse at 50% 0, #e1b54c12, transparent 700px),
+    linear-gradient(120deg, #17150f, #0d0d0a 65%);
+}
+html[data-scene="ember"] body {
+  background:
+    radial-gradient(ellipse at 12% 0, #e5ab3333, transparent 800px),
+    linear-gradient(120deg, #2c2010, #140f09 60%, #23190d);
+}
+.site-nav {
+  background: linear-gradient(110deg, #211b11f5, #12110df5 70%);
+  border-bottom-color: #e9c16c50;
+  box-shadow: 0 1px 18px #d29d1c09;
+}
+.brand-weight {
+  color: #ffe198;
+  text-shadow: 0 0 16px #f4bc4a30;
+}
+.section-heading h1,
+.profile-info h2 {
+  color: #ffe6aa;
+  background: linear-gradient(105deg, #fff7df 12%, #ffe1a0 58%, #d7ad52);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.site-nav nav,
+.mode-nav,
+.ranking-shortcuts {
+  background: linear-gradient(140deg, #29221588, #14120e);
+  border-color: #d3b16b36;
+}
+.site-nav nav .active,
+.ranking-shortcuts [aria-pressed="true"],
+.region-controls [aria-pressed="true"] {
+  color: #ffe6a5;
+  background: linear-gradient(130deg, #674b1b66, #332613);
+  border-color: #f0c66b88;
+  box-shadow: inset 0 1px #ffedc329;
+}
+.button.primary,
+.nav-discord {
+  position: relative;
+  overflow: hidden;
+  color: #2c1e07;
+  background: linear-gradient(118deg, #fff3c5, #f8d77f 42%, #d6a53a);
+  border-color: #ffedb2;
+  box-shadow:
+    inset 0 1px #fff9e9,
+    0 2px 0 #8d6320,
+    0 0 24px #e4ad3524;
+}
+.button.primary:hover,
+.nav-discord:hover {
+  box-shadow:
+    inset 0 1px #fff9e9,
+    0 2px 0 #8d6320,
+    0 0 30px #f7c75a42;
+}
+.mode-nav button {
+  background: linear-gradient(135deg, #342c1c55, #18150f);
+  border-color: #d3b16b26;
+  color: #d3c4a6;
+  overflow: hidden;
+}
+.mode-nav button[aria-selected="true"] {
+  color: #fff0bd;
+  background: linear-gradient(115deg, #73551d99, #392b14 58%, #4e391866);
+  border-color: #f6cf79c2;
+  box-shadow:
+    inset 0 1px #ffedb64d,
+    0 0 20px #e4b54e24;
+}
+.mode-indicator {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffdb77 30%,
+    #fff8df 50%,
+    #ffdb77 70%,
+    transparent
+  );
+  box-shadow: 0 0 9px #f4be5d55;
+}
+.community-banner {
+  position: relative;
+  overflow: hidden;
+  border-color: #e2b95875;
+  background:
+    linear-gradient(105deg, #a2792d22, transparent 45%),
+    linear-gradient(125deg, #49391e, #262014 52%, #1c180f);
+  box-shadow:
+    inset 0 1px #ffe2a12b,
+    0 6px 24px #00000018;
+}
+.banner-copy > span {
+  color: #ffdf91;
+}
+.ranking-panel,
+.activity-panel,
+.network-panel,
+.recent-players,
+.mode-populations,
+.queue-insight,
+.insight-totals {
+  background: linear-gradient(125deg, #211d14f5, #16140ff5 65%);
+  border-color: #dbb66a36;
+  box-shadow: inset 0 1px #ffe7b009;
+}
+.ranking-toolbar,
+.advanced-panel {
+  background: #1b1811;
+}
+.player-search {
+  background: #100f0c;
+  border-color: #e3c18036;
+}
+.player-search:focus-within {
+  border-color: #e9bf63a3;
+  box-shadow: 0 0 0 3px #dfaf4210;
+}
+.player-row {
+  background: linear-gradient(105deg, #322a1b99, #1d1a13 36%, #15130e);
+  border-color: #d5bd8433;
+}
+.player-row:hover {
+  border-color: #e7c57685;
+  box-shadow: inset 0 1px #ffedbf0d;
+}
+.podium-1 {
+  border-color: #f1c760cc;
+  background: linear-gradient(
+    105deg,
+    #b087354d,
+    #49371c 31%,
+    #262013 64%,
+    #1a170f
+  );
+  box-shadow:
+    inset 0 1px #ffebaf73,
+    0 0 22px #e5b04218;
+}
+.podium-1 .rank-number {
+  color: #3d2908;
+  background: linear-gradient(
+    125deg,
+    #fff3bf,
+    #f2ce67 36%,
+    #fff1ad 49%,
+    #dfb140 72%,
+    #aa7722
+  );
+  box-shadow:
+    1px 0 #ffe198,
+    inset 0 1px #fff5d5;
+}
+.podium-1 .player-identity b {
+  color: #ffe6a2;
+  text-shadow: 0 0 22px #e1aa3d25;
+}
+.podium-2 {
+  background: linear-gradient(110deg, #c0b9a32d, #302c21 34%, #1b1913 76%);
+  border-color: #d2cbb47c;
+}
+.podium-3 {
+  background: linear-gradient(110deg, #bb834338, #382a1a 34%, #1d1811 76%);
+  border-color: #d3a56585;
+}
+.tier {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff1cf0d, #0f100c5e);
+  box-shadow: inset 0 1px #fff5dc24;
+  text-shadow: 0 1px 2px #0009;
+}
+.tier.low {
+  background: linear-gradient(135deg, #fff1cf06, #10100c38);
+}
+.tier-1 {
+  color: #ffe09a;
+  background: linear-gradient(130deg, #9f771c42, #30270f);
+  box-shadow:
+    inset 0 1px #ffe8ac5c,
+    0 0 12px #e5b94c19;
+}
+.placement-1 {
+  color: #ffe09a;
+}
+.placement-icon::before {
+  background: linear-gradient(130deg, #655438, #2d281c 42%, #171711);
+}
+.untested .placement-icon::after {
+  content: none;
+}
+.modal {
+  background: linear-gradient(135deg, #332b1b, #1c1912 58%, #16140f);
+  border-color: #e2bd6d70;
+  box-shadow:
+    0 28px 100px #0009,
+    inset 0 1px #ffe8b32e,
+    0 0 40px #d6a1430b;
+}
+.profile-still {
+  background: linear-gradient(0deg, #dab0441a, transparent 75%);
+  border-bottom-color: #e3bc5e57;
+}
+.profile-tier-cell {
+  border-color: #e5c57e28;
+}
+.tier-column {
+  background: linear-gradient(130deg, #282315, #19170f);
+  border-color: #e2c47e3d;
+}
+.tier-column h3 {
+  background: linear-gradient(110deg, #ddad3c22, transparent 85%);
+}
+.advanced-toggle[aria-expanded="true"],
+.advanced-toggle[data-active="true"],
+.skin-view-toggle:hover {
+  color: #ffe39c;
+  border-color: #e5bd63a3;
+  background: linear-gradient(115deg, #72531c33, #2a2113);
+}
+.tier::after,
+.mode-placement:not(.untested) .placement-icon::after,
+.rank-number::after,
+.button.primary::after,
+.nav-discord::after,
+.mode-nav button::after,
+.community-banner::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 52%;
+  height: 200%;
+  left: 0;
+  top: -50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #fff6cf7a,
+    #ffffff9e,
+    transparent
+  );
+  transform: translateX(-240%) skewX(-20deg);
+  opacity: 0;
+}
+.rank-number {
+  position: relative;
+  overflow: hidden;
+}
+.community-banner::after {
+  background: linear-gradient(90deg, transparent, #ffe8a512, transparent);
+}
+@keyframes golden-sheen {
+  0% {
+    transform: translateX(-240%) skewX(-20deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.6;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(320%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+[data-gleam] .tier::after,
+[data-gleam].tier::after,
+[data-gleam] .placement-icon::after,
+[data-gleam].mode-placement .placement-icon::after,
+[data-gleam].podium-row .rank-number::after,
+[data-gleam].rank-number::after,
+[data-gleam].button.primary::after,
+[data-gleam].nav-discord::after,
+[data-gleam].mode-nav button::after,
+.mode-nav button[data-gleam]::after,
+[data-gleam].community-banner::after {
+  animation: golden-sheen 1.15s cubic-bezier(0.25, 0.6, 0.3, 1) both;
+}
+.row-tiers .mode-placement:nth-child(2n) {
+  --gleam-delay: 80ms;
+}
+.row-tiers .mode-placement:nth-child(3n) {
+  --gleam-delay: 140ms;
+}
+[data-gleam] .row-tiers .placement-icon::after,
+[data-gleam] .row-tiers .tier::after {
+  animation-delay: var(--gleam-delay, 0ms);
+}
+html[data-effects="off"] [data-gleam]::after,
+html[data-effects="off"] [data-gleam] *::after {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-gleam]::after,
+  [data-gleam] *::after {
+    animation: none !important;
+  }
+}

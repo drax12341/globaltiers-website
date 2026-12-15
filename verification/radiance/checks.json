@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "build": "index-D3rMXSaW.js",
+  "url": "http://127.0.0.1:4173/globaltiers-website/",
+  "data": "Intercepted fixtures for regressions; separate genuine service capture and measurements.",
+  "chrome": {
+    "initial": {
+      "total": 14,
+      "passed": 13,
+      "failed": 1,
+      "duration": "52.2s"
+    },
+    "failure": "New test selector Visual settings matched both header and footer buttons.",
+    "correction": "Scope selector to banner; product code unchanged.",
+    "affectedRerun": {
+      "total": 1,
+      "passed": 1,
+      "duration": "5.7s"
+    },
+    "command": "node node_modules/@playwright/test/cli.js test e2e/radiance.spec.ts e2e/golden-tierlist.spec.ts e2e/continuation.spec.ts --config artifacts/radiance.config.ts --reporter line"
+  },
+  "crossEngine": {
+    "total": 8,
+    "passed": 8,
+    "duration": "1.1m",
+    "firefoxPassed": 4,
+    "webkitPassed": 4,
+    "command": "node node_modules/@playwright/test/cli.js test --config artifacts/radiance-engines.config.ts --grep \"radiance:|ranking rows stay|rankings and profiles meet\" --reporter line"
+  },
+  "temporaryConfigOverrides": {
+    "testDir": "process.cwd()+\"/e2e\"",
+    "use.baseURL": "http://127.0.0.1:4173/globaltiers-website/",
+    "webServer": "undefined; production preview started separately",
+    "workers": 1,
+    "crossEngineTestMatch": ["radiance.spec.ts", "golden-tierlist.spec.ts"]
+  },
+  "captureEnvironment": {
+    "GT_QA_DIR": "verification/radiance/qa",
+    "PLAYWRIGHT_BROWSERS_PATH": "artifacts/browsers"
+  },
+  "unit": {
+    "passed": 23,
+    "command": "npm.cmd test"
+  },
+  "static": ["npm.cmd run build", "npm.cmd run format:check"],
+  "limits": [
+    "Windows WebKit is not Safari",
+    "CSS viewports are not physical phones",
+    "One laboratory paint sample is not field or FPS certification"
+  ]
+}

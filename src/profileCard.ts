@@ -1,7 +1,7 @@
 import { MODES, POINTS, combatTitle, points, type Player } from "./model.ts";
 
 // Match the tier badge inks in golden.css.
-const TIER_INK = ["#f0d398", "#b7d8e6", "#ddba91", "#9bcbae", "#c3c4d2"];
+const TIER_INK = ["#ffe09a", "#b7d8e6", "#ddba91", "#9bcbae", "#c3c4d2"];
 export function profileCardData(player: Player) {
   return {
     name: player.name,
@@ -54,9 +54,18 @@ export async function renderProfileCard(player: Player): Promise<Blob> {
     ctx.font = `${weight} ${size}px Manrope, system-ui, sans-serif`;
     ctx.fillText(value, x, y);
   };
-  ctx.fillStyle = "#160f0b";
+  const backdrop = ctx.createLinearGradient(0, 0, 1200, 720);
+  backdrop.addColorStop(0, "#332b18");
+  backdrop.addColorStop(0.5, "#18160f");
+  backdrop.addColorStop(1, "#100f0b");
+  ctx.fillStyle = backdrop;
   ctx.fillRect(0, 0, 1200, 720);
-  ctx.fillStyle = "#e4c384";
+  const gold = ctx.createLinearGradient(48, 0, 1152, 0);
+  gold.addColorStop(0, "#d6a53a");
+  gold.addColorStop(0.45, "#fff3c5");
+  gold.addColorStop(1, "#ba8b2c");
+  ctx.fillStyle = gold;
+  ctx.fillRect(0, 0, 1200, 3);
   ctx.fillRect(48, 50, 5, 39);
   if (logo.status === "fulfilled") ctx.drawImage(logo.value, 68, 43, 52, 52);
   text(
@@ -83,7 +92,7 @@ export async function renderProfileCard(player: Player): Promise<Blob> {
     nameX = 180;
   }
   text(data.name, nameX, 198, 43, "#fff1d2", 800);
-  text(data.title, nameX, 233, 19, "#e4c384", 650);
+  text(data.title, nameX, 233, 19, "#ffdd8c", 650);
   text(data.region + " REGION", nameX, 262, 13, "#c1ad8d", 650);
   text(String(data.score), 990, 208, 58, "#fff1d2", 750);
   text("OVERALL POINTS", 988, 239, 12, "#c1ad8d", 650);
@@ -92,7 +101,7 @@ export async function renderProfileCard(player: Player): Promise<Blob> {
     const mode = data.modes[i],
       x = 48 + (i % 4) * 282,
       y = 343 + Math.floor(i / 4) * 112;
-    ctx.fillStyle = "#2b1f15";
+    ctx.fillStyle = "#2a2519";
     ctx.fillRect(x, y, 258, 93);
     ctx.fillStyle = mode.color;
     ctx.fillRect(x, y, 3, 93);
