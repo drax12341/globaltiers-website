@@ -25,11 +25,30 @@ export const POINTS: Record<Tier, number> = {
   LT5: 1,
 };
 export const TIERS = Object.keys(POINTS) as Tier[];
-export type Placement = { tier: Tier; peak: Tier; updatedAt: number };
+export type Region = "NA" | "EU" | "AS";
+export type Gamemode = Exclude<Mode, "overall">;
+export type Placement = {
+  tier: Tier;
+  peak: Tier;
+  updatedAt: number;
+  lastTest?: {
+    at: number;
+    tier: Tier;
+    tester?: { uuid: string; name: string };
+  };
+};
+export type LiveTester = {
+  uuid: string;
+  name: string;
+  region: Region;
+  modes: Gamemode[];
+  status: "available" | "occupied";
+  completedTests: number;
+};
 export type Player = {
   uuid: string;
   name: string;
-  region: "NA" | "EU";
+  region: Region;
   tiers: Partial<Record<Exclude<Mode, "overall">, Placement>>;
 };
 export type RankEvent = {
@@ -42,6 +61,7 @@ export type RankEvent = {
   at: number;
 };
 export type Feed = {
+  testers?: LiveTester[];
   players: Player[];
   events: RankEvent[];
   updatedAt: number;
@@ -55,7 +75,7 @@ export type Feed = {
 };
 export type Filters = {
   mode: Mode;
-  region: "all" | "NA" | "EU";
+  region: "all" | Region;
   query: string;
   watchlist: boolean;
   tier: Tier | "all";
@@ -121,7 +141,8 @@ export function readFilters(search: string): Filters {
     region = q.get("region");
   return {
     mode: MODES.some((m) => m.id === mode) ? (mode as Mode) : "overall",
-    region: region === "NA" || region === "EU" ? region : "all",
+    region:
+      region === "NA" || region === "EU" || region === "AS" ? region : "all",
     query: (q.get("q") || "").slice(0, 32),
     watchlist: q.get("saved") === "1",
     tier: TIERS.includes(q.get("tier") as Tier)
@@ -184,9 +205,29 @@ export function validateFeed(value: unknown): value is Feed {
             isRecord(t) &&
             isTier(t.tier) &&
             isTier(t.peak) &&
-            isTimestamp(t.updatedAt),
+            isTimestamp(t.updatedAt) &&
+            (t.lastTest === undefined ||
+              (isRecord(t.lastTest) &&
+                isTimestamp(t.lastTest.at) &&
+                isTier(t.lastTest.tier) &&
+                (t.lastTest.tester === undefined ||
+                  (isRecord(t.lastTest.tester) &&
+                    isMinecraftIdentity(t.lastTest.tester))))),
         ),
     ) &&
+    (v.testers === undefined ||
+      (Array.isArray(v.testers) &&
+        v.testers.every(
+          (t) =>
+            isRecord(t) &&
+            isMinecraftIdentity(t) &&
+            isRegion(t.region) &&
+            Array.isArray(t.modes) &&
+            t.modes.length > 0 &&
+            t.modes.every(isGamemode) &&
+            (t.status === "available" || t.status === "occupied") &&
+            isCount(t.completedTests),
+        ))) &&
     Array.isArray(v.events) &&
     v.events.every(
       (e) =>
@@ -229,7 +270,7 @@ function isMinecraftIdentity(value: Record<string, unknown>): boolean {
   );
 }
 function isRegion(value: unknown): boolean {
-  return value === "NA" || value === "EU";
+  return value === "NA" || value === "EU" || value === "AS";
 }
 function isGamemode(value: unknown): boolean {
   return MODES.some((mode) => mode.id !== "overall" && mode.id === value);

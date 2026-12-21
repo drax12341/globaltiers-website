@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import type { Effects } from "./Scene";
 
 const targets =
-  ".mode-placement:not(.untested) .placement-icon, .tier, .podium-row .rank-number, .mode-nav button, .button.primary, .nav-discord, .community-banner";
+  '.mode-placement:not(.untested) .placement-icon, .tier, .podium-row .rank-number, .mode-nav button, .button.primary, .nav-discord, .community-banner, .live-signal[data-live="true"]';
 
 /** CSS owns the seamless cycles; one visibility owner bounds and pauses them. */
 export function useGoldenSheen(effects: Effects) {
@@ -22,6 +22,7 @@ export function useGoldenSheen(effects: Effects) {
       element.style.removeProperty("--sheen-cycle");
     };
     const priority = (element: HTMLElement) => {
+      if (element.matches(".live-signal")) return -1;
       if (element === hovered || element === focused) return 0;
       if (element.matches(".mode-nav button")) return 1;
       if (element.matches(".button.primary, .nav-discord")) return 2;
@@ -147,7 +148,13 @@ export function useGoldenSheen(effects: Effects) {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ["aria-selected", "class", "open", "hidden"],
+      attributeFilter: [
+        "aria-selected",
+        "class",
+        "open",
+        "hidden",
+        "data-live",
+      ],
     });
     document.addEventListener("pointerover", over);
     document.addEventListener("pointerout", out);

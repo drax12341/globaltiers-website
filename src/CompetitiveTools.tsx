@@ -139,7 +139,7 @@ export function CommunityInsights({
   onMode: (mode: Mode) => void;
 }) {
   const [planner, setPlanner] = useState(false);
-  const [region, setRegion] = useState<"all" | "EU" | "NA">("all");
+  const [region, setRegion] = useState<"all" | "EU" | "NA" | "AS">("all");
   const [draft, setDraft] = useState<
     Partial<Record<Exclude<Mode, "overall">, Tier>>
   >({});
@@ -235,6 +235,7 @@ export function CommunityInsights({
                 <option value="all">All regions</option>
                 <option>EU</option>
                 <option>NA</option>
+                <option>AS</option>
               </select>
             </label>
           </div>

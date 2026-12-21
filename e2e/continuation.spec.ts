@@ -105,7 +105,7 @@ test("tier details are keyboard accessible, dismissible and stay within the phon
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("./?player=" + alpha.uuid);
-  const tier = page.locator(".profile-tier-cell .tier").first();
+  const tier = page.locator(".profile-tier-trigger").first();
   await tier.focus();
   const tooltip = page.getByRole("tooltip");
   await expect(tooltip).toContainText("6 points");

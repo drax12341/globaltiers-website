@@ -11,6 +11,7 @@ import { TierBadge } from "./Dialogs";
 import { ModeIcon } from "./ModeIcon";
 import { MODES, combatTitle, points, type Player, type Mode } from "./model";
 import { RankingPortrait } from "./RankingPortrait";
+import { TierDetails } from "./TierDetails";
 import type { RankMovement } from "./rankMovement";
 
 type RankedPlayer = Player & { rank: number; points: number };
@@ -159,35 +160,37 @@ export function RankingRows({
                 MODES.slice(1).map((m) => {
                   const placement = p.tiers[m.id as Exclude<Mode, "overall">];
                   return (
-                    <button
+                    <TierDetails
+                      player={p}
+                      mode={m.id as Exclude<Mode, "overall">}
                       className={`mode-placement ${placement ? "placement-" + placement.tier.slice(-1) : "untested"}`}
                       key={m.id}
                       onClick={() => onMode(m.id)}
-                      data-help={`${m.name} / ${placement ? placement.tier + " / " + points(p, m.id) + " points" : "Not tested"}. Open ${m.name} rankings.`}
-                      aria-label={`${m.name}: ${placement?.tier ?? "Not tested"}. View rankings`}
                     >
                       <span className="placement-icon">
                         <ModeIcon mode={m.id} />
                       </span>
                       {placement ? (
-                        <TierBadge tier={placement.tier} />
+                        <TierBadge tier={placement.tier} help={false} />
                       ) : (
                         <span className="untested-label" aria-hidden="true">
                           {"\u2014"}
                         </span>
                       )}
-                    </button>
+                    </TierDetails>
                   );
                 })
               ) : (
-                <div
+                <TierDetails
+                  player={p}
+                  mode={mode}
                   className={`mode-placement placement-${p.tiers[mode]!.tier.slice(-1)}`}
                 >
                   <span className="placement-icon">
                     <ModeIcon mode={mode} />
                   </span>
-                  <TierBadge tier={p.tiers[mode]!.tier} interactive />
-                </div>
+                  <TierBadge tier={p.tiers[mode]!.tier} help={false} />
+                </TierDetails>
               )}
             </div>
             <div className="row-actions">

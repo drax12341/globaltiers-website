@@ -8,6 +8,7 @@ export default defineConfig({
     "golden-tierlist.spec.ts",
     "radiance.spec.ts",
     "reference-motion.spec.ts",
+    "video-update.spec.ts",
   ],
   outputDir: "artifacts/cross-browser-results",
   timeout: 45000,

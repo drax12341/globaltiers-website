@@ -21,6 +21,7 @@ import {
   WifiOff,
   Globe2,
   Maximize2,
+  Zap,
 } from "lucide-react";
 import {
   MODES,
@@ -63,6 +64,8 @@ import { useRankMovement } from "./useRankMovement";
 import { useGoldenSheen } from "./useGoldenSheen";
 import { RankedCount } from "./RankedCount";
 import { SkyTrails } from "./SkyTrails";
+import { CommunityHub, type HubView } from "./CommunityHub";
+import { LiveSignal } from "./LiveSignal";
 function stored<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -116,6 +119,10 @@ export default function App() {
         : "full";
   });
   useGoldenSheen(effects);
+  const previousEffects = useRef<Effects>(effects === "off" ? "full" : effects);
+  useEffect(() => {
+    if (effects !== "off") previousEffects.current = effects;
+  }, [effects]);
   const [scene, setSceneState] = useState<"rift" | "midnight" | "ember">(() => {
     const v = stored<string>("gt.scene", "rift");
     return ["rift", "midnight", "ember"].includes(v)
@@ -136,6 +143,7 @@ export default function App() {
     [layout, setLayout] = useState<"list" | "board">("list");
   const search = useRef<HTMLInputElement>(null),
     toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [hub, setHub] = useState<HubView | null>(null);
   const players = data?.players || [],
     events = data?.events || [];
   const movements = useRankMovement(data?.players, filters.mode);
@@ -335,6 +343,17 @@ export default function App() {
             <BookOpen size={15} />
             How it works
           </button>
+          <button onClick={() => setHub("testers")} className="nav-testers">
+            <ShieldCheck size={15} />
+            Testers
+            <LiveSignal
+              live={!error && !!data?.queues.some((q) => q.testers > 0)}
+            />
+          </button>
+          <button onClick={() => setHub("community")} className="nav-community">
+            <Users size={15} />
+            Community
+          </button>
           <button
             onClick={() => {
               setCompareOpen(true);
@@ -412,7 +431,7 @@ export default function App() {
                   {players.length === 1 ? "player" : "players"}
                 </span>
                 <span>
-                  <Globe2 size={13} /> NA & EU
+                  <Globe2 size={13} /> EU · NA · AS
                 </span>
                 <span>
                   <ShieldCheck size={13} /> Verified tiers
@@ -420,6 +439,24 @@ export default function App() {
               </div>
             </div>
             <div className="heading-tools">
+              <button
+                className="performance-switch"
+                aria-pressed={effects === "off"}
+                onClick={() => {
+                  const next =
+                    effects === "off" ? previousEffects.current : "off";
+                  setEffectsState(next);
+                  notify(
+                    next === "off"
+                      ? "Performance mode on. Decorative motion paused."
+                      : "Visual effects restored.",
+                  );
+                }}
+              >
+                <Zap size={14} />
+                <span>Performance</span>
+                <i aria-hidden="true" />
+              </button>
               <button
                 className="focus-toggle"
                 aria-label={focus ? "Exit focus rankings" : "Focus rankings"}
@@ -438,7 +475,9 @@ export default function App() {
                     : syncing
                 }
               >
-                <span />
+                <LiveSignal
+                  live={!error && !loading && data?.sync.status === "ready"}
+                />
                 {syncing}
               </span>
               <button
@@ -482,7 +521,7 @@ export default function App() {
                   role="group"
                   aria-label="Filter by region"
                 >
-                  {(["all", "EU", "NA"] as const).map((r) => (
+                  {(["all", "EU", "NA", "AS"] as const).map((r) => (
                     <button
                       key={r}
                       aria-pressed={filters.region === r}
@@ -893,6 +932,12 @@ export default function App() {
                   >
                     Europe <ArrowUpRight size={13} />
                   </button>
+                  <button
+                    onClick={() => update({ region: "AS" })}
+                    aria-pressed={filters.region === "AS"}
+                  >
+                    Asia <ArrowUpRight size={13} />
+                  </button>
                 </div>
               </div>
               <RecentPlayers
@@ -1005,6 +1050,18 @@ export default function App() {
         onSearch={() => {
           setCompareOpen(false);
           setCommandOpen(true);
+        }}
+      />
+      <CommunityHub
+        view={hub}
+        onView={setHub}
+        onClose={() => setHub(null)}
+        data={data}
+        offline={error}
+        onPlayer={openPlayer}
+        onGuide={() => {
+          setHub(null);
+          setGuideOpen(true);
         }}
       />
       <SettingsDialog

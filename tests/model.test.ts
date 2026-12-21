@@ -25,6 +25,83 @@ const bob: Player = {
   region: "NA",
   tiers: { sword: { tier: "HT2", peak: "HT2", updatedAt: 200 } },
 };
+
+test("Asian players and queues are accepted and shareable filters retain AS", () => {
+  const feed = publicFeed();
+  const asia = { ...alice, region: "AS" as const };
+  assert.equal(
+    validateFeed({
+      ...feed,
+      players: [asia],
+      queues: [{ mode: "sword", region: "AS", testers: 1, waiting: 2 }],
+    }),
+    true,
+  );
+  assert.equal(readFilters("?region=AS").region, "AS");
+  assert.match(filterSearch({ ...DEFAULT_FILTERS, region: "AS" }), /region=AS/);
+  assert.equal(
+    ranked([alice, asia], { ...DEFAULT_FILTERS, region: "AS" }).length,
+    1,
+  );
+});
+
+test("optional test provenance and tester activity validate without requiring invented history", () => {
+  const feed = publicFeed(),
+    tester = { uuid: "d".repeat(32), name: "RealTester" };
+  const placement = {
+    tier: "HT3",
+    peak: "HT2",
+    updatedAt: 100,
+    lastTest: { at: 90, tier: "HT3", tester },
+  };
+  const active = {
+    ...tester,
+    region: "AS",
+    modes: ["sword"],
+    status: "available",
+    completedTests: 2,
+  };
+  const value = {
+    ...feed,
+    players: [{ ...alice, tiers: { sword: placement } }],
+    testers: [active],
+  };
+  assert.equal(validateFeed(value), true);
+  assert.equal(
+    validateFeed({ ...value, testers: [{ ...active, status: "online" }] }),
+    false,
+  );
+  assert.equal(
+    validateFeed({ ...value, testers: [{ ...active, completedTests: -1 }] }),
+    false,
+  );
+  assert.equal(
+    validateFeed({ ...value, testers: [{ ...active, modes: ["admin"] }] }),
+    false,
+  );
+  assert.equal(
+    validateFeed({
+      ...value,
+      players: [
+        {
+          ...alice,
+          tiers: {
+            sword: {
+              ...placement,
+              lastTest: {
+                at: 90,
+                tier: "HT3",
+                tester: { uuid: "discord-id", name: "Fake" },
+              },
+            },
+          },
+        },
+      ],
+    }),
+    false,
+  );
+  assert.equal(validateFeed(feed), true);
+});
 test("overall scores sum current tiers, never peaks", () => {
   assert.equal(points(alice), 26);
   assert.equal(points(alice, "sword"), 10);
@@ -200,7 +277,7 @@ test("queue counts must be finite nonnegative safe integers for a supported mode
       validateFeed({ ...feed, queues: [{ ...queue, mode }] }),
       false,
     );
-  for (const region of ["all", "AS", null, undefined])
+  for (const region of ["all", "AU", null, undefined])
     assert.equal(
       validateFeed({ ...feed, queues: [{ ...queue, region }] }),
       false,
@@ -214,7 +291,7 @@ test("event identity, mode, region, tier and timestamps are validated", () => {
     id: [undefined, null, "", 1],
     uuid: [null, 1, "not-a-uuid"],
     name: [null, 1, "<script>"],
-    region: [undefined, "all", "AS"],
+    region: [undefined, "all", "AU"],
     mode: [undefined, "overall", "admin"],
     tier: [undefined, "OWNER", 3],
     at: [undefined, null, -1, NaN, Infinity, "100"],

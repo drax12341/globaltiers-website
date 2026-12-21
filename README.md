@@ -10,6 +10,10 @@ GitHub Pages publishes the generated `main/docs` directory. The golden redesign 
 
 ## Product
 
+- Rich tier hover/focus cards show points, recorded peaks, update dates and the latest completed test's Minecraft tester identity when available. Missing provenance is labeled rather than guessed. Touch users can inspect a tier before navigating.
+- The community panel includes live queue-based tester availability, mode/region/name filters, recent activity, current leaderboard highlights, Discord events and official player resources. EU, NA and AS are supported throughout.
+- Background gamemode artwork slides on hover, genuine live states have gentle green pulses, and the header Performance switch pauses decorative motion while preserving tier details. See [the video update report](VIDEO_UPDATE_REPORT.md).
+
 - Dense overall and gamemode rankings, regional/tier filters, name and `#rank` search, list/tier-board views, sorting, 20-row pagination, CSV export and shareable URL state.
 - Device-local watchlists, up to five saved filter views, recent profiles, focus mode and row density. No account or authentication system is added to the static frontend.
 - Keyboard search (`/`), command menu (`Ctrl/Cmd K`), accessible mode/profile/guide tab navigation, native dialogs, explicit loading/empty/stale/offline states and reconnect.

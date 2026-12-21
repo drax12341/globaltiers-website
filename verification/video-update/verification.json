@@ -1,0 +1,118 @@
+{
+  "url": "http://127.0.0.1:4173/globaltiers-website/",
+  "checkedAt": "2026-12-21T13:52:29.317Z",
+  "liveData": {
+    "players": 2,
+    "events": 13,
+    "testers": 0,
+    "queues": 0,
+    "recordedTests": 0
+  },
+  "desktop": {
+    "durationMs": 4001.399999999907,
+    "frameCallbacks": 849,
+    "callbacksPerSecond": 212.17573849153288,
+    "medianFrameMs": 4.199999999999818,
+    "p95FrameMs": 8.399999999999636,
+    "framesOver34ms": 0,
+    "longTasksMs": []
+  },
+  "phone": {
+    "durationMs": 4011,
+    "frameCallbacks": 847,
+    "callbacksPerSecond": 211.1692844677138,
+    "medianFrameMs": 4.200000000000728,
+    "p95FrameMs": 6.700000000000728,
+    "framesOver34ms": 1,
+    "longTasksMs": []
+  },
+  "initial": {
+    "nodes": 779,
+    "canvases": 0,
+    "dialogs": 0,
+    "overflow": false
+  },
+  "afterCycles": {
+    "nodes": 779,
+    "canvases": 0,
+    "dialogs": 0,
+    "overflow": false
+  },
+  "cycles": 10,
+  "widths": [
+    {
+      "width": 320,
+      "nodes": 779,
+      "canvases": 0,
+      "dialogs": 0,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "nodes": 779,
+      "canvases": 0,
+      "dialogs": 0,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "nodes": 779,
+      "canvases": 0,
+      "dialogs": 0,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "nodes": 779,
+      "canvases": 0,
+      "dialogs": 0,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "nodes": 779,
+      "canvases": 0,
+      "dialogs": 0,
+      "overflow": false
+    },
+    {
+      "width": 2560,
+      "nodes": 779,
+      "canvases": 0,
+      "dialogs": 0,
+      "overflow": false
+    }
+  ],
+  "offscreenLiveRings": 0,
+  "performanceRunning": 0,
+  "assets": [
+    {
+      "name": "gsap-BB-jB0zI.js",
+      "bytes": 69989,
+      "gzipBytes": 27199
+    },
+    {
+      "name": "index-BEZN9H6S.css",
+      "bytes": 94631,
+      "gzipBytes": 20006
+    },
+    {
+      "name": "index-BUXDwJ0U.js",
+      "bytes": 290514,
+      "gzipBytes": 88189
+    },
+    {
+      "name": "profileCard-CxbN2_Ov.js",
+      "bytes": 2972,
+      "gzipBytes": 1586
+    },
+    {
+      "name": "skinview3d-7l7tgULS.js",
+      "bytes": 517337,
+      "gzipBytes": 127877
+    }
+  ],
+  "errors": [],
+  "failedRequests": [],
+  "measurementScope": "Headless Chrome on Windows, DPR 1. Browser animation-frame callbacks are not GPU timing or physical-phone frame rates."
+}

@@ -1,5 +1,11 @@
 # GlobalTiers design research
 
+## Recording study — 21 December 2026
+
+The complete 67.23-second recording was sampled across its duration, then inspected more closely around tier provenance and the final navigation. Verified observations: sliding background mode artwork (0–10s), green live indicators and Performance feedback (10–20s), compact tier popovers with dates/tester/peak/points (23–35s), searchable/filterable tester availability (36–41s), tournament brackets (42–50s), an official-community modal (51–55s), activity/highlights/resources navigation and footer (56–67s). Audio was not used. Source frameworks, shaders, libraries and exact timings cannot be established from the footage.
+
+GlobalTiers adapts those interactions with its original gold palette and existing assets: stable ranking density, a 39px background-art hover travel, gentle visibility-bounded live rings, accessible top-layer tier cards, real tester queue summaries, community navigation and a direct Performance switch. No sponsor/seasonal artwork or proprietary code was copied. Complete test provenance comes from saved finished tickets; unknown fields remain unknown. Events link to Discord because no website tournament dataset is published; current leaderboard highlights replace unsupported historical awards or Discord XP claims. Full mapping and verification: [video update report](VIDEO_UPDATE_REPORT.md).
+
 ## Recording study - 15 December 2026
 
 Inspected the user-supplied `Recording 2026-12-15 211935.mp4` through Video Understanding: 27.1 seconds, 1910x910, 30fps. Eleven sparse overview frames cover 0-25s; six denser frames sample 9-10.25s at 250ms intervals. Audio was available but not requested because this task concerns visual interactions.

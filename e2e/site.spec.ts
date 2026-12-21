@@ -127,7 +127,10 @@ test("supplied gamemode icons load with a code-only background", async ({
   page.on("request", (request) => requests.push(request.url()));
   await feed(page);
   await page.goto("./");
-  const icons = page.locator(".mode-nav img.mode-icon");
+  const icons = page.locator(".mode-nav .mode-tab-content img.mode-icon");
+  await expect(
+    page.locator('.mode-tab-art[aria-hidden="true"] img.mode-icon'),
+  ).toHaveCount(9);
   await expect(icons).toHaveCount(9);
   await expect
     .poll(() =>

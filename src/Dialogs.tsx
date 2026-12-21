@@ -33,6 +33,7 @@ import { ModeIcon, Mark } from "./ModeIcon";
 import type { Effects } from "./Scene";
 import { ProfilePortrait } from "./ProfilePortrait";
 import { ProfileCardButton } from "./ProfileCardButton";
+import { TierDetails } from "./TierDetails";
 export const DISCORD = "https://discord.gg/e56tCJDME2";
 function navigateDialogTabs(event: KeyboardEvent<HTMLDivElement>) {
   const tabs = [
@@ -105,16 +106,22 @@ export function TierBadge({
   tier,
   peak = false,
   interactive = false,
+  help = true,
 }: {
   tier: Tier;
   peak?: boolean;
   interactive?: boolean;
+  help?: boolean;
 }) {
   return (
     <span
       className={`tier tier-${tier.slice(-1)} ${tier.startsWith("HT") ? "high" : "low"}`}
       tabIndex={interactive ? 0 : undefined}
-      data-help={`${tier.startsWith("HT") ? "High" : "Low"} tier ${tier.slice(-1)} / ${POINTS[tier]} points${peak ? " / peak tier" : ""}`}
+      data-help={
+        help
+          ? `${tier.startsWith("HT") ? "High" : "Low"} tier ${tier.slice(-1)} / ${POINTS[tier]} points${peak ? " / peak tier" : ""}`
+          : undefined
+      }
     >
       {tier}
     </span>
@@ -313,7 +320,13 @@ export function ProfileDialog({
                     <span>{m.name}</span>
                     {tier ? (
                       <>
-                        <TierBadge tier={tier.tier} interactive />
+                        <TierDetails
+                          player={player}
+                          mode={m.id as Exclude<Mode, "overall">}
+                          className="profile-tier-trigger"
+                        >
+                          <TierBadge tier={tier.tier} help={false} />
+                        </TierDetails>
                         <small>
                           Peak <strong>{tier.peak}</strong>
                         </small>
