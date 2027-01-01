@@ -6,6 +6,7 @@ import type { Effects } from "./Scene";
 import { CharacterLayer } from "./CharacterLayer";
 import { emoteFor } from "./characterMotion";
 import { playSound } from "./sounds";
+import { useCharacterPlayback } from "./characterPlayback";
 
 export function ProfilePortrait({
   player,
@@ -17,16 +18,8 @@ export function ProfilePortrait({
   const [interactive, setInteractive] = useState(false);
   const [failed, setFailed] = useState(0);
   const [graphicsFailed, setGraphicsFailed] = useState(false);
-  useEffect(() => setGraphicsFailed(false), [effects]);
-  const [reduced, setReduced] = useState(
-    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useEffect(() => {
-    const q = matchMedia("(prefers-reduced-motion: reduce)");
-    const changed = () => setReduced(q.matches);
-    q.addEventListener("change", changed);
-    return () => q.removeEventListener("change", changed);
-  }, []);
+  const { enabled, revision } = useCharacterPlayback();
+  useEffect(() => setGraphicsFailed(false), [effects, revision]);
   const root = useRef<HTMLDivElement>(null),
     [cycle, setCycle] = useState(0);
   const entries = useMemo(
@@ -51,7 +44,7 @@ export function ProfilePortrait({
           className="profile-still character-slot"
           data-character-slot={player.uuid}
           data-hit-character={player.uuid}
-          disabled={effects !== "full" || reduced || graphicsFailed}
+          disabled={effects === "off" || !enabled || graphicsFailed}
           aria-label={`Interact with ${player.name}'s Minecraft character${failed > 1 ? " — Skin image unavailable" : ""}`}
           onClick={() => playSound("hit")}
         >
@@ -82,7 +75,7 @@ export function ProfilePortrait({
           onUnavailable={() => setGraphicsFailed(true)}
         />
       )}
-      {!interactive && effects !== "off" && !reduced && !graphicsFailed && (
+      {!interactive && effects !== "off" && enabled && !graphicsFailed && (
         <button
           className="profile-emote-button button secondary"
           onClick={() => setCycle((v) => v + 1)}

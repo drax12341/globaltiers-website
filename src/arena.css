@@ -290,8 +290,11 @@ body {
   border-bottom: 1px solid #e8c87924;
   margin: 0 16px;
 }
-.sound-switch {
+.animation-switch {
   margin-left: auto;
+}
+.animation-switch,
+.sound-switch {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -301,6 +304,7 @@ body {
   color: #bdb29a;
   min-height: 32px;
 }
+.animation-switch[aria-pressed="true"],
 .sound-switch[aria-pressed="true"] {
   color: var(--gold);
 }
@@ -1511,7 +1515,7 @@ html[data-effects="off"]
     transition: none !important;
     transform: none !important;
   }
-  .character-canvas {
+  :root:not([data-character-playback="play"]) .character-canvas {
     display: none;
   }
 }

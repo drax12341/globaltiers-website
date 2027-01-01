@@ -10,6 +10,7 @@ import type { SkinViewer } from "skinview3d";
 import type { Player } from "./model";
 import type { Effects } from "./Scene";
 import { Mark } from "./ModeIcon";
+import { useCharacterPlayback } from "./characterPlayback";
 
 type Pose = "idle" | "walk" | "spin";
 type SkinCommands = {
@@ -32,9 +33,7 @@ export function SkinPreview({
     "loading",
   );
   const [pose, setPose] = useState<Pose>("idle");
-  const [reduced, setReduced] = useState(
-    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const { enabled } = useCharacterPlayback();
   const [avatarFailed, setAvatarFailed] = useState(false);
 
   useEffect(() => {
@@ -44,7 +43,6 @@ export function SkinPreview({
     const container = stage.current,
       surface = canvas.current;
     if (effects === "off" || !container || !surface) return;
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const controller = new AbortController();
     let active = true,
       visible = false,
@@ -67,7 +65,7 @@ export function SkinPreview({
       viewer.renderPaused =
         !visible ||
         document.hidden ||
-        preference.matches ||
+        !enabled ||
         effects !== "full" ||
         selected === "idle";
       surface.dataset.running = String(!viewer.renderPaused);
@@ -83,24 +81,12 @@ export function SkinPreview({
       viewer = null;
       setStatus("failed");
     };
-    const stopMotion = () => {
-      setReduced(preference.matches);
-      if (preference.matches && viewer) {
-        selected = "idle";
-        viewer.animation = null;
-        viewer.autoRotate = false;
-        setPose("idle");
-      }
-      syncPlayback();
-    };
-    setReduced(preference.matches);
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       syncPlayback();
     });
     intersection.observe(container);
     document.addEventListener("visibilitychange", syncPlayback);
-    preference.addEventListener("change", stopMotion);
     surface.addEventListener("webglcontextlost", lostContext);
     const resize = new ResizeObserver(() => {
       if (!viewer || !active) return;
@@ -153,8 +139,7 @@ export function SkinPreview({
           commands.current = {
             pose(next) {
               if (!active || !viewer) return;
-              selected =
-                effects === "full" && !preference.matches ? next : "idle";
+              selected = effects === "full" && enabled ? next : "idle";
               viewer.animation =
                 selected === "walk" ? new skin.WalkingAnimation() : null;
               viewer.autoRotate = selected === "spin";
@@ -198,15 +183,14 @@ export function SkinPreview({
       intersection.disconnect();
       resize.disconnect();
       document.removeEventListener("visibilitychange", syncPlayback);
-      preference.removeEventListener("change", stopMotion);
       surface.removeEventListener("webglcontextlost", lostContext);
       viewer?.controls.removeEventListener("change", renderStill);
       releaseViewer(viewer);
     };
-  }, [player.uuid, effects]);
+  }, [player.uuid, effects, enabled]);
 
   const disabled = status !== "ready" || effects === "off";
-  const animationDisabled = disabled || reduced || effects !== "full";
+  const animationDisabled = disabled || !enabled || effects !== "full";
   const poster = effects === "off" || status === "failed";
   return (
     <div ref={stage} className="skin-stage">

@@ -298,13 +298,7 @@ export function createCharacters(
   };
   const draw = (now: number) => {
     frame = 0;
-    if (
-      disposed ||
-      !visible ||
-      document.hidden ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
+    if (disposed || !visible || document.hidden) return;
     const covered =
       !root.closest("dialog[open]") && !!document.querySelector("dialog[open]");
     if (covered) {
@@ -473,7 +467,7 @@ export function createCharacters(
       "[data-hit-character]",
     );
     const a = slot && actors.get(slot.dataset.hitCharacter!);
-    if (a && effects === "full") {
+    if (a && effects !== "off") {
       a.hitAt = elapsed;
       canvas.dataset.impacts = String(Number(canvas.dataset.impacts || 0) + 1);
       wake();

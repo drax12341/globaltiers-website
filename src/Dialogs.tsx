@@ -34,6 +34,10 @@ import type { Effects } from "./Scene";
 import { ProfilePortrait } from "./ProfilePortrait";
 import { ProfileCardButton } from "./ProfileCardButton";
 import { ProfilePlacements } from "./ProfilePlacements";
+import {
+  setCharacterPlayback,
+  useCharacterPlayback,
+} from "./characterPlayback";
 export const DISCORD = "https://discord.gg/e56tCJDME2";
 function navigateDialogTabs(event: KeyboardEvent<HTMLDivElement>) {
   const tabs = [
@@ -484,6 +488,7 @@ export function SettingsDialog({
   scene: string;
   setScene: (v: "rift" | "midnight" | "ember") => void;
 }) {
+  const playback = useCharacterPlayback();
   return (
     <Modal
       open={open}
@@ -522,7 +527,10 @@ export function SettingsDialog({
           <button
             key={q}
             aria-pressed={effects === q}
-            onClick={() => setEffects(q)}
+            onClick={() => {
+              setEffects(q);
+              if (q === "full") setCharacterPlayback("play");
+            }}
           >
             <b>
               {q === "full"
@@ -533,12 +541,43 @@ export function SettingsDialog({
             </b>
             <span>
               {q === "full"
-                ? "Smooth tier transitions and interactive profile skins"
+                ? "60 FPS target, character emotes, item throws and click effects"
                 : q === "calm"
-                  ? "Quiet transitions and static profile skins"
+                  ? "30 FPS target and gentle character movement"
                   : "Static avatars and instant controls. No 3D rendering"}
             </span>
             {effects === q && <Check size={18} />}
+          </button>
+        ))}
+      </div>
+      <h3>Character animations</h3>
+      <div className="quality-options">
+        {(["system", "play", "pause"] as const).map((value) => (
+          <button
+            key={value}
+            aria-pressed={playback.selection === value}
+            onClick={() => {
+              setCharacterPlayback(value);
+              if (value === "play") setEffects("full");
+            }}
+          >
+            <b>
+              {value === "system"
+                ? "Use device setting"
+                : value === "play"
+                  ? "Play character animations"
+                  : "Pause character animations"}
+            </b>
+            <span>
+              {value === "system"
+                ? playback.systemReduced
+                  ? "Your device requests reduced motion. Characters stay still."
+                  : "Animate characters unless your device requests reduced motion."
+                : value === "play"
+                  ? "Enable podium, ranking, tester and profile emotes on this device."
+                  : "Static characters. Rankings and profiles remain available."}
+            </span>
+            {playback.selection === value && <Check size={18} />}
           </button>
         ))}
       </div>

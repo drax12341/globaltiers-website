@@ -57,18 +57,34 @@ export function TierDetails({
     const el = card.current,
       trigger = anchor.current;
     if (!el || !trigger) return;
+    const profileTiers = trigger.closest(".profile-tier-grid");
     const place = () => {
       const r = trigger.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight || !trigger.isConnected) {
         setOpen(false);
         return;
       }
+      // Profile cards can be much larger than row badges. Keep their hover
+      // details below the profile actions, including when a failed skin loader
+      // changes the header height while the pointer is moving between controls.
+      const minimumTop = profileTiers
+        ? Math.max(
+            8,
+            Math.min(
+              innerHeight - 128,
+              profileTiers.getBoundingClientRect().top,
+            ),
+          )
+        : 8;
+      el.style.maxHeight = profileTiers
+        ? `${Math.max(120, innerHeight - minimumTop - 8)}px`
+        : "";
       const width = el.offsetWidth,
         height = el.offsetHeight;
-      const above = r.top >= height + 12;
+      const above = r.top - height - 12 >= minimumTop;
       el.dataset.placement = above ? "above" : "below";
       el.style.left = `${Math.max(8, Math.min(innerWidth - width - 8, r.left + r.width / 2 - width / 2))}px`;
-      el.style.top = `${Math.max(8, Math.min(innerHeight - height - 8, above ? r.top - height - 9 : r.bottom + 9))}px`;
+      el.style.top = `${Math.max(minimumTop, Math.min(innerHeight - height - 8, above ? r.top - height - 9 : r.bottom + 9))}px`;
     };
     if (el.showPopover && !el.matches(":popover-open")) el.showPopover();
     place();
@@ -89,8 +105,16 @@ export function TierDetails({
     };
     const modal = trigger.closest("dialog");
     const modalClose = () => setOpen(false);
-    const resize = new ResizeObserver(place);
+    let measureFrame = 0;
+    const resize = new ResizeObserver(() => {
+      if (!measureFrame)
+        measureFrame = requestAnimationFrame(() => {
+          measureFrame = 0;
+          place();
+        });
+    });
     resize.observe(el);
+    if (profileTiers) resize.observe(profileTiers);
     const dialogs = new MutationObserver(() => {
       const top = [...document.querySelectorAll("dialog:modal")].at(-1);
       if (top && !top.contains(trigger)) setOpen(false);
@@ -107,6 +131,7 @@ export function TierDetails({
     modal?.addEventListener("close", modalClose);
     return () => {
       resize.disconnect();
+      cancelAnimationFrame(measureFrame);
       dialogs.disconnect();
       document.removeEventListener("keydown", escape, true);
       document.removeEventListener("pointerdown", outside);
