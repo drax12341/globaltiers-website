@@ -6,8 +6,6 @@ import {
   Volume2,
   VolumeX,
   Trophy,
-  Play,
-  Pause,
   RotateCcw,
 } from "lucide-react";
 import { CharacterLayer } from "./CharacterLayer";
@@ -19,13 +17,12 @@ import {
   type Player,
   type Mode,
 } from "./model";
-import { ModeIcon } from "./ModeIcon";
 import { DISCORD } from "./Dialogs";
 import { emoteFor } from "./characterMotion";
 import { playSound, setSoundEnabled } from "./sounds";
 import type { Effects } from "./Scene";
 import {
-  setCharacterPlayback,
+  restartCharacterPlayback,
   useCharacterPlayback,
 } from "./characterPlayback";
 
@@ -82,9 +79,11 @@ export function GoldenArena({
         emote: emoteFor(p.uuid),
         item:
           mode === "overall"
-            ? Object.entries(p.tiers).sort(
-                (a, b) => points(p, b[0] as Mode) - points(p, a[0] as Mode),
-              )[0]?.[0]
+            ? i === 0
+              ? "none"
+              : i === 1
+                ? "smp"
+                : "sword"
             : mode,
       })),
     [leaders, mode],
@@ -157,9 +156,6 @@ export function GoldenArena({
       <div className="arena-atmosphere" aria-hidden="true">
         <div className="arena-horizon" />
         <div className="arena-sun" />
-        <div className="arena-floor" />
-        <span className="arena-orbit orbit-one" />
-        <span className="arena-orbit orbit-two" />
       </div>
       <div className="arena-copy">
         <span className="arena-eyebrow">
@@ -225,33 +221,19 @@ export function GoldenArena({
         <div className="podium-caption">
           <Trophy size={13} />
           <span>{name} leaders</span>
-          <button
-            className="animation-switch"
-            aria-pressed={animations && !graphicsFailed}
-            onClick={() => {
-              if (animations && !graphicsFailed) setCharacterPlayback("pause");
-              else {
+          {graphicsFailed && (
+            <button
+              className="animation-switch"
+              onClick={() => {
                 setGraphicsFailed(false);
-                setCharacterPlayback("play");
+                restartCharacterPlayback();
                 onEnableAnimations();
-              }
-            }}
-          >
-            {graphicsFailed ? (
+              }}
+            >
               <RotateCcw size={14} />
-            ) : animations ? (
-              <Pause size={14} />
-            ) : (
-              <Play size={14} />
-            )}
-            <span>
-              {graphicsFailed
-                ? "Retry animations"
-                : animations
-                  ? "Pause animations"
-                  : "Play animations"}
-            </span>
-          </button>
+              Retry animations
+            </button>
+          )}
           <button
             className="sound-switch"
             disabled={!audioSupported}
@@ -320,9 +302,6 @@ export function GoldenArena({
                   {i + 1}
                 </span>
               </button>
-              <span className="podium-position" aria-hidden="true">
-                {i + 1 === 1 ? "I" : i + 1 === 2 ? "II" : "III"}
-              </span>
             </div>
           ))}
           {!leaders.length && (
@@ -350,23 +329,10 @@ export function GoldenArena({
             {graphicsFailed
               ? "3D is unavailable. Retry animations or select a player’s name."
               : animations
-                ? "Tap a character. Meet your competition."
-                : effects === "off"
-                  ? "Performance mode is on. Play animations to enable characters."
-                  : playback.selection === "pause"
-                    ? "Character animations paused. Press Play to resume."
-                    : "Your device requests reduced motion. Press Play to preview character animations."}
+                ? "Click a player to interact · Select a name to view their profile"
+                : "Performance mode is on · Switch it off to resume animations"}
           </p>
         )}
-      </div>
-      <div className="arena-bottom">
-        <span>YOUR NEXT RIVAL IS ALREADY HERE</span>
-        <ModeIcon mode={mode} />
-        <span>
-          {mode === "overall"
-            ? "ONE COMMUNITY. EVERY ARENA."
-            : name.toUpperCase() + " · GLOBAL RANKINGS"}
-        </span>
       </div>
     </section>
   );

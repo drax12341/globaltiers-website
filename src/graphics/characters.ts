@@ -6,10 +6,12 @@ import {
   characterPose,
   characterSeed,
   emoteFor,
+  podiumEmote,
 } from "../characterMotion";
 import type { CharacterEntry } from "../CharacterLayer";
 import type { Effects } from "../Scene";
 import { FramePacer } from "./framePacer";
+import { createPodiumStage } from "./podium";
 
 export type CharacterController = {
   setEntries: (entries: CharacterEntry[]) => void;
@@ -22,9 +24,14 @@ type Actor = {
   camera: T.PerspectiveCamera;
   skin: SkinObject;
   rig: T.Group;
+  chest: T.Group;
   item: T.Group;
   thrown: T.Group;
   hand: T.Vector3;
+  release: T.Vector3;
+  wasTossing: boolean;
+  prop: "pearl" | "sword" | "none";
+  materials: T.MeshStandardMaterial[];
   particles: T.Mesh[];
   hitAt: number;
   ready: boolean;
@@ -94,10 +101,25 @@ export function createCharacters(
   renderer.autoClear = false;
   renderer.info.autoReset = false;
   const actors = new Map<string, Actor>();
-  const pacer = new FramePacer(effects === "full" ? 60 : 30);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  canvas.dataset.fps = String(effects === "full" && !reduced ? 60 : 30);
+  const pacer = new FramePacer(effects === "full" && !reduced ? 60 : 30);
+  const podium = variant === "podium" ? createPodiumStage() : null;
+  const targetEuler = new T.Euler(0, 0, 0, "YXZ"),
+    targetRotation = new T.Quaternion();
+  const rotate = (
+    part: T.Object3D,
+    x: number,
+    y: number,
+    z: number,
+    blend: number,
+  ) => {
+    targetEuler.set(x, y, z);
+    targetRotation.setFromEuler(targetEuler);
+    part.quaternion.slerp(targetRotation, blend);
+  };
   let disposed = false,
     frame = 0,
-    last = 0,
     elapsed = 0,
     visible = false,
     dirty = true,
@@ -105,9 +127,12 @@ export function createCharacters(
     height = 1;
   let desired: CharacterEntry[] = [],
     rects = new Map<string, DOMRect>(),
-    base: DOMRect;
+    base: DOMRect,
+    podiumRect: DOMRect | undefined;
   const disposeActor = (actor: Actor) => {
     actor.slot.removeAttribute("data-character-ready");
+    actor.slot.removeAttribute("data-held-item");
+    actor.slot.removeAttribute("data-emote");
     actor.scene.traverse((o) => {
       const mesh = o as T.Mesh;
       if (mesh.geometry) actor.resources.add(mesh.geometry);
@@ -120,6 +145,7 @@ export function createCharacters(
     });
     actor.resources.forEach((r) => r.dispose());
     actor.scene.clear();
+    actor.scene.removeFromParent();
   };
   const create = (entry: CharacterEntry, slot: HTMLElement): Actor => {
     const scene = new T.Scene(),
@@ -127,16 +153,23 @@ export function createCharacters(
     camera.position.set(32, 17, 68);
     if (variant === "row") camera.position.set(18, 12, 60);
     camera.lookAt(0, 0, 0);
-    scene.add(new T.AmbientLight(0xfff0d7, 1.9));
-    const light = new T.DirectionalLight(0xfff6dd, 2.1);
+    if (!podium) scene.add(new T.AmbientLight(0xfffaf0, 1.05));
+    const light = new T.DirectionalLight(0xfff6df, 1.35);
     light.position.set(-25, 40, 60);
-    scene.add(light);
-    const rim = new T.DirectionalLight(0xd0e7ff, 0.8);
+    if (!podium) scene.add(light);
+    const rim = new T.DirectionalLight(0xd0e7ff, 0.35);
     rim.position.set(25, 15, -30);
-    scene.add(rim);
+    if (!podium) scene.add(rim);
     const skin = new SkinObject(),
       rig = new T.Group();
     skin.position.y = 8;
+    const chest = new T.Group();
+    chest.position.y = -12;
+    for (const part of [skin.head, skin.body, skin.rightArm, skin.leftArm]) {
+      part.position.y += 12;
+      chest.add(part);
+    }
+    skin.add(chest);
     rig.add(skin);
     scene.add(rig);
     skin.visible = false;
@@ -163,58 +196,46 @@ export function createCharacters(
       parent.add(mesh);
       return mesh;
     };
-    // Original practice props; no borrowed game textures/models.
     const prop =
-      entry.item || ["sword", "axe", "crystal"][characterSeed(entry.uuid) % 3];
-    if (prop === "smp" || prop === "crystal") {
-      const gem = new T.Mesh(
-        new T.OctahedronGeometry(prop === "crystal" ? 3.5 : 2.6),
-        new T.MeshStandardMaterial({
-          color: prop === "crystal" ? "#d59ddc" : "#6ed3be",
-          roughness: 0.2,
-          metalness: 0.45,
+      entry.item === "mace" || entry.item === "none"
+        ? "none"
+        : entry.item === "sword"
+          ? "sword"
+          : "pearl";
+    if (prop !== "none") {
+      const map = new T.TextureLoader().load(
+        `${import.meta.env.BASE_URL}textures/minecraft/${prop === "sword" ? "diamond_sword" : "ender_pearl"}.png`,
+      );
+      map.magFilter = T.NearestFilter;
+      map.minFilter = T.NearestFilter;
+      map.colorSpace = T.SRGBColorSpace;
+      resources.add(map);
+      const held = new T.Mesh(
+        new T.PlaneGeometry(
+          prop === "sword" ? 10 : 5,
+          prop === "sword" ? 10 : 5,
+        ),
+        new T.MeshBasicMaterial({
+          map,
+          transparent: true,
+          alphaTest: 0.5,
+          side: T.DoubleSide,
         }),
       );
-      gem.position.y = -1;
-      item.add(gem);
-    } else if (prop === "netpot" || prop === "diapot" || prop === "uhc") {
-      block(
-        3.2,
-        4,
-        3.2,
-        prop === "uhc" ? "#e1ad45" : prop === "diapot" ? "#7bd4e4" : "#c5759e",
-        0,
-        -1,
-      );
-      block(1.4, 2, 1.4, "#c9e6d9", 0, 2);
-      block(2, 0.8, 2, "#9d7347", 0, 3.3);
-    } else {
-      block(1.3, 7, 1.3, "#82613e", 0, -1);
-      if (prop === "mace") {
-        block(4.5, 4, 4.5, "#858f9e", 0, 4);
-        block(5, 1, 5, "#b9bdc6", 0, 6);
-      } else if (prop === "axe") {
-        block(1.6, 5, 1.5, "#876647", 0, 4);
-        block(4, 4, 1, "#8ed1c8", -1.6, 5);
-        block(2, 5, 1, "#c5f3d9", -3.5, 5);
-      } else {
-        block(5, 0.9, 1.5, "#e9bf65", 0, 2);
-        block(2, 8, 0.9, "#a2e3d2", 0, 6);
-        block(1, 2, 0.9, "#e5fff2", 0, 11);
-      }
+      held.rotation.z = prop === "sword" ? -0.6 : 0;
+      item.add(held);
     }
-    if (variant !== "row") {
-      const color =
-        entry.rank === 1
-          ? "#a67a30"
-          : entry.rank === 2
-            ? "#878787"
-            : entry.rank === 3
-              ? "#996241"
-              : "#786044";
-      block(26, 3, 20, color, 0, -18, 0, scene);
-      block(27, 0.5, 21, "#ebd4a0", 0, -16.3, 0, scene);
-      block(26, 5, 20, "#28231e", 0, -22, 0, scene);
+    if (variant === "tester") {
+      const base = block(25, 2, 19, "#6f6b65", 0, -17, 0, scene);
+      const map = new T.TextureLoader().load(
+        `${import.meta.env.BASE_URL}textures/minecraft/polished_deepslate.png`,
+      );
+      map.magFilter = T.NearestFilter;
+      map.minFilter = T.NearestFilter;
+      map.colorSpace = T.SRGBColorSpace;
+      resources.add(map);
+      (base.material as T.MeshStandardMaterial).map = map;
+      block(25, 0.2, 19, "#76613e", 0, -18, 0, scene);
     }
     const thrown = item.clone(true);
     scene.add(thrown);
@@ -231,8 +252,12 @@ export function createCharacters(
       }),
     );
     shadow.rotation.x = -Math.PI / 2;
-    shadow.position.y = -16.01;
+    shadow.position.y = -15.98;
     scene.add(shadow);
+    if (podium) {
+      scene.position.copy(podium.position(entry.rank));
+      podium.scene.add(scene);
+    }
     const particles = Array.from({ length: 12 }, (_, i) => {
       const mesh = new T.Mesh(
         new T.BoxGeometry(0.8, 0.8, 0.8),
@@ -245,21 +270,36 @@ export function createCharacters(
       scene.add(mesh);
       return mesh;
     });
-    const actor = {
+    const materialSet = new Set<T.MeshStandardMaterial>();
+    skin.traverse((object) => {
+      const material = (object as T.Mesh).material;
+      for (const m of Array.isArray(material)
+        ? material
+        : material
+          ? [material]
+          : [])
+        if (m instanceof T.MeshStandardMaterial) materialSet.add(m);
+    });
+    const actor: Actor = {
       entry,
       slot,
       scene,
       camera,
       skin,
       rig,
+      chest,
       item,
       thrown,
       hand: new T.Vector3(),
+      release: new T.Vector3(),
+      wasTossing: false,
+      prop,
+      materials: [...materialSet],
       particles,
       resources,
       hitAt: -100,
       ready: false,
-      phase: characterSeed(entry.uuid) % 50,
+      phase: (characterSeed(entry.uuid) % 5) * 0.17,
     };
     void skinImage(entry.uuid)
       .then((image) => {
@@ -294,6 +334,13 @@ export function createCharacters(
     rects = new Map(
       [...actors].map(([key, a]) => [key, a.slot.getBoundingClientRect()]),
     );
+    if (podium) {
+      podiumRect = root
+        .querySelector<HTMLElement>(".podium-characters")
+        ?.getBoundingClientRect();
+      if (podiumRect)
+        podium.resize(podiumRect.width / Math.max(100, podiumRect.height - 66));
+    }
     dirty = false;
   };
   const draw = (now: number) => {
@@ -311,8 +358,9 @@ export function createCharacters(
       frame = requestAnimationFrame(draw);
       return;
     }
-    const delta = Math.min(paced || (now - last) / 1000 || 0.016, 0.05);
-    last = now;
+    // Keep FramePacer's initial zero: the first RAF timestamp can precede
+    // performance.now() from wake(), so a wall-clock fallback can be negative.
+    const delta = Math.max(0, Math.min(paced, 0.05));
     elapsed += delta;
     renderer.setScissorTest(false);
     renderer.info.reset();
@@ -330,68 +378,51 @@ export function createCharacters(
       )
         continue;
       const t = elapsed + a.phase,
-        energy = effects === "full" ? 1 : 0.22,
+        energy = reduced ? 0.55 : effects === "full" ? 1 : 0.65,
+        selected = a.entry.cycle
+          ? podiumEmote(a.entry.rank || 1, t)
+          : a.entry.emote || emoteFor(a.entry.uuid),
         p = characterPose(
           t,
-          a.entry.cycle
-            ? emoteFor(
-                a.entry.uuid,
-                Math.floor(elapsed / 12) + (a.entry.rank || 0),
-              )
-            : a.entry.emote || emoteFor(a.entry.uuid, Math.floor(elapsed / 12)),
+          selected === "item" && a.prop === "none" ? "wave" : selected,
           energy,
         ),
         blend = blendFactor(delta),
-        hit = Math.max(0, 1 - (elapsed - a.hitAt) / 0.42);
+        hit = Math.max(0, 1 - (elapsed - a.hitAt) / 0.26);
       a.rig.position.x += (p.x - a.rig.position.x) * blend;
-      a.rig.position.y += (p.y - a.rig.position.y) * blend;
-      a.rig.rotation.set(0, p.turn + 0.12, p.lean - hit * 0.12);
-      a.skin.head.rotation.y += (p.head - a.skin.head.rotation.y) * blend;
-      const parts = [
-          a.skin.rightArm,
-          a.skin.leftArm,
-          a.skin.rightLeg,
-          a.skin.leftLeg,
-        ],
-        targets = [p.arms[0], p.arms[1], p.legs[0], p.legs[1]];
-      parts.forEach((part, i) => {
-        part.rotation.x += (targets[i] - part.rotation.x) * blend;
-      });
-      a.skin.rightArm.rotation.z +=
-        (p.arms[2] - a.skin.rightArm.rotation.z) * blend;
-      a.skin.leftArm.rotation.z +=
-        (p.arms[3] - a.skin.leftArm.rotation.z) * blend;
-      a.item.position.y = -8 + p.item * 10;
-      a.item.rotation.z = -0.35 + p.item * Math.PI * 2;
-      a.item.visible = variant !== "row" || a.entry.emote === "item";
-      const tossing = p.item > 0.03 && effects === "full";
+      const grounded = Math.min(
+        12 * (1 - Math.cos(p.legs[0])),
+        12 * (1 - Math.cos(p.legs[1])),
+      );
+      a.rig.position.y += (p.y - grounded - a.rig.position.y) * blend;
+      rotate(a.rig, 0, p.turn + 0.06, p.lean - hit * 0.085, blend);
+      rotate(a.chest, ...p.chest, blend);
+      rotate(a.skin.head, p.headPitch, p.head, 0, blend);
+      rotate(a.skin.rightArm, p.arms[0], p.armYaw[0], p.arms[2], blend);
+      rotate(a.skin.leftArm, p.arms[1], p.armYaw[1], p.arms[3], blend);
+      rotate(a.skin.rightLeg, p.legs[0], 0, p.legRoll[0], blend);
+      rotate(a.skin.leftLeg, p.legs[1], 0, p.legRoll[1], blend);
+      a.item.visible =
+        a.prop !== "none" && (variant !== "row" || selected === "item");
+      const tossing = p.item > 0 && a.prop === "pearl";
       a.thrown.visible = tossing;
       if (tossing) {
         a.rig.updateMatrixWorld(true);
         a.hand.set(-0.5, -8, 3);
         a.skin.rightArm.localToWorld(a.hand);
-        a.thrown.position.copy(a.hand);
-        a.thrown.position.y += p.item * 20;
-        a.thrown.position.x += Math.sin(t * 0.8) * p.item * 5;
-        a.thrown.rotation.set(
-          p.item * 2,
-          p.item * Math.PI * 2,
-          0.3 + p.item * 3,
-        );
+        a.scene.worldToLocal(a.hand);
+        if (!a.wasTossing) a.release.copy(a.hand);
+        a.thrown.position.lerpVectors(a.release, a.hand, p.item * p.item);
+        a.thrown.position.y += 4 * p.item * (1 - p.item) * 13 * energy;
+        a.thrown.rotation.set(0, p.item * Math.PI * 2, 0.1);
         a.item.visible = false;
       }
-      a.skin.traverse((o) => {
-        const mesh = o as T.Mesh;
-        const materials = mesh.material
-          ? Array.isArray(mesh.material)
-            ? mesh.material
-            : [mesh.material]
-          : [];
-        materials.forEach((m) => {
-          if (m instanceof T.MeshStandardMaterial) {
-            m.emissive.setRGB(hit * 0.75, hit * 0.045, hit * 0.025);
-          }
-        });
+      a.wasTossing = tossing;
+      a.slot.dataset.emote = selected;
+      a.slot.dataset.heldItem = a.prop;
+      a.materials.forEach((m) => {
+        m.color.setRGB(1, 1 - hit * 0.72, 1 - hit * 0.72);
+        m.emissive.setRGB(hit * 0.15, 0, 0);
       });
       a.particles.forEach((mesh, i) => {
         mesh.visible = hit > 0;
@@ -405,23 +436,42 @@ export function createCharacters(
         (mesh.material as T.MeshBasicMaterial).opacity = hit;
         mesh.rotation.set(age * 4, age * 3, 0);
       });
-      a.camera.aspect = rect.width / rect.height;
-      a.camera.updateProjectionMatrix();
-      renderer.setViewport(
-        rect.left - base.left,
-        height - (rect.bottom - base.top),
-        rect.width,
-        rect.height,
-      );
-      renderer.setScissor(
-        rect.left - base.left,
-        height - (rect.bottom - base.top),
-        rect.width,
-        rect.height,
-      );
-      renderer.render(a.scene, a.camera);
+      if (!podium) {
+        a.camera.aspect = rect.width / rect.height;
+        a.camera.updateProjectionMatrix();
+        renderer.setViewport(
+          rect.left - base.left,
+          height - (rect.bottom - base.top),
+          rect.width,
+          rect.height,
+        );
+        renderer.setScissor(
+          rect.left - base.left,
+          height - (rect.bottom - base.top),
+          rect.width,
+          rect.height,
+        );
+        renderer.render(a.scene, a.camera);
+      }
       a.slot.dataset.characterReady = "true";
       count++;
+    }
+    if (podium && count) {
+      const area = podiumRect!;
+      const stageHeight = Math.max(100, area.height - 66);
+      renderer.setViewport(
+        area.left - base.left,
+        height - (area.top - base.top) - stageHeight,
+        area.width,
+        stageHeight,
+      );
+      renderer.setScissor(
+        area.left - base.left,
+        height - (area.top - base.top) - stageHeight,
+        area.width,
+        stageHeight,
+      );
+      renderer.render(podium.scene, podium.camera);
     }
     canvas.dataset.running = String(count > 0);
     canvas.dataset.views = String(count);
@@ -440,7 +490,6 @@ export function createCharacters(
     dirty = true;
     if (!frame && visible && !document.hidden) {
       pacer.reset();
-      last = performance.now();
       frame = requestAnimationFrame(draw);
     }
   }
@@ -498,6 +547,7 @@ export function createCharacters(
     removeEventListener("resize", wake);
     actors.forEach(disposeActor);
     actors.clear();
+    podium?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
     canvas.remove();
@@ -522,6 +572,11 @@ export function createCharacters(
           previous.entry.uuid === entry.uuid &&
           previous.entry.item === entry.item
         ) {
+          if (
+            (previous.entry.active === false && entry.active !== false) ||
+            previous.entry.emote !== entry.emote
+          )
+            previous.phase = -elapsed;
           previous.entry = entry;
           previous.slot = slot;
         } else {

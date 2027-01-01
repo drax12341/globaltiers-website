@@ -10,15 +10,15 @@ GitHub Pages publishes the generated `main/docs` directory. The golden redesign 
 
 ## Golden Arena update
 
-See [ARENA_REPORT.md](ARENA_REPORT.md) for the January 1 redesign, video observations, implemented character interactions, genuine tester roster, verification and remaining limits. [ARENA_DESIGN.md](ARENA_DESIGN.md) is the current design contract.
+See [CHARACTER_REFINEMENT.md](CHARACTER_REFINEMENT.md) for the current authored emotes, shared Minecraft-textured podium, automatic playback and compact hover notes. [ARENA_REPORT.md](ARENA_REPORT.md) records the preceding redesign and genuine tester roster.
 
-![GlobalTiers Golden Arena](verification/arena/desktop-live.png)
+![GlobalTiers Golden Arena](verification/arena/refined-stage.png)
 
-- Interactive current-leader podium with six original emotes, held/thrown props, click impacts and restrained pointer depth.
+- Connected current-leader podium with six authored emotes, Minecraft item actions, click impacts and restrained pointer depth. No custom mace model.
 - A single shared animated portrait follows the hovered/focused ranking row; cached imagery remains the static/failure state.
 - Real tester cards show assigned modes, region, completed-ticket totals and available/occupied/away states. No return schedule or online presence is invented.
 - Profiles emphasize the strongest current placement, retain peaks and provenance, and add Copy name and NameMC actions.
-- Opt-in interface sounds, bounded rendering, offscreen suspension, reduced-motion and Performance fallbacks.
+- Automatic character playback, opt-in interface sounds, bounded rendering and offscreen suspension. Performance pauses all effects; device motion preferences soften the automatic clips.
 
 ## Product
 

@@ -1515,7 +1515,4 @@ html[data-effects="off"]
     transition: none !important;
     transform: none !important;
   }
-  :root:not([data-character-playback="play"]) .character-canvas {
-    display: none;
-  }
 }

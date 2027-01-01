@@ -275,7 +275,11 @@ test("reduced motion and visual preferences persist", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await feed(page);
   await page.goto("./");
-  await expect(page.locator("html")).toHaveAttribute("data-effects", "calm");
+  await expect(page.locator("html")).toHaveAttribute("data-effects", "full");
+  await expect(page.locator(".arena-podium>canvas")).toHaveAttribute(
+    "data-fps",
+    "30",
+  );
   await page
     .getByRole("button", { name: "Visual settings", exact: true })
     .first()

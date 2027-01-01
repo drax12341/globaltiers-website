@@ -1,0 +1,285 @@
+/* One grounded winner's stage; the leaderboard stays the primary tool. */
+.golden-arena {
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 40px;
+  min-height: 490px;
+  padding-bottom: 38px;
+}
+.arena-copy h1 {
+  font-size: clamp(38px, 4.2vw, 59px);
+  letter-spacing: -2.3px;
+}
+.arena-horizon {
+  background: radial-gradient(ellipse at 75% 65%, #b58b3c23, transparent 50%);
+}
+.arena-sun {
+  border: 0;
+  box-shadow: none;
+  background: radial-gradient(ellipse, #f1d78d0b, transparent 70%);
+  top: -80px;
+}
+.podium-caption {
+  margin: 0;
+  padding: 8px 0;
+  color: #d4c7a8;
+  border-color: #c3a5642b;
+}
+.sound-switch {
+  margin-left: auto;
+}
+.arena-podium {
+  padding: 8px 0 0;
+  margin: 0;
+}
+.podium-characters {
+  min-height: 380px;
+  display: block;
+}
+.arena-contender {
+  justify-content: flex-end;
+  width: 20%;
+  flex-shrink: 0;
+  position: absolute;
+  bottom: 0;
+  left: 40%;
+  height: 100%;
+}
+.arena-contender.contender-2 {
+  left: 20%;
+}
+.arena-contender.contender-3 {
+  left: 60%;
+}
+.podium-character,
+.contender-1 .podium-character {
+  order: 1;
+  height: 314px;
+  min-height: 314px;
+}
+.contender-label {
+  order: 2;
+  min-height: 66px;
+  margin: 0;
+  padding: 10px 4px 4px;
+  width: 100%;
+  border-top: 1px solid #a48f6033;
+}
+.contender-1 .contender-label {
+  border-color: #d4b56880;
+}
+.contender-label strong {
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+.contender-label small {
+  font-size: 10px;
+  color: #c7b594;
+}
+.contender-label > span {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+.contender-label:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.podium-hint {
+  margin-top: 14px;
+  color: #b9ac91;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.podium-static {
+  width: 100%;
+  height: 44px;
+  background:
+    linear-gradient(#15141122, #15141122),
+    url("/textures/minecraft/polished_deepslate.png");
+  background-size: 32px 32px;
+  border: 0;
+  border-top: 4px solid #d5bb78;
+  box-shadow: none;
+  color: #edce8f;
+  font: 700 22px monospace;
+  image-rendering: pixelated;
+}
+.contender-1 .podium-static {
+  height: 80px;
+}
+.contender-2 .podium-static {
+  height: 56px;
+  background-image:
+    linear-gradient(#15141122, #15141122),
+    url("/textures/minecraft/polished_deepslate.png");
+  border-top-color: #bdc8cf;
+  color: #bdc8cf;
+}
+.contender-3 .podium-static {
+  height: 38px;
+  background-image:
+    linear-gradient(#15141122, #15141122),
+    url("/textures/minecraft/polished_deepslate.png");
+  border-top-color: #c28d69;
+  color: #c28d69;
+}
+.podium-character > img {
+  height: 200px;
+  width: 110px;
+  margin-bottom: 58px;
+  image-rendering: pixelated;
+}
+.contender-1 .podium-character > img {
+  height: 200px;
+  width: 110px;
+  margin-bottom: 108px;
+}
+.contender-3 .podium-character > img {
+  margin-bottom: 38px;
+}
+.arena-bottom {
+  margin-top: 12px;
+  padding-block: 12px;
+}
+.ranking-portrait > img {
+  transition: opacity 110ms ease-out;
+}
+.player-row[data-emoting="true"]
+  .ranking-portrait[data-character-ready="true"]
+  > img {
+  visibility: visible;
+  opacity: 0;
+}
+.ranking-rows > .character-canvas {
+  opacity: 1;
+}
+.ranking-rows > .character-canvas[data-views="0"] {
+  opacity: 0;
+}
+/* Small data notes, without a second dashboard in the hover layer. */
+.tier-details[popover] {
+  width: 214px;
+  padding: 10px 11px;
+  border: 1px solid #b49a6959;
+  border-radius: 5px;
+  background: #30291f;
+  box-shadow:
+    0 6px 18px #0005,
+    inset 0 1px #e6d3ac0a;
+  font-size: 11px;
+  line-height: 1.35;
+  animation: none;
+}
+.tier-details header {
+  gap: 8px;
+  padding: 0 0 7px;
+  border-color: #a48d5b2b;
+}
+.tier-details-icon {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: none;
+  clip-path: none;
+}
+.tier-details-icon .mode-icon {
+  width: 26px;
+  height: 26px;
+}
+.tier-details header strong {
+  font-size: 17px;
+  line-height: 1.1;
+}
+.tier-details header small {
+  font-size: 10px;
+  margin-top: 3px;
+  color: #ccbea4;
+}
+.tier-details .tier-details-player {
+  font-size: 11px;
+  font-weight: 700;
+  color: #eee3ce;
+  margin: 8px 0 6px;
+  overflow-wrap: anywhere;
+}
+.tier-details dl {
+  gap: 5px;
+  margin: 6px 0;
+}
+.tier-details dt {
+  font-size: 10px;
+  color: #c6b99f;
+}
+.tier-details dd,
+.tier-details dd.detail-unknown {
+  font-size: 10px;
+  font-weight: 500;
+}
+.tier-details footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: 8px;
+  padding-top: 7px;
+  font-size: 8px;
+  border-color: #a48d5b2b;
+  color: #ccbea4;
+}
+.tier-details footer b {
+  color: #edd191;
+  font-size: 10px;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .golden-arena {
+    gap: 20px;
+  }
+  .podium-characters {
+    min-height: 346px;
+  }
+  .podium-character,
+  .contender-1 .podium-character {
+    height: 280px;
+    min-height: 280px;
+  }
+  .contender-label strong {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 760px) {
+  .golden-arena {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .arena-podium {
+    margin-top: 12px;
+  }
+  .podium-characters {
+    min-height: 330px;
+  }
+  .podium-character,
+  .contender-1 .podium-character {
+    height: 264px;
+    min-height: 264px;
+  }
+  .contender-label strong {
+    font-size: 11px;
+  }
+  .podium-hint {
+    font-size: 9px;
+  }
+  .podium-character > img,
+  .contender-1 .podium-character > img {
+    height: 152px;
+    width: 82px;
+  }
+  .arena-copy h1 {
+    font-size: 44px;
+  }
+  .arena-bottom {
+    margin-top: 0;
+  }
+}

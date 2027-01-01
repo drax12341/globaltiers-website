@@ -1,5 +1,7 @@
 # GlobalTiers — Golden Arena release
 
+The current character/stage implementation and playback contract are documented in [CHARACTER_REFINEMENT.md](CHARACTER_REFINEMENT.md). The sections below record the preceding releases, including their superseded props and separate Play/Pause controls.
+
 The January 1 redesign adds a game-lobby opening while preserving the compact competitive leaderboard and the existing GitHub Pages host. The public ranking service remains authoritative; no tiers, points, player records, queue memberships or Discord command permissions were rewritten.
 
 ## Reference and visual implementation

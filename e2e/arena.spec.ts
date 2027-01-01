@@ -94,13 +94,17 @@ test("arena: rapid ranking hover transfers only one animated portrait and preser
   await expect(canvas).toHaveAttribute("data-running", "false");
   await expect(page.locator("canvas")).toHaveCount(2);
 });
-test("arena: live reduced motion suspends and restores one renderer per group", async ({
+test("arena: device motion softens automatic clips while Performance pauses renderers", async ({
   page,
 }) => {
   await setup(page);
   await expect(page.locator(".arena-podium>canvas")).toHaveCount(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator("canvas")).toHaveCount(2);
+  await expect(page.locator(".arena-podium>canvas")).toHaveAttribute(
+    "data-fps",
+    "30",
+  );
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(page.locator("canvas")).toHaveCount(2);
   await page.getByRole("button", { name: "Performance", exact: true }).click();
@@ -327,18 +331,15 @@ test("arena: interface audio starts only after opt-in and mute persists", async 
   ).toBe(0);
 });
 
-test("arena: reduced-motion visitors can explicitly play and pause the complete character experience", async ({
+test("arena: characters start automatically and Performance controls the complete character experience", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await setup(page);
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(page.locator(".podium-hint")).toContainText(
-    "Your device requests reduced motion",
-  );
-  await page
-    .getByRole("button", { name: "Play animations", exact: true })
-    .click();
+  await expect(page.locator("canvas")).toHaveCount(2);
+  await expect(
+    page.getByRole("button", { name: "Play animations", exact: true }),
+  ).toHaveCount(0);
   const podium = page.locator(".arena-podium>canvas");
   await expect(podium).toHaveAttribute("data-views", "3");
   await expect(podium).toBeVisible();
@@ -388,28 +389,20 @@ test("arena: reduced-motion visitors can explicitly play and pause the complete 
     "3",
   );
   await page.getByRole("button", { name: "Close dialog", exact: true }).click();
-  await page
-    .getByRole("button", { name: "Pause animations", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Performance", exact: true }).click();
   await expect(page.locator("canvas")).toHaveCount(0);
   await page.reload();
   await expect(page.locator(".podium-hint")).toContainText(
-    "Character animations paused",
+    "Performance mode is on",
   );
   await expect(page.locator("canvas")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "Play animations", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Performance", exact: true }).click();
   await expect(podium).toHaveAttribute("data-views", "3");
   await page.reload();
   await expect(podium).toHaveAttribute("data-views", "3");
-  await page
-    .getByRole("banner")
-    .getByRole("button", { name: "Visual settings", exact: true })
-    .click();
-  await page.getByRole("button", { name: /Use device setting/ }).click();
-  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Pause animations", exact: true }),
+  ).toHaveCount(0);
 });
 
 test("arena: saved Performance mode offers one-action recovery without orphan renderers", async ({
@@ -426,19 +419,17 @@ test("arena: saved Performance mode offers one-action recovery without orphan re
   await expect(page.locator(".podium-hint")).toContainText(
     "Performance mode is on",
   );
-  await page
-    .getByRole("button", { name: "Play animations", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Performance", exact: true }).click();
   await expect(page.locator(".arena-podium>canvas")).toHaveAttribute(
     "data-views",
     "3",
   );
   for (let i = 0; i < 4; i++) {
     await page
-      .getByRole("button", { name: "Pause animations", exact: true })
+      .getByRole("button", { name: "Performance", exact: true })
       .click();
     await page
-      .getByRole("button", { name: "Play animations", exact: true })
+      .getByRole("button", { name: "Performance", exact: true })
       .click();
   }
   await expect(page.locator("canvas")).toHaveCount(2);
@@ -499,4 +490,28 @@ test("arena: choosing Ultra explicitly enables characters and Retry recovers a t
     "data-views",
     "1",
   );
+});
+
+test("arena: compact tier notes replace each other immediately and mace players use no custom prop", async ({
+  page,
+}) => {
+  await setup(page);
+  const tiers = page.locator(".player-row").first().locator(".mode-placement");
+  for (let i = 0; i < 8; i++) {
+    await tiers.nth(i).hover();
+    await expect(page.getByRole("tooltip")).toHaveCount(1);
+    const box = await page.getByRole("tooltip").boundingBox();
+    expect(box!.width).toBeLessThanOrEqual(220);
+    expect(box!.height).toBeLessThan(230);
+  }
+  await page.getByRole("tab", { name: "Mace", exact: true }).click();
+  await page.locator(".arena-podium").scrollIntoViewIfNeeded();
+  await expect(page.locator(".arena-podium>canvas")).toHaveAttribute(
+    "data-views",
+    "2",
+  );
+  await expect(page.locator(".arena-podium [data-held-item=none]")).toHaveCount(
+    2,
+  );
+  await expect(page.locator(".arena-contender")).toHaveCount(2);
 });
