@@ -14,3 +14,9 @@ https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/as
 User-supplied reference pages:
 https://minecraft.fandom.com/wiki/List_of_block_textures
 https://minecraft.fandom.com/wiki/Item
+
+Third-person item display transforms (Minecraft Java Edition 1.21.11):
+https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/models/item/handheld.json
+https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/models/item/generated.json
+Hand-layer attachment reference (community source mirror; not a version-pinned 1.21.11 renderer):
+https://github.com/mahtomedi/minecraft/blob/main/src/main/java/net/minecraft/client/renderer/entity/layers/ItemInHandLayer.java

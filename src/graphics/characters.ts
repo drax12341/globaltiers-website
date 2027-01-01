@@ -12,6 +12,7 @@ import type { CharacterEntry } from "../CharacterLayer";
 import type { Effects } from "../Scene";
 import { FramePacer } from "./framePacer";
 import { createPodiumStage } from "./podium";
+import { applyMinecraftGrip, itemGeometry, ITEM_ARM_PITCH } from "./itemGrip";
 
 export type CharacterController = {
   setEntries: (entries: CharacterEntry[]) => void;
@@ -29,6 +30,10 @@ type Actor = {
   thrown: T.Group;
   hand: T.Vector3;
   release: T.Vector3;
+  releaseRotation: T.Quaternion;
+  holdRotation: T.Quaternion;
+  sceneRotation: T.Quaternion;
+  spinRotation: T.Quaternion;
   wasTossing: boolean;
   prop: "pearl" | "sword" | "none";
   materials: T.MeshStandardMaterial[];
@@ -106,7 +111,8 @@ export function createCharacters(
   const pacer = new FramePacer(effects === "full" && !reduced ? 60 : 30);
   const podium = variant === "podium" ? createPodiumStage() : null;
   const targetEuler = new T.Euler(0, 0, 0, "YXZ"),
-    targetRotation = new T.Quaternion();
+    targetRotation = new T.Quaternion(),
+    spinAxis = new T.Vector3(0, 1, 0);
   const rotate = (
     part: T.Object3D,
     x: number,
@@ -176,8 +182,6 @@ export function createCharacters(
     const resources = new Set<{ dispose: () => void }>(),
       item = new T.Group();
     skin.rightArm.add(item);
-    item.position.set(-0.5, -8, 3);
-    item.rotation.set(0.2, 0, -0.35);
     const block = (
       w: number,
       h: number,
@@ -202,27 +206,19 @@ export function createCharacters(
         : entry.item === "sword"
           ? "sword"
           : "pearl";
+    let held: T.Mesh<T.BufferGeometry, T.MeshBasicMaterial> | null = null;
     if (prop !== "none") {
-      const map = new T.TextureLoader().load(
-        `${import.meta.env.BASE_URL}textures/minecraft/${prop === "sword" ? "diamond_sword" : "ender_pearl"}.png`,
-      );
-      map.magFilter = T.NearestFilter;
-      map.minFilter = T.NearestFilter;
-      map.colorSpace = T.SRGBColorSpace;
-      resources.add(map);
-      const held = new T.Mesh(
-        new T.PlaneGeometry(
-          prop === "sword" ? 10 : 5,
-          prop === "sword" ? 10 : 5,
-        ),
+      applyMinecraftGrip(item, prop);
+      held = new T.Mesh(
+        new T.BufferGeometry(),
         new T.MeshBasicMaterial({
-          map,
           transparent: true,
           alphaTest: 0.5,
           side: T.DoubleSide,
+          vertexColors: true,
         }),
       );
-      held.rotation.z = prop === "sword" ? -0.6 : 0;
+      resources.add(held.geometry);
       item.add(held);
     }
     if (variant === "tester") {
@@ -292,6 +288,10 @@ export function createCharacters(
       thrown,
       hand: new T.Vector3(),
       release: new T.Vector3(),
+      releaseRotation: new T.Quaternion(),
+      holdRotation: new T.Quaternion(),
+      sceneRotation: new T.Quaternion(),
+      spinRotation: new T.Quaternion(),
       wasTossing: false,
       prop,
       materials: [...materialSet],
@@ -301,6 +301,38 @@ export function createCharacters(
       ready: false,
       phase: (characterSeed(entry.uuid) % 5) * 0.17,
     };
+    if (held && prop !== "none") {
+      const mesh = held;
+      const map = new T.TextureLoader().load(
+        `${import.meta.env.BASE_URL}textures/minecraft/${prop === "sword" ? "diamond_sword" : "ender_pearl"}.png`,
+        (texture) => {
+          if (disposed || actors.get(entry.id) !== actor) return;
+          const image = texture.image as HTMLImageElement,
+            surface = document.createElement("canvas");
+          surface.width = image.width;
+          surface.height = image.height;
+          const ctx = surface.getContext("2d");
+          if (!ctx) return;
+          ctx.drawImage(image, 0, 0);
+          const geometry = itemGeometry(
+            ctx.getImageData(0, 0, surface.width, surface.height).data,
+            surface.width,
+            surface.height,
+          );
+          resources.add(geometry);
+          mesh.geometry = geometry;
+          thrown.traverse((object) => {
+            if (object instanceof T.Mesh) object.geometry = geometry;
+          });
+          wake();
+        },
+      );
+      map.magFilter = T.NearestFilter;
+      map.minFilter = T.NearestFilter;
+      map.colorSpace = T.SRGBColorSpace;
+      resources.add(map);
+      mesh.material.map = map;
+    }
     void skinImage(entry.uuid)
       .then((image) => {
         if (disposed || actors.get(entry.id) !== actor) return;
@@ -313,6 +345,8 @@ export function createCharacters(
         resources.add(texture);
         skin.map = texture;
         skin.modelType = inferModelType(surface);
+        if (prop !== "none")
+          applyMinecraftGrip(item, prop, skin.modelType === "slim");
         skin.visible = true;
         actor.ready = true;
         wake();
@@ -398,7 +432,11 @@ export function createCharacters(
       rotate(a.rig, 0, p.turn + 0.06, p.lean - hit * 0.085, blend);
       rotate(a.chest, ...p.chest, blend);
       rotate(a.skin.head, p.headPitch, p.head, 0, blend);
-      rotate(a.skin.rightArm, p.arms[0], p.armYaw[0], p.arms[2], blend);
+      const heldPitch =
+        a.prop !== "none" && selected !== "item"
+          ? p.arms[0] * 0.5 + ITEM_ARM_PITCH
+          : p.arms[0];
+      rotate(a.skin.rightArm, heldPitch, p.armYaw[0], p.arms[2], blend);
       rotate(a.skin.leftArm, p.arms[1], p.armYaw[1], p.arms[3], blend);
       rotate(a.skin.rightLeg, p.legs[0], 0, p.legRoll[0], blend);
       rotate(a.skin.leftLeg, p.legs[1], 0, p.legRoll[1], blend);
@@ -408,13 +446,22 @@ export function createCharacters(
       a.thrown.visible = tossing;
       if (tossing) {
         a.rig.updateMatrixWorld(true);
-        a.hand.set(-0.5, -8, 3);
-        a.skin.rightArm.localToWorld(a.hand);
+        a.item.getWorldPosition(a.hand);
         a.scene.worldToLocal(a.hand);
-        if (!a.wasTossing) a.release.copy(a.hand);
+        a.item.getWorldQuaternion(a.holdRotation);
+        a.scene.getWorldQuaternion(a.sceneRotation).invert();
+        a.holdRotation.premultiply(a.sceneRotation);
+        if (!a.wasTossing) {
+          a.release.copy(a.hand);
+          a.releaseRotation.copy(a.holdRotation);
+        }
         a.thrown.position.lerpVectors(a.release, a.hand, p.item * p.item);
         a.thrown.position.y += 4 * p.item * (1 - p.item) * 13 * energy;
-        a.thrown.rotation.set(0, p.item * Math.PI * 2, 0.1);
+        a.thrown.quaternion
+          .copy(a.releaseRotation)
+          .slerp(a.holdRotation, p.item * p.item);
+        a.spinRotation.setFromAxisAngle(spinAxis, p.item * Math.PI * 2);
+        a.thrown.quaternion.multiply(a.spinRotation);
         a.item.visible = false;
       }
       a.wasTossing = tossing;

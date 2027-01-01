@@ -1,5 +1,13 @@
 # Character and podium refinement — January 1
 
+## Held-item correction
+
+Sword and pearl grips now use their separate Minecraft Java 1.21.11 item-display transforms, adapted to the skin rig's coordinates. The sword handle sits inside the fist; slim skins receive the narrower hand offset. Held poses use the standard bent item arm. Items have one-pixel extruded silhouettes, so their edges remain visible at natural side angles. Pearl release and catch preserve the hand's world orientation. No mace prop was added.
+
+Grip regression checks cover the handle/fist relationship, slim-arm offset, item orientation and exposed pixel edges. All 35 unit tests and 13 Chromium arena tests passed; the affected leaders/profile checks also passed in Firefox and WebKit (four cases). A live-data local inspection recorded no browser errors, failed requests or overflow across five widths. These are browser checks, not a claim of exhaustive parity with Minecraft's renderer.
+
+![Sword grip from front and side, including a slim arm](verification/arena/item-grip.png)
+
 This update supersedes the earlier character playback controls and procedural motion described in ARENA_REPORT.md. Rankings, real player data, tester availability and the GitHub Pages host are unchanged.
 
 ## Reference observations
