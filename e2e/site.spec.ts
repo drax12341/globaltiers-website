@@ -571,20 +571,19 @@ for (const viewport of [
   { width: 320, height: 780 },
 ]) {
   test(
-    "rankings are the landing content at " + viewport.width + "px",
+    "arena links directly to usable rankings at " + viewport.width + "px",
     async ({ page }) => {
       await page.setViewportSize(viewport);
       await feed(page, true);
       await page.goto("./");
       const first = page.locator(".player-row").first();
       await expect(first).toBeVisible();
+      await page.getByRole("link", { name: "Explore rankings" }).click();
       const box = await first.boundingBox();
       expect(box!.y).toBeGreaterThan(0);
       expect(box!.y + box!.height).toBeLessThan(viewport.height);
-      expect(await page.evaluate(() => scrollY)).toBe(0);
-      expect(await page.locator("main > :first-child").getAttribute("id")).toBe(
-        "rankings",
-      );
+      expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+      await expect(page.locator("#rankings")).toBeAttached();
     },
   );
 }

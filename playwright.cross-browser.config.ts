@@ -3,6 +3,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./e2e",
   testMatch: [
+    "arena.spec.ts",
     "cross-browser.spec.ts",
     "continuation.spec.ts",
     "golden-tierlist.spec.ts",

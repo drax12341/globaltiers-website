@@ -15,6 +15,7 @@ export function RankingPortrait({
     <span
       className={`ranking-portrait ${failed ? "portrait-fallback" : ""}`}
       aria-hidden="true"
+      data-character-slot={player.uuid}
     >
       {failed ? (
         <Avatar player={player} size={48} />

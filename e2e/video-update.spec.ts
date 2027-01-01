@@ -125,7 +125,7 @@ test("video: live tester directory filters actual open queues by mode, region an
     .getByRole("button", { name: "Testers", exact: true })
     .click();
   const dialog = page.getByRole("dialog", { name: "GlobalTiers community" });
-  await expect(dialog.locator(".tester-card")).toHaveCount(2);
+  await expect(dialog.locator(".tester-dossier")).toHaveCount(2);
   await expect(
     dialog.getByText("VerifiedTester", { exact: true }),
   ).toBeVisible();
@@ -134,12 +134,12 @@ test("video: live tester directory filters actual open queues by mode, region an
     .getByRole("group", { name: "Tester gamemode" })
     .getByRole("button", { name: "Sword 1", exact: true })
     .click();
-  await expect(dialog.locator(".tester-card")).toHaveCount(1);
+  await expect(dialog.locator(".tester-dossier")).toHaveCount(1);
   await dialog
     .getByRole("combobox", { name: "Tester region" })
     .selectOption("EU");
-  await expect(dialog.locator(".tester-card")).toHaveCount(0);
-  await expect(dialog.getByText("No open queues right now")).toBeVisible();
+  await expect(dialog.locator(".tester-dossier")).toHaveCount(0);
+  await expect(dialog.getByText("No testers in this view")).toBeVisible();
   await dialog
     .getByRole("combobox", { name: "Tester region" })
     .selectOption("AS");
@@ -148,7 +148,7 @@ test("video: live tester directory filters actual open queues by mode, region an
     .fill("missing");
   await expect(dialog.getByText("No matching testers")).toBeVisible();
   await dialog.getByRole("searchbox", { name: "Search testers" }).clear();
-  await expect(dialog.locator(".tester-card")).toHaveCount(1);
+  await expect(dialog.locator(".tester-dossier")).toHaveCount(1);
   const live = dialog.locator(".tester-available .live-signal");
   await expect(live).toHaveAttribute("data-live", "true");
   await expect
@@ -262,7 +262,7 @@ test("video: touch details and all new panels fit narrow phones", async ({
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   await nav.getByRole("button", { name: "Testers", exact: true }).tap();
   const dialog = page.getByRole("dialog", { name: "GlobalTiers community" });
-  await expect(dialog.locator(".tester-card")).toHaveCount(2);
+  await expect(dialog.locator(".tester-dossier")).toHaveCount(2);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);

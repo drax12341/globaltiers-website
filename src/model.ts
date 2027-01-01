@@ -42,7 +42,9 @@ export type LiveTester = {
   name: string;
   region: Region;
   modes: Gamemode[];
-  status: "available" | "occupied";
+  status: "available" | "occupied" | "away";
+  assignedModes?: Gamemode[];
+  queueModes?: Gamemode[];
   completedTests: number;
 };
 export type Player = {
@@ -61,6 +63,7 @@ export type RankEvent = {
   at: number;
 };
 export type Feed = {
+  testerDirectory?: { checkedAt: number; status: "ready" | "stale" };
   testers?: LiveTester[];
   players: Player[];
   events: RankEvent[];
@@ -225,9 +228,22 @@ export function validateFeed(value: unknown): value is Feed {
             Array.isArray(t.modes) &&
             t.modes.length > 0 &&
             t.modes.every(isGamemode) &&
-            (t.status === "available" || t.status === "occupied") &&
+            (t.status === "available" ||
+              t.status === "occupied" ||
+              t.status === "away") &&
+            (t.assignedModes === undefined ||
+              (Array.isArray(t.assignedModes) &&
+                t.assignedModes.every(isGamemode))) &&
+            (t.queueModes === undefined ||
+              (Array.isArray(t.queueModes) &&
+                t.queueModes.every(isGamemode))) &&
             isCount(t.completedTests),
         ))) &&
+    (v.testerDirectory === undefined ||
+      (isRecord(v.testerDirectory) &&
+        isTimestamp(v.testerDirectory.checkedAt) &&
+        (v.testerDirectory.status === "ready" ||
+          v.testerDirectory.status === "stale"))) &&
     Array.isArray(v.events) &&
     v.events.every(
       (e) =>

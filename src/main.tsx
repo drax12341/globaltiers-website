@@ -9,6 +9,7 @@ import "./golden-responsive.css";
 import "./radiance.css";
 import "./interaction-polish.css";
 import "./video-interactions.css";
+import "./arena.css";
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

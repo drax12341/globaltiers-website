@@ -33,7 +33,7 @@ import { ModeIcon, Mark } from "./ModeIcon";
 import type { Effects } from "./Scene";
 import { ProfilePortrait } from "./ProfilePortrait";
 import { ProfileCardButton } from "./ProfileCardButton";
-import { TierDetails } from "./TierDetails";
+import { ProfilePlacements } from "./ProfilePlacements";
 export const DISCORD = "https://discord.gg/e56tCJDME2";
 function navigateDialogTabs(event: KeyboardEvent<HTMLDivElement>) {
   const tabs = [
@@ -164,6 +164,7 @@ export function ProfileDialog({
   effects,
   loading = false,
   unavailable = false,
+  overallRank,
 }: {
   open: boolean;
   player: Player | undefined;
@@ -176,9 +177,12 @@ export function ProfileDialog({
   effects: Effects;
   loading?: boolean;
   unavailable?: boolean;
+  overallRank?: number;
 }) {
   const [tab, setTab] = useState<"tiers" | "history">("tiers");
+  const [copiedName, setCopiedName] = useState(false);
   useEffect(() => setTab("tiers"), [player?.uuid]);
+  useEffect(() => setCopiedName(false), [player?.uuid]);
   return (
     <Modal
       open={open}
@@ -204,6 +208,11 @@ export function ProfileDialog({
           <div className="profile-top">
             <ShieldCheck size={16} />
             <span>Verified player</span>
+            {overallRank && (
+              <span className="profile-overall-rank">
+                #{overallRank} overall
+              </span>
+            )}
             <span className={`region region-${player.region}`}>
               {player.region}
             </span>
@@ -251,6 +260,27 @@ export function ProfileDialog({
                   <Copy size={18} />
                 </button>
                 <ProfileCardButton key={player.uuid} player={player} />
+                <button
+                  className="button secondary profile-copy-name"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(player.name);
+                      setCopiedName(true);
+                    } catch {
+                      setCopiedName(false);
+                    }
+                  }}
+                >
+                  {copiedName ? "Name copied" : "Copy name"}
+                </button>
+                <a
+                  className="button secondary profile-namemc"
+                  href={`https://namemc.com/profile/${player.uuid}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  NameMC <ExternalLink size={12} />
+                </a>
               </div>
               <div
                 className="profile-performance"
@@ -311,33 +341,7 @@ export function ProfileDialog({
             </button>
           </div>
           {tab === "tiers" ? (
-            <div className="profile-tier-grid">
-              {MODES.slice(1).map((m) => {
-                const tier = player.tiers[m.id as Exclude<Mode, "overall">];
-                return (
-                  <div className="profile-tier-cell" key={m.id}>
-                    <ModeIcon mode={m.id} />
-                    <span>{m.name}</span>
-                    {tier ? (
-                      <>
-                        <TierDetails
-                          player={player}
-                          mode={m.id as Exclude<Mode, "overall">}
-                          className="profile-tier-trigger"
-                        >
-                          <TierBadge tier={tier.tier} help={false} />
-                        </TierDetails>
-                        <small>
-                          Peak <strong>{tier.peak}</strong>
-                        </small>
-                      </>
-                    ) : (
-                      <span className="unranked">Not tested</span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
+            <ProfilePlacements player={player} />
           ) : (
             <div className="profile-history">
               <p className="history-scope">

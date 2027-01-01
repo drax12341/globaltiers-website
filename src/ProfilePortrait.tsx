@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import { Box, ChevronUp } from "lucide-react";
 import { SkinPreview } from "./SkinPreview";
 import type { Player } from "./model";
 import type { Effects } from "./Scene";
+import { CharacterLayer } from "./CharacterLayer";
+import { emoteFor } from "./characterMotion";
+import { playSound } from "./sounds";
 
 export function ProfilePortrait({
   player,
@@ -13,15 +16,45 @@ export function ProfilePortrait({
 }) {
   const [interactive, setInteractive] = useState(false);
   const [failed, setFailed] = useState(0);
+  const [graphicsFailed, setGraphicsFailed] = useState(false);
+  useEffect(() => setGraphicsFailed(false), [effects]);
+  const [reduced, setReduced] = useState(
+    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  useEffect(() => {
+    const q = matchMedia("(prefers-reduced-motion: reduce)");
+    const changed = () => setReduced(q.matches);
+    q.addEventListener("change", changed);
+    return () => q.removeEventListener("change", changed);
+  }, []);
+  const root = useRef<HTMLDivElement>(null),
+    [cycle, setCycle] = useState(0);
+  const entries = useMemo(
+    () => [
+      {
+        id: player.uuid,
+        uuid: player.uuid,
+        emote: emoteFor(player.uuid, cycle),
+      },
+    ],
+    [player.uuid, cycle],
+  );
   useEffect(() => {
     if (effects === "off") setInteractive(false);
   }, [effects]);
   return (
-    <div className="profile-appearance" data-expanded={interactive}>
+    <div className="profile-appearance" data-expanded={interactive} ref={root}>
       {interactive ? (
         <SkinPreview player={player} effects={effects} />
       ) : (
-        <div className="profile-still">
+        <button
+          className="profile-still character-slot"
+          data-character-slot={player.uuid}
+          data-hit-character={player.uuid}
+          disabled={effects !== "full" || reduced || graphicsFailed}
+          aria-label={`Interact with ${player.name}'s Minecraft character${failed > 1 ? " — Skin image unavailable" : ""}`}
+          onClick={() => playSound("hit")}
+        >
           {failed < 2 ? (
             <img
               src={
@@ -32,13 +65,30 @@ export function ProfilePortrait({
               className={failed ? "profile-avatar-fallback" : ""}
               width={90}
               height={180}
-              alt={`${player.name} Minecraft skin`}
+              alt=""
               onError={() => setFailed((value) => value + 1)}
             />
           ) : (
             <span className="portrait-unavailable">Skin image unavailable</span>
           )}
-        </div>
+        </button>
+      )}
+      {!interactive && (
+        <CharacterLayer
+          host={root}
+          entries={entries}
+          effects={effects}
+          variant="tester"
+          onUnavailable={() => setGraphicsFailed(true)}
+        />
+      )}
+      {!interactive && effects !== "off" && !reduced && !graphicsFailed && (
+        <button
+          className="profile-emote-button button secondary"
+          onClick={() => setCycle((v) => v + 1)}
+        >
+          Change emote
+        </button>
       )}
       <button
         className="skin-view-toggle"

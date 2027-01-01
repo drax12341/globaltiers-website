@@ -1,0 +1,319 @@
+{
+  "url": "http://127.0.0.1:4173/globaltiers-website/",
+  "headless": true,
+  "capturedAt": "2027-01-01T00:58:23.080Z",
+  "data": {
+    "players": 11,
+    "testers": 4,
+    "events": 46,
+    "directory": {
+      "checkedAt": 1798764030734,
+      "status": "stale"
+    }
+  },
+  "top": {
+    "inventory": [
+      {
+        "class": "character-canvas",
+        "running": "true",
+        "views": 3,
+        "frames": 46,
+        "calls": 75,
+        "textures": 3,
+        "width": 693,
+        "height": 467
+      },
+      {
+        "class": "character-canvas",
+        "running": "false",
+        "views": 0,
+        "frames": 0,
+        "calls": 0,
+        "textures": 0,
+        "width": 300,
+        "height": 150
+      }
+    ],
+    "sample": {
+      "windowMs": 3001.2000000029802,
+      "callbackMedianMs": 6.099999999999454,
+      "callbackP95Ms": 6.199999999999818,
+      "longTasks": [],
+      "renderedFrames": [
+        180,
+        0
+      ]
+    }
+  },
+  "ranking": {
+    "inventory": [
+      {
+        "class": "character-canvas",
+        "running": "false",
+        "views": 0,
+        "frames": 252,
+        "calls": 0,
+        "textures": 3,
+        "width": 693,
+        "height": 467
+      },
+      {
+        "class": "character-canvas",
+        "running": "true",
+        "views": 1,
+        "frames": 16,
+        "calls": 20,
+        "textures": 1,
+        "width": 1326,
+        "height": 1245
+      }
+    ],
+    "sample": {
+      "windowMs": 3004,
+      "callbackMedianMs": 6.099999999998545,
+      "callbackP95Ms": 6.200000000000728,
+      "longTasks": [],
+      "renderedFrames": [
+        0,
+        180
+      ]
+    }
+  },
+  "testers": {
+    "count": 4,
+    "states": [
+      "away",
+      "away",
+      "away",
+      "away"
+    ],
+    "inventory": [
+      {
+        "class": "character-canvas",
+        "running": "false",
+        "views": 3,
+        "frames": 253,
+        "calls": 75,
+        "textures": 3,
+        "width": 693,
+        "height": 467
+      },
+      {
+        "class": "character-canvas",
+        "running": "false",
+        "views": 0,
+        "frames": 201,
+        "calls": 0,
+        "textures": 1,
+        "width": 1326,
+        "height": 1245
+      },
+      {
+        "class": "character-canvas",
+        "running": "true",
+        "views": 4,
+        "frames": 15,
+        "calls": 98,
+        "textures": 4,
+        "width": 1082,
+        "height": 326
+      }
+    ],
+    "sample": {
+      "windowMs": 3005.7000000029802,
+      "callbackMedianMs": 6.099999999998545,
+      "callbackP95Ms": 6.200000000000728,
+      "longTasks": [],
+      "renderedFrames": [
+        0,
+        0,
+        181
+      ]
+    }
+  },
+  "mobile": {
+    "inventory": [
+      {
+        "class": "character-canvas",
+        "running": "true",
+        "views": 3,
+        "frames": 49,
+        "calls": 75,
+        "textures": 3,
+        "width": 362,
+        "height": 382
+      },
+      {
+        "class": "character-canvas",
+        "running": "false",
+        "views": 0,
+        "frames": 0,
+        "calls": 0,
+        "textures": 0,
+        "width": 300,
+        "height": 150
+      }
+    ],
+    "sample": {
+      "windowMs": 3004.2999999970198,
+      "callbackMedianMs": 6.099999999999909,
+      "callbackP95Ms": 6.199999999999818,
+      "longTasks": [],
+      "renderedFrames": [
+        180,
+        0
+      ]
+    }
+  },
+  "cycles": [
+    {
+      "nodes": 1458,
+      "canvases": 2,
+      "dialogs": 0
+    },
+    {
+      "nodes": 1458,
+      "canvases": 2,
+      "dialogs": 0
+    },
+    {
+      "nodes": 1458,
+      "canvases": 2,
+      "dialogs": 0
+    },
+    {
+      "nodes": 1458,
+      "canvases": 2,
+      "dialogs": 0
+    },
+    {
+      "nodes": 1458,
+      "canvases": 2,
+      "dialogs": 0
+    },
+    {
+      "nodes": 1458,
+      "canvases": 2,
+      "dialogs": 0
+    }
+  ],
+  "offscreen": [
+    {
+      "class": "character-canvas",
+      "running": "false",
+      "views": 3,
+      "frames": 273,
+      "calls": 75,
+      "textures": 3,
+      "width": 693,
+      "height": 467
+    },
+    {
+      "class": "character-canvas",
+      "running": "false",
+      "views": 1,
+      "frames": 238,
+      "calls": 20,
+      "textures": 1,
+      "width": 1326,
+      "height": 1245
+    }
+  ],
+  "reduced": {
+    "canvases": 0,
+    "rankings": 11
+  },
+  "geometry": [
+    {
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 2560,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "assets": [
+    {
+      "name": "characters-Dyo_aPb5.js",
+      "bytes": 9024,
+      "gzip": 4154
+    },
+    {
+      "name": "gsap-BB-jB0zI.js",
+      "bytes": 69989,
+      "gzip": 27199
+    },
+    {
+      "name": "index-DOsuo_QQ.css",
+      "bytes": 117600,
+      "gzip": 24636
+    },
+    {
+      "name": "index-MWtR6axM.js",
+      "bytes": 306466,
+      "gzip": 92833
+    },
+    {
+      "name": "profileCard-D3T1Uox6.js",
+      "bytes": 2972,
+      "gzip": 1584
+    },
+    {
+      "name": "skinview3d-C2jTsHQu.js",
+      "bytes": 520291,
+      "gzip": 129008
+    }
+  ],
+  "limits": "Browser callback timing and rendered frame counters are finite headless observations, not GPU timing, physical-phone FPS, thermal or long-session certification. Audio was functionally tested but not audibly reviewed by the model.",
+  "measurementAssets": [
+    {
+      "name": "characters-LsDcc9-g.js",
+      "bytes": 9024,
+      "gzip": 4154
+    },
+    {
+      "name": "gsap-BB-jB0zI.js",
+      "bytes": 69989,
+      "gzip": 27199
+    },
+    {
+      "name": "index-Bhj6rPwi.css",
+      "bytes": 117581,
+      "gzip": 24631
+    },
+    {
+      "name": "index-DdV90pNn.js",
+      "bytes": 306466,
+      "gzip": 92832
+    },
+    {
+      "name": "profileCard-CfhgCVQT.js",
+      "bytes": 2972,
+      "gzip": 1583
+    },
+    {
+      "name": "skinview3d-C2jTsHQu.js",
+      "bytes": 520291,
+      "gzip": 129008
+    }
+  ],
+  "finalPolish": {
+    "change": "Profile header gained44px clearance for theclosebutton after the frame samples; no animationcode changed.",
+    "profileCloseOverlap": false
+  }
+}

@@ -57,7 +57,7 @@ test("review: eight-mode rows remain usable at 320px", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".player-row")).toHaveCount(20);
   await page.evaluate(() => document.fonts.ready);
-  await page.locator(".ranking-panel").scrollIntoViewIfNeeded();
+  await page.locator(".player-row").first().scrollIntoViewIfNeeded();
   await mkdir("artifacts/review", { recursive: true });
   await page.screenshot({ path: "artifacts/review/mobile-eight-modes.png" });
   const geometry = await page

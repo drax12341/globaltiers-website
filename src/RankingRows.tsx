@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState, useMemo } from "react";
 import {
   Trophy,
   Gem,
@@ -13,6 +13,9 @@ import { MODES, combatTitle, points, type Player, type Mode } from "./model";
 import { RankingPortrait } from "./RankingPortrait";
 import { TierDetails } from "./TierDetails";
 import type { RankMovement } from "./rankMovement";
+import { CharacterLayer } from "./CharacterLayer";
+import { emoteFor } from "./characterMotion";
+import type { Effects } from "./Scene";
 
 type RankedPlayer = Player & { rank: number; points: number };
 export function RankingRows({
@@ -40,6 +43,17 @@ export function RankingRows({
 }) {
   const root = useRef<HTMLDivElement>(null),
     positions = useRef(new Map<string, number>());
+  const [active, setActive] = useState<string | null>(null);
+  const entries = useMemo(
+    () =>
+      players.map((p) => ({
+        id: p.uuid,
+        uuid: p.uuid,
+        active: active === p.uuid,
+        emote: emoteFor(p.uuid),
+      })),
+    [players, active],
+  );
   useLayoutEffect(() => {
     const node = root.current;
     if (!node) return;
@@ -94,6 +108,12 @@ export function RankingRows({
   }, [players, effects]);
   return (
     <div className="ranking-rows" ref={root}>
+      <CharacterLayer
+        host={root}
+        entries={entries}
+        effects={effects as Effects}
+        variant="row"
+      />
       {players.map((p) => {
         const movement = movements.get(p.uuid);
         return (
@@ -101,6 +121,16 @@ export function RankingRows({
             className={`player-row ${p.rank <= 3 ? "podium-row podium-" + p.rank : ""}`}
             key={p.uuid}
             data-uuid={p.uuid}
+            data-emoting={active === p.uuid}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setActive(p.uuid);
+            }}
+            onPointerLeave={() => setActive(null)}
+            onFocusCapture={() => setActive(p.uuid)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node))
+                setActive(null);
+            }}
           >
             <span className="rank-number">
               {p.rank <= 3 ? <Trophy size={15} /> : null}
