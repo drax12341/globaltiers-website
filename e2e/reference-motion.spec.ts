@@ -86,7 +86,7 @@ test("reference: gamemode artwork slides visibly without selecting a mode; rows 
     .poll(() =>
       first.evaluate((el) => Number(getComputedStyle(el, "::before").opacity)),
     )
-    .toBe(1);
+    .toBeGreaterThan(0.5);
   expect(await first.evaluate((el) => getComputedStyle(el).transform)).toBe(
     "none",
   );

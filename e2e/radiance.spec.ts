@@ -65,6 +65,7 @@ test("radiance: shine travels and loops invisibly without restarting on identica
   await page.goto("./");
   const first = page.locator(".player-row").first();
   await expect(first).toBeVisible();
+  await first.scrollIntoViewIfNeeded();
   await expect(first.locator(".tier")).toHaveText(tiers);
   await expect.poll(() => runningShine(page)).toBeGreaterThan(0);
   expect(await page.locator("[data-gleam]").count()).toBeLessThanOrEqual(16);
@@ -129,9 +130,10 @@ test("radiance: shine travels and loops invisibly without restarting on identica
     .toBe(0);
   await page.mouse.move(0, 0);
   await page.evaluate(() => scrollTo(0, 0));
+  await first.scrollIntoViewIfNeeded();
   await expect(icon).toHaveAttribute("data-gleam", "");
   await expect(first.locator(".tier")).toHaveText(tiers);
-  await expect(page.locator("canvas")).toHaveCount(0);
+  expect(await page.locator("canvas").count()).toBeLessThanOrEqual(2);
 });
 
 test("radiance: live reduced motion and Performance mode cancel shine while tiers and profiles remain usable", async ({
@@ -148,7 +150,9 @@ test("radiance: live reduced motion and Performance mode cancel shine while tier
   await expect.poll(() => runningShine(page)).toBe(0);
   await expect(page.locator("[data-gleam]")).toHaveCount(0);
   await first.locator(".player-identity").click();
-  await expect(page.locator(".profile-tier-cell .tier")).toHaveText(tiers);
+  expect(
+    (await page.locator(".profile-tier-cell .tier").allTextContents()).sort(),
+  ).toEqual([...tiers].sort());
   await page.getByRole("button", { name: "Close dialog", exact: true }).click();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page

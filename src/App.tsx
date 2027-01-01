@@ -66,6 +66,8 @@ import { RankedCount } from "./RankedCount";
 import { SkyTrails } from "./SkyTrails";
 import { CommunityHub, type HubView } from "./CommunityHub";
 import { LiveSignal } from "./LiveSignal";
+import { GoldenArena } from "./GoldenArena";
+import { playSound } from "./sounds";
 function stored<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
@@ -81,6 +83,17 @@ function saveLocal(key: string, value: unknown) {
   }
 }
 export default function App() {
+  useEffect(() => {
+    const clicked = (e: MouseEvent) => {
+      if (
+        (e.target as HTMLElement).closest("[data-hit-character],.sound-switch")
+      )
+        return;
+      if ((e.target as HTMLElement).closest("button,a")) playSound("tap");
+    };
+    document.addEventListener("click", clicked);
+    return () => document.removeEventListener("click", clicked);
+  }, []);
   const { data, error, loading, refreshedAt, refresh } = useFeed();
   const [filters, setFilters] = useState<Filters>(() =>
     readFilters(location.search),
@@ -404,19 +417,36 @@ export default function App() {
         </div>
       </header>
       <main id="top">
+        {(focus || filters.watchlist) && (
+          <h1 className="sr-only">GlobalTiers rankings</h1>
+        )}
+        {!focus && !filters.watchlist && (
+          <GoldenArena
+            players={players}
+            mode={filters.mode}
+            effects={effects}
+            loading={loading && !data}
+            onPlayer={openPlayer}
+            onSearch={(query) => {
+              update({ query });
+              scrollRanks();
+              search.current?.focus();
+            }}
+          />
+        )}
         <div
           className={`content-shell ${focus ? "rank-focus" : ""}`}
           id="rankings"
         >
           <div className="section-heading">
             <div>
-              <h1>
+              <h2>
                 {filters.watchlist
                   ? "Your watchlist"
                   : filters.mode === "overall"
                     ? "Global leaderboard"
                     : mode.name + " rankings"}
-              </h1>
+              </h2>
               <p>
                 {filters.watchlist
                   ? "Keep your next rival in sight."
@@ -1030,6 +1060,13 @@ export default function App() {
         )}
       </div>
       <ProfileDialog
+        overallRank={
+          activePlayer
+            ? ranked(players, DEFAULT_FILTERS).find(
+                (p) => p.uuid === activePlayer.uuid,
+              )?.rank
+            : undefined
+        }
         open={profile !== null}
         player={activePlayer}
         onClose={closePlayer}
@@ -1053,6 +1090,7 @@ export default function App() {
         }}
       />
       <CommunityHub
+        effects={effects}
         view={hub}
         onView={setHub}
         onClose={() => setHub(null)}

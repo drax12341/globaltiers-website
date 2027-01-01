@@ -1,12 +1,24 @@
 # GlobalTiers
 
-A rankings-first Minecraft PvP platform, built with React 19, TypeScript and Vite for GitHub Pages. The Golden Ladder design preserves the supplied brand artwork, eight gamemodes, tier colors, ranking rules, real profiles and Discord ranking integration.
+A rankings-first Minecraft PvP platform, built with React 19, TypeScript and Vite for GitHub Pages. The Golden Arena design preserves the supplied brand artwork, eight gamemodes, tier colors, ranking rules, real profiles and Discord ranking integration.
 
 Production URL: https://drax12341.github.io/globaltiers-website/
 
 Public ranking authority: https://globaltiers-discord-bot.draxion0.chatgpt.site/public/rankings
 
 GitHub Pages publishes the generated `main/docs` directory. The golden redesign was published through [PR #2](https://github.com/drax12341/globaltiers-website/pull/2). Ranking data remains authoritative in the separate Discord service.
+
+## Golden Arena update
+
+See [ARENA_REPORT.md](ARENA_REPORT.md) for the January 1 redesign, video observations, implemented character interactions, genuine tester roster, verification and remaining limits. [ARENA_DESIGN.md](ARENA_DESIGN.md) is the current design contract.
+
+![GlobalTiers Golden Arena](verification/arena/desktop-live.png)
+
+- Interactive current-leader podium with six original emotes, held/thrown props, click impacts and restrained pointer depth.
+- A single shared animated portrait follows the hovered/focused ranking row; cached imagery remains the static/failure state.
+- Real tester cards show assigned modes, region, completed-ticket totals and available/occupied/away states. No return schedule or online presence is invented.
+- Profiles emphasize the strongest current placement, retain peaks and provenance, and add Copy name and NameMC actions.
+- Opt-in interface sounds, bounded rendering, offscreen suspension, reduced-motion and Performance fallbacks.
 
 ## Product
 
@@ -24,7 +36,7 @@ GitHub Pages publishes the generated `main/docs` directory. The golden redesign 
 - Short CSS control/dialog transitions, an animated mode indicator and GSAP positional continuity only when ranked rows actually move. Native scrolling stays immediate. Reduced motion is respected live.
 - Warm sunlight behind the leaderboard heading and testing banner, metallic podiums and seamless moving reflections on tested tier emblems and selected controls. Visible loops are capped at 16 desktop / 10 mobile / 4 Balanced surfaces, stop offscreen and behind dialogs, pause in hidden tabs, and disable for reduced motion and Performance mode.
 - Video-inspired sliding gamemode artwork, mode-colored hover lighting, metallic row glow and navigation underlines. A truthful global ranked-player count stays visible in the header. Three small background star trails pause offscreen and behind dialogs; Balanced uses one, and reduced motion / Performance mode disable them.
-- Performance / Balanced / Ultra settings retain the existing stored `off` / `calm` / `full` preference values. The homepage uses a small CSS trail layer and bounded reflections. Profiles open with cached skin imagery; Show interactive skin explicitly loads the optional viewer, which remains static at idle and stops when hidden. Performance mode keeps the cached image and disables 3D and trails.
+- Performance / Balanced / Ultra settings retain the existing stored `off` / `calm` / `full` preference values. The homepage combines a shared three-character renderer, a small CSS trail layer and bounded reflections. Profiles animate through the lightweight shared character layer; Show interactive skin explicitly loads the separate rotation viewer, which remains static at idle and stops when hidden. Performance mode keeps the cached image and disables 3D and trails.
 - Public testing queue counts, mode participation and a device-local hypothetical points planner. The planner never changes published tiers.
 
 ## Data and integrations
@@ -78,7 +90,7 @@ Earlier armory/globe capture and measurement scripts remain historical tools for
 
 ## Design and assets
 
-Read [GOLDEN_DESIGN.md](GOLDEN_DESIGN.md), [GOLDEN_REPORT.md](GOLDEN_REPORT.md), and [SKILL_APPLICATIONS.md](SKILL_APPLICATIONS.md). Earlier reference research and release reports remain dated records.
+Read [ARENA_DESIGN.md](ARENA_DESIGN.md), [ARENA_REPORT.md](ARENA_REPORT.md), [GOLDEN_REPORT.md](GOLDEN_REPORT.md), and [SKILL_APPLICATIONS.md](SKILL_APPLICATIONS.md). Earlier reference research and release reports remain dated records.
 
 The supplied GlobalTiers logo and existing gamemode icons remain intact; icon/font licenses stay in `public/`. The user-provided tierlist screenshot informs density, hierarchy and scanning patterns. The warm palette, components, copy and GlobalTiers identity are original to this implementation. Source-specific seasonal scenery, partner branding, statistics, assets and extra gamemodes were not imported.
 

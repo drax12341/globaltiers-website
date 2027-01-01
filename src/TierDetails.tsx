@@ -25,12 +25,14 @@ export function TierDetails({
   children,
   className = "",
   onClick,
+  naturalLabel = false,
 }: {
   player: Player;
   mode: Gamemode;
   children: ReactNode;
   className?: string;
   onClick?: () => void;
+  naturalLabel?: boolean;
 }) {
   const id = useId(),
     anchor = useRef<HTMLButtonElement>(null),
@@ -124,7 +126,11 @@ export function TierDetails({
       <button
         ref={anchor}
         className={className}
-        aria-label={`${gamemode.name}: ${placement?.tier ?? "Not tested"}. ${onClick ? "View rankings" : "View tier details"}`}
+        aria-label={
+          naturalLabel
+            ? undefined
+            : `${gamemode.name}: ${placement?.tier ?? "Not tested"}. ${onClick ? "View rankings" : "View tier details"}`
+        }
         aria-describedby={open ? id : undefined}
         onPointerDown={(event) => {
           pointer.current = event.pointerType;

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { TesterDirectory } from "./TesterDirectory";
+import type { Effects } from "./Scene";
 import {
   ShieldCheck,
   Users,
@@ -6,12 +7,10 @@ import {
   CalendarDays,
   Activity,
   BookOpen,
-  Search,
   ExternalLink,
 } from "lucide-react";
 import { Modal, Avatar, DISCORD, TierBadge } from "./Dialogs";
 import { BrandLogo } from "./BrandLogo";
-import { LiveSignal } from "./LiveSignal";
 import { ModeIcon } from "./ModeIcon";
 import {
   MODES,
@@ -19,9 +18,7 @@ import {
   ranked,
   relativeTime,
   type Feed,
-  type Mode,
   type Player,
-  type Region,
 } from "./model";
 
 const views = [
@@ -41,6 +38,7 @@ export function CommunityHub({
   offline,
   onPlayer,
   onGuide,
+  effects,
 }: {
   view: HubView | null;
   onView: (view: HubView) => void;
@@ -49,17 +47,8 @@ export function CommunityHub({
   offline: boolean;
   onPlayer: (player: Player) => void;
   onGuide: () => void;
+  effects: Effects;
 }) {
-  const [mode, setMode] = useState<Mode>("overall"),
-    [region, setRegion] = useState<Region | "all">("all"),
-    [query, setQuery] = useState("");
-  const testers = data?.testers ?? [],
-    filtered = testers.filter(
-      (t) =>
-        (mode === "overall" || t.modes.includes(mode)) &&
-        (region === "all" || region === t.region) &&
-        t.name.toLowerCase().includes(query.trim().toLowerCase()),
-    );
   const leaders = ranked(data?.players ?? [], DEFAULT_FILTERS).slice(0, 3);
   return (
     <Modal
@@ -129,143 +118,7 @@ export function CommunityHub({
           </p>
         )}
         {view === "testers" && (
-          <>
-            <div className="hub-heading">
-              <div>
-                <h2>Testers</h2>
-                <p>
-                  <LiveSignal live={!offline && testers.length > 0} />{" "}
-                  {testers.length}{" "}
-                  {testers.length === 1 ? "tester has" : "testers have"} an open
-                  queue
-                </p>
-              </div>
-              <label className="hub-search">
-                <Search size={16} />
-                <input
-                  type="search"
-                  aria-label="Search testers"
-                  placeholder="Find a tester…"
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                />
-              </label>
-            </div>
-            <div className="tester-filters">
-              <div role="group" aria-label="Tester gamemode">
-                {MODES.map((m) => (
-                  <button
-                    key={m.id}
-                    aria-pressed={mode === m.id}
-                    onClick={() => setMode(m.id)}
-                  >
-                    <ModeIcon mode={m.id} />
-                    {m.id === "overall" ? "All" : m.name}
-                    <small>
-                      {
-                        testers.filter(
-                          (t) => m.id === "overall" || t.modes.includes(m.id),
-                        ).length
-                      }
-                    </small>
-                  </button>
-                ))}
-              </div>
-              <select
-                aria-label="Tester region"
-                value={region}
-                onChange={(event) =>
-                  setRegion(event.target.value as typeof region)
-                }
-              >
-                <option value="all">All regions</option>
-                <option>EU</option>
-                <option>NA</option>
-                <option>AS</option>
-              </select>
-            </div>
-            {(["available", "occupied"] as const).map((status) => {
-              const group = filtered.filter((t) => t.status === status);
-              return (
-                group.length > 0 && (
-                  <section className="tester-group" key={status}>
-                    <h3>
-                      <LiveSignal live={!offline && status === "available"} />
-                      {status === "available"
-                        ? "Available for testing"
-                        : "Currently testing"}
-                      <span>{group.length}</span>
-                    </h3>
-                    <div className="tester-cards">
-                      {group.map((t) => (
-                        <article
-                          className={`tester-card tester-${status}`}
-                          key={t.uuid + t.region}
-                        >
-                          <Avatar player={{ ...t, tiers: {} }} size={44} />
-                          <div>
-                            <strong>{t.name}</strong>
-                            <small>
-                              <LiveSignal
-                                live={!offline && status === "available"}
-                              />
-                              {offline
-                                ? "Last known status"
-                                : status === "available"
-                                  ? "Queue open"
-                                  : "In a test"}{" "}
-                              · {t.region}
-                            </small>
-                            <div className="tester-modes">
-                              {t.modes.map((m) => (
-                                <span
-                                  key={m}
-                                  title={
-                                    MODES.find((mode) => mode.id === m)!.name
-                                  }
-                                >
-                                  <ModeIcon mode={m} />
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                          <span className="tester-total">
-                            <b>{t.completedTests}</b>
-                            <small>completed tests</small>
-                          </span>
-                        </article>
-                      ))}
-                    </div>
-                  </section>
-                )
-              );
-            })}
-            {!filtered.length && (
-              <div className="hub-empty">
-                <ShieldCheck size={30} />
-                <h3>
-                  {query ? "No matching testers" : "No open queues right now"}
-                </h3>
-                <p>
-                  {query
-                    ? "Try a different name, gamemode or region."
-                    : "Join your region’s waitlist in Discord. A tester will notify you when testing opens."}
-                </p>
-                <a
-                  className="button primary"
-                  href={DISCORD}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Request a test <ExternalLink size={14} />
-                </a>
-              </div>
-            )}
-            <p className="hub-footnote">
-              Availability comes from open testing queues, not Discord presence.
-              Completed tests count finished tickets, not individual fights.
-            </p>
-          </>
+          <TesterDirectory data={data} offline={offline} effects={effects} />
         )}
         {view === "community" && (
           <>
