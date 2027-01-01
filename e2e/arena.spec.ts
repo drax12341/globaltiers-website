@@ -139,6 +139,8 @@ test("arena: failed WebGL leaves static skins and never accumulates orphan canva
 test("arena: profile emphasizes strongest current placement and keeps peaks and actions", async ({
   page,
 }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
   await setup(page);
   await page.locator(".player-identity").first().click();
   const featured = page.locator(".featured-placement");
@@ -151,9 +153,16 @@ test("arena: profile emphasizes strongest current placement and keeps peaks and 
       .boundingBox();
   expect(big!.width).toBeGreaterThan(small!.width * 1.5);
   await expect(page.locator(".profile-tier-grid")).toContainText("Peak HT3");
+  await featured.hover();
+  const details = await page.getByRole("tooltip").boundingBox();
+  const skinControl = await page
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .boundingBox();
+  expect(details!.y).toBeGreaterThan(skinControl!.y + skinControl!.height);
   await page.getByRole("button", { name: "Change emote" }).click();
   await page.getByRole("button", { name: "Add player to comparison" }).click();
   await expect(page.locator(".comparison-tray")).toContainText("ArenaAlpha");
+  expect(errors).toEqual([]);
 });
 test("arena: tester gallery uses genuine statuses and stats with one shared renderer", async ({
   page,
@@ -316,4 +325,178 @@ test("arena: interface audio starts only after opt-in and mute persists", async 
       () => (window as unknown as { audioStarts: number }).audioStarts,
     ),
   ).toBe(0);
+});
+
+test("arena: reduced-motion visitors can explicitly play and pause the complete character experience", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await setup(page);
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".podium-hint")).toContainText(
+    "Your device requests reduced motion",
+  );
+  await page
+    .getByRole("button", { name: "Play animations", exact: true })
+    .click();
+  const podium = page.locator(".arena-podium>canvas");
+  await expect(podium).toHaveAttribute("data-views", "3");
+  await expect(podium).toBeVisible();
+  await expect(page.locator(".podium-character").first()).toBeEnabled();
+  const firstFrame = await page.locator(".podium-characters").screenshot();
+  const frames = Number(await podium.getAttribute("data-frames"));
+  await expect
+    .poll(async () => Number(await podium.getAttribute("data-frames")))
+    .toBeGreaterThan(frames + 20);
+  const secondFrame = await page.locator(".podium-characters").screenshot();
+  expect(firstFrame.equals(secondFrame)).toBe(false);
+  await page.locator(".podium-character").first().click();
+  await expect(podium).toHaveAttribute("data-impacts", "1");
+  await page.getByRole("link", { name: "Explore rankings" }).click();
+  await page.locator(".player-row").first().hover();
+  await expect(page.locator(".ranking-rows>canvas")).toHaveAttribute(
+    "data-active",
+    players[0].uuid,
+  );
+  await page.locator(".player-row").nth(1).hover();
+  await expect(page.locator(".ranking-rows>canvas")).toHaveAttribute(
+    "data-active",
+    players[1].uuid,
+  );
+  await page.locator(".player-identity").first().click();
+  await expect(page.locator(".profile-appearance>canvas")).toHaveAttribute(
+    "data-views",
+    "1",
+  );
+  await page.getByRole("button", { name: "Change emote", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .click();
+  await expect(page.locator(".skin-stage canvas")).toHaveAttribute(
+    "data-ready",
+    "true",
+  );
+  await page.getByRole("button", { name: "Walk", exact: true }).click();
+  await expect(page.locator(".skin-stage canvas")).toHaveAttribute(
+    "data-running",
+    "true",
+  );
+  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+  await page.getByRole("button", { name: "Testers", exact: true }).click();
+  await expect(page.locator(".tester-gallery>canvas")).toHaveAttribute(
+    "data-views",
+    "3",
+  );
+  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Pause animations", exact: true })
+    .click();
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(".podium-hint")).toContainText(
+    "Character animations paused",
+  );
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Play animations", exact: true })
+    .click();
+  await expect(podium).toHaveAttribute("data-views", "3");
+  await page.reload();
+  await expect(podium).toHaveAttribute("data-views", "3");
+  await page
+    .getByRole("banner")
+    .getByRole("button", { name: "Visual settings", exact: true })
+    .click();
+  await page.getByRole("button", { name: /Use device setting/ }).click();
+  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+  await expect(page.locator("canvas")).toHaveCount(0);
+});
+
+test("arena: saved Performance mode offers one-action recovery without orphan renderers", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem("playback-test-init")) {
+      localStorage.setItem("gt.effects", JSON.stringify("off"));
+      sessionStorage.setItem("playback-test-init", "true");
+    }
+  });
+  await setup(page);
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".podium-hint")).toContainText(
+    "Performance mode is on",
+  );
+  await page
+    .getByRole("button", { name: "Play animations", exact: true })
+    .click();
+  await expect(page.locator(".arena-podium>canvas")).toHaveAttribute(
+    "data-views",
+    "3",
+  );
+  for (let i = 0; i < 4; i++) {
+    await page
+      .getByRole("button", { name: "Pause animations", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Play animations", exact: true })
+      .click();
+  }
+  await expect(page.locator("canvas")).toHaveCount(2);
+  await expect(page.locator(".arena-podium>canvas")).toHaveAttribute(
+    "data-views",
+    "3",
+  );
+});
+
+test("arena: choosing Ultra explicitly enables characters and Retry recovers a transient graphics failure", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    Object.assign(window, { blockTestWebGL: true });
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      type: string,
+      ...args: unknown[]
+    ) {
+      if (
+        (type.startsWith("webgl") || type === "experimental-webgl") &&
+        (window as unknown as { blockTestWebGL: boolean }).blockTestWebGL
+      )
+        return null;
+      return original.apply(this, [type, ...args] as never);
+    } as typeof original;
+  });
+  await setup(page);
+  await page
+    .getByRole("banner")
+    .getByRole("button", { name: "Visual settings", exact: true })
+    .click();
+  await page.getByRole("button", { name: /Ultra \/ Full experience/ }).click();
+  await page.getByRole("button", { name: "Close dialog", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Retry animations", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".podium-hint")).toContainText("3D is unavailable");
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await page.evaluate(() => Object.assign(window, { blockTestWebGL: false }));
+  await page
+    .getByRole("button", { name: "Retry animations", exact: true })
+    .click();
+  await expect(page.locator(".arena-podium>canvas")).toHaveAttribute(
+    "data-views",
+    "3",
+  );
+  await expect(page.locator(".podium-character").first()).toBeEnabled();
+  await page.locator(".podium-character").first().click();
+  await expect(page.locator(".arena-podium>canvas")).toHaveAttribute(
+    "data-impacts",
+    "1",
+  );
+  await page.getByRole("link", { name: "Explore rankings" }).click();
+  await page.locator(".player-row").first().hover();
+  await expect(page.locator(".ranking-rows>canvas")).toHaveAttribute(
+    "data-views",
+    "1",
+  );
 });

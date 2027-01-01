@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { Effects } from "./Scene";
 import type { Emote } from "./characterMotion";
+import { useCharacterPlayback } from "./characterPlayback";
 export type CharacterEntry = {
   id: string;
   uuid: string;
@@ -23,6 +24,7 @@ export function CharacterLayer({
   host: React.RefObject<HTMLElement | null>;
   onUnavailable?: () => void;
 }) {
+  const { enabled, revision } = useCharacterPlayback();
   const api = useRef<
       import("./graphics/characters").CharacterController | null
     >(null),
@@ -32,19 +34,17 @@ export function CharacterLayer({
   unavailable.current = onUnavailable;
   useEffect(() => {
     const root = host.current;
-    if (!root || effects === "off") return;
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!root || effects === "off" || !enabled) return;
     let disposed = false,
       generation = 0;
     const change = () => {
       const request = ++generation;
       api.current?.dispose();
       api.current = null;
-      if (!preference.matches && !disposed) {
+      if (!disposed) {
         void import("./graphics/characters")
           .then(({ createCharacters }) => {
-            if (disposed || preference.matches || request !== generation)
-              return;
+            if (disposed || request !== generation) return;
             try {
               api.current = createCharacters(root, variant, effects, () =>
                 unavailable.current?.(),
@@ -64,14 +64,12 @@ export function CharacterLayer({
       }
     };
     change();
-    preference.addEventListener("change", change);
     return () => {
       disposed = true;
-      preference.removeEventListener("change", change);
       api.current?.dispose();
       api.current = null;
     };
-  }, [effects, host, variant]);
+  }, [effects, host, variant, enabled, revision]);
   useEffect(() => {
     api.current?.setEntries(entries);
   }, [entries]);

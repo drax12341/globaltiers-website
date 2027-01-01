@@ -14,6 +14,20 @@ Profiles emphasize the strongest current tier rather than a historical peak. Sma
 
 Original synthesized tap/open/impact effects are opt-in and device-local. There is no music or audio download. Mute stops active voices; a single AudioContext is reused. Where Web Audio is unavailable, the switch explicitly says Sound unavailable. Audio API behavior was tested, but the model did not audibly review the effects.
 
+## Character playback correction — January 1
+
+A follow-up report showed the static podium and ranking portraits. The supplied screenshot matched the reduced-motion/Performance fallback. An isolated browser reproduced a specific settings conflict: a device requesting reduced motion kept every character renderer disabled even after the visitor explicitly selected Ultra. The renderer, component and CSS each enforced separate motion checks, and the page did not explain the reason.
+
+Character playback now has one shared device-local preference. The podium offers Play animations / Pause animations; Play also recovers a saved Performance setting. Selecting Ultra explicitly enables character playback. Device settings remain the default, with a clear explanation when they suppress motion and a setting to restore them. The preference applies to podium, ranking, tester and profile emotes and the optional skin viewer. A Retry action recreates all character groups after transient graphics failure. Balanced mode also accepts click impacts. Sound remains a separate opt-in control.
+
+The regression checks exercise visible frame changes, impacts, rapid ranking hover transfers, profile emotes and walking, tester scenes, pause/reload persistence, Performance recovery, device-setting restoration and failed-context recovery in Chromium, Firefox and WebKit. The production-build check used real published players and four testers with reduced motion enabled, recovered all character groups, and found no browser errors, failed requests or horizontal overflow at five viewport widths. This reproduction does not establish the exact settings or graphics capability of the reporter's personal browser, which was not accessible.
+
+The full regression run also exposed a tier popup covering profile skin controls during a failed-loader layout shift. Profile details now stay in the tier area below those controls and remain readable in a scrollable card on constrained screens. The geometry checks cover the anchor relationship, viewport bounds and unobstructed profile controls; keyboard dismissal and touch behavior remain covered.
+
+Follow-up verification: 29 unit tests passed; all 74 distinct Chromium checks passed across the full run and focused corrections; 14 targeted Firefox/WebKit checks passed for playback recovery and profile interaction. TypeScript, formatting and the production build passed. Deliberately blocked graphics contexts in failure tests emit expected renderer errors; normal production-build checks have no such errors.
+
+![Character playback explicitly enabled under a reduced-motion device preference](verification/arena/playback-enabled.png)
+
 ## Genuine tester directory
 
 The additive hosted-bot release (version 37, migration 0019) publishes registered Minecraft identities, region, scoped assignments, matching open queue modes and distinct completed-ticket totals. Only complete bounded member scans replace the private roster cache. Available/occupied states require real open sessions; away, leave, restrictions or stale membership evidence suppress availability. Stale/offline UI explicitly labels last-known information. No promised return time is invented. Discord IDs, private tickets, evidence and leave/restriction details stay private.

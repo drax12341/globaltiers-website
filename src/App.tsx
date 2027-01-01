@@ -422,6 +422,7 @@ export default function App() {
         )}
         {!focus && !filters.watchlist && (
           <GoldenArena
+            onEnableAnimations={() => setEffectsState("full")}
             players={players}
             mode={filters.mode}
             effects={effects}

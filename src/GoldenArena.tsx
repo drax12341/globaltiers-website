@@ -6,6 +6,9 @@ import {
   Volume2,
   VolumeX,
   Trophy,
+  Play,
+  Pause,
+  RotateCcw,
 } from "lucide-react";
 import { CharacterLayer } from "./CharacterLayer";
 import {
@@ -21,6 +24,10 @@ import { DISCORD } from "./Dialogs";
 import { emoteFor } from "./characterMotion";
 import { playSound, setSoundEnabled } from "./sounds";
 import type { Effects } from "./Scene";
+import {
+  setCharacterPlayback,
+  useCharacterPlayback,
+} from "./characterPlayback";
 
 export function GoldenArena({
   players,
@@ -29,6 +36,7 @@ export function GoldenArena({
   loading,
   onPlayer,
   onSearch,
+  onEnableAnimations,
 }: {
   players: Player[];
   mode: Mode;
@@ -36,6 +44,7 @@ export function GoldenArena({
   loading: boolean;
   onPlayer: (p: Player) => void;
   onSearch: (query: string) => void;
+  onEnableAnimations: () => void;
 }) {
   const stage = useRef<HTMLDivElement>(null),
     hero = useRef<HTMLElement>(null),
@@ -43,18 +52,11 @@ export function GoldenArena({
     [sound, setSound] = useState(false);
   const [audioFailed, setAudioFailed] = useState(false);
   const [graphicsFailed, setGraphicsFailed] = useState(false);
-  useEffect(() => setGraphicsFailed(false), [effects]);
+  const playback = useCharacterPlayback();
+  const animations = effects !== "off" && playback.enabled;
+  useEffect(() => setGraphicsFailed(false), [effects, playback.revision]);
   const audioSupported =
     !audioFailed && typeof window.AudioContext === "function";
-  const [reduced, setReduced] = useState(
-    () => matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  useEffect(() => {
-    const q = matchMedia("(prefers-reduced-motion: reduce)");
-    const changed = () => setReduced(q.matches);
-    q.addEventListener("change", changed);
-    return () => q.removeEventListener("change", changed);
-  }, []);
   useEffect(() => {
     const failed = () => {
       setAudioFailed(true);
@@ -224,6 +226,33 @@ export function GoldenArena({
           <Trophy size={13} />
           <span>{name} leaders</span>
           <button
+            className="animation-switch"
+            aria-pressed={animations && !graphicsFailed}
+            onClick={() => {
+              if (animations && !graphicsFailed) setCharacterPlayback("pause");
+              else {
+                setGraphicsFailed(false);
+                setCharacterPlayback("play");
+                onEnableAnimations();
+              }
+            }}
+          >
+            {graphicsFailed ? (
+              <RotateCcw size={14} />
+            ) : animations ? (
+              <Pause size={14} />
+            ) : (
+              <Play size={14} />
+            )}
+            <span>
+              {graphicsFailed
+                ? "Retry animations"
+                : animations
+                  ? "Pause animations"
+                  : "Play animations"}
+            </span>
+          </button>
+          <button
             className="sound-switch"
             disabled={!audioSupported}
             aria-label={
@@ -272,7 +301,7 @@ export function GoldenArena({
                 className="character-slot podium-character"
                 data-character-slot={p.uuid}
                 data-hit-character={p.uuid}
-                disabled={effects !== "full" || reduced || graphicsFailed}
+                disabled={!animations || graphicsFailed}
                 aria-label={`Interact with rank ${i + 1}: ${p.name}'s Minecraft character`}
                 onClick={() => playSound("hit")}
               >
@@ -318,9 +347,15 @@ export function GoldenArena({
         />
         {leaders.length > 0 && (
           <p className="podium-hint">
-            {effects === "full" && !reduced
-              ? "Tap a character. Meet your competition."
-              : "Select a player’s name to view their profile."}
+            {graphicsFailed
+              ? "3D is unavailable. Retry animations or select a player’s name."
+              : animations
+                ? "Tap a character. Meet your competition."
+                : effects === "off"
+                  ? "Performance mode is on. Play animations to enable characters."
+                  : playback.selection === "pause"
+                    ? "Character animations paused. Press Play to resume."
+                    : "Your device requests reduced motion. Press Play to preview character animations."}
           </p>
         )}
       </div>

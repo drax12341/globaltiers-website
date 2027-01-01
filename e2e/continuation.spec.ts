@@ -119,17 +119,22 @@ test("tier details are keyboard accessible, dismissible and stay within the phon
   const center = tierBounds!.x + tierBounds!.width / 2;
   expect(bounds!.x).toBeLessThanOrEqual(center);
   expect(bounds!.x + bounds!.width).toBeGreaterThanOrEqual(center);
-  // A transformed/scrolling native dialog must not offset the fixed tooltip.
+  // A transformed/scrolling dialog must not detach the fixed tooltip. Large
+  // profile cards may overlap the tier area on phones to preserve readable
+  // details without covering the profile's controls above it.
   await expect
     .poll(async () => {
       const a = await tier.boundingBox(),
         b = await tooltip.boundingBox();
-      return Math.min(
-        Math.abs(a!.y - (b!.y + b!.height)),
-        Math.abs(b!.y - (a!.y + a!.height)),
-      );
+      return Math.max(a!.y - (b!.y + b!.height), b!.y - (a!.y + a!.height), 0);
     })
     .toBeLessThan(20);
+  const control = await page
+    .getByRole("button", { name: "Show interactive skin", exact: true })
+    .boundingBox();
+  const visibleDetails = await tooltip.boundingBox();
+  expect(visibleDetails!.y).toBeGreaterThan(control!.y + control!.height);
+  expect(visibleDetails!.y + visibleDetails!.height).toBeLessThanOrEqual(844);
   await page.keyboard.press("Escape");
   await expect(tooltip).toHaveCount(0);
   await expect(page.getByRole("dialog")).toBeVisible();
