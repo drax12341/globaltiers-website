@@ -1,0 +1,16 @@
+Minecraft Java Edition 1.21.11 item/block textures.
+Minecraft assets are copyright Mojang AB / Microsoft. These files are not original GlobalTiers artwork and are not represented as CC-licensed wiki content.
+This fan tierlist is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
+
+The requested Minecraft Wiki/Fandom pages blocked automated access. The same game asset files were obtained from this public Minecraft asset mirror:
+https://github.com/InventivetalentDev/minecraft-assets/tree/1.21.11/assets/minecraft/textures
+https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/textures/item/ender_pearl.png
+https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/textures/item/diamond_sword.png
+https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/textures/block/polished_deepslate.png
+https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/textures/block/gold_block.png
+https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/textures/block/iron_block.png
+https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.11/assets/minecraft/textures/block/copper_block.png
+
+User-supplied reference pages:
+https://minecraft.fandom.com/wiki/List_of_block_textures
+https://minecraft.fandom.com/wiki/Item

@@ -125,11 +125,7 @@ export default function App() {
   useEffect(() => saveLocal("gt.focus", focus), [focus]);
   const [effects, setEffectsState] = useState<Effects>(() => {
     const v = stored<string>("gt.effects", "");
-    return ["full", "calm", "off"].includes(v)
-      ? (v as Effects)
-      : matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "calm"
-        : "full";
+    return ["full", "calm", "off"].includes(v) ? (v as Effects) : "full";
   });
   useGoldenSheen(effects);
   const previousEffects = useRef<Effects>(effects === "off" ? "full" : effects);

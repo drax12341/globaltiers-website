@@ -226,10 +226,13 @@ test("golden: body images use player UUIDs and empty slots never fabricate place
   await expect(page.locator(".row-points")).toContainText("14");
 });
 
-test("golden: keyboard mode selection stays in view and reduced motion avoids decorative renderers", async ({
+test("golden: keyboard mode selection stays in view and Performance avoids decorative renderers", async ({
   page,
 }) => {
   await setup(page);
+  await page.addInitScript(() =>
+    localStorage.setItem("gt.effects", JSON.stringify("off")),
+  );
   await page.setViewportSize({ width: 320, height: 780 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   const requests: string[] = [];
@@ -355,7 +358,7 @@ test("golden: advanced tools collapse without losing filters, density or publish
   await expect(page.locator(".rank-number")).toHaveText("4");
 });
 
-test("golden: reduced-motion profiles keep cached imagery, reachable tiers and optional rotation controls", async ({
+test("golden: failed automatic profile rendering keeps cached imagery, reachable tiers and optional rotation controls", async ({
   page,
 }, info) => {
   await setup(page);
@@ -398,7 +401,7 @@ test("golden: reduced-motion profiles keep cached imagery, reachable tiers and o
       path: `${qaDirectory}/${info.project.name || "chrome"}-profile-${viewport.width}-fixture.png`,
     });
   }
-  expect(requests).toEqual([]);
+  expect(requests.length).toBeGreaterThan(0);
   const show = dialog.getByRole("button", {
     name: "Show interactive skin",
     exact: true,

@@ -229,6 +229,8 @@ No reference source bundles were reverse-engineered. Public computed styles and 
 
 ## January 1: character-led tierlist recordings
 
+Follow-up close inspection of 0–3s and 24–25s distinguishes readable holds, preparation/release/catch and stable ranking layouts from the earlier overly continuous joint motion. GlobalTiers now uses authored neutral-to-action clips, outward shoulder rotation and a fixed-release pearl arc. The source site's animation technology remains unknown. The user separately requested Minecraft textures; the current asset sources and implementation boundaries are recorded in CHARACTER_REFINEMENT.md.
+
 The supplied 84.53-second and 16.37-second clips were inspected through full-duration overview samples and closer motion frames. Visible observations: a top-three character podium and item use (0-17s), dense hover-emote ranking rows (25s), profile tier hierarchy (33s), status/skin/test-count directory cards (50s), community navigation (62s), alternate gamemode board (76s), and profile click tint/particles (14s in the second clip). Framework, animation library, shader implementation and easing constants are inferred rather than verified.
 
 GlobalTiers adapts the interaction principles with original procedural routines, shared rendering, bounded particles, its own warm palette and real platform data. No seasonal reference scene, proprietary assets, motion-capture clips, recordings or code were imported. Audio was available in the tool but not perceptible to the model; the new optional effects are independently authored. See ARENA_DESIGN.md and ARENA_REPORT.md for implementation and verification.

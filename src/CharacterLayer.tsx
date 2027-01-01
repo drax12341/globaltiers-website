@@ -24,7 +24,7 @@ export function CharacterLayer({
   host: React.RefObject<HTMLElement | null>;
   onUnavailable?: () => void;
 }) {
-  const { enabled, revision } = useCharacterPlayback();
+  const { enabled, revision, systemReduced } = useCharacterPlayback();
   const api = useRef<
       import("./graphics/characters").CharacterController | null
     >(null),
@@ -69,7 +69,7 @@ export function CharacterLayer({
       api.current?.dispose();
       api.current = null;
     };
-  }, [effects, host, variant, enabled, revision]);
+  }, [effects, host, variant, enabled, revision, systemReduced]);
   useEffect(() => {
     api.current?.setEntries(entries);
   }, [entries]);

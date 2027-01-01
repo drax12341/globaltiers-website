@@ -34,10 +34,6 @@ import type { Effects } from "./Scene";
 import { ProfilePortrait } from "./ProfilePortrait";
 import { ProfileCardButton } from "./ProfileCardButton";
 import { ProfilePlacements } from "./ProfilePlacements";
-import {
-  setCharacterPlayback,
-  useCharacterPlayback,
-} from "./characterPlayback";
 export const DISCORD = "https://discord.gg/e56tCJDME2";
 function navigateDialogTabs(event: KeyboardEvent<HTMLDivElement>) {
   const tabs = [
@@ -488,7 +484,6 @@ export function SettingsDialog({
   scene: string;
   setScene: (v: "rift" | "midnight" | "ember") => void;
 }) {
-  const playback = useCharacterPlayback();
   return (
     <Modal
       open={open}
@@ -529,7 +524,6 @@ export function SettingsDialog({
             aria-pressed={effects === q}
             onClick={() => {
               setEffects(q);
-              if (q === "full") setCharacterPlayback("play");
             }}
           >
             <b>
@@ -550,39 +544,9 @@ export function SettingsDialog({
           </button>
         ))}
       </div>
-      <h3>Character animations</h3>
-      <div className="quality-options">
-        {(["system", "play", "pause"] as const).map((value) => (
-          <button
-            key={value}
-            aria-pressed={playback.selection === value}
-            onClick={() => {
-              setCharacterPlayback(value);
-              if (value === "play") setEffects("full");
-            }}
-          >
-            <b>
-              {value === "system"
-                ? "Use device setting"
-                : value === "play"
-                  ? "Play character animations"
-                  : "Pause character animations"}
-            </b>
-            <span>
-              {value === "system"
-                ? playback.systemReduced
-                  ? "Your device requests reduced motion. Characters stay still."
-                  : "Animate characters unless your device requests reduced motion."
-                : value === "play"
-                  ? "Enable podium, ranking, tester and profile emotes on this device."
-                  : "Static characters. Rankings and profiles remain available."}
-            </span>
-            {playback.selection === value && <Check size={18} />}
-          </button>
-        ))}
-      </div>
       <p className="fine-print">
-        Settings stay on this device. Reduced motion is respected by default.
+        Characters animate automatically. Use Performance above the rankings to
+        pause all effects. Device motion preferences soften decorative movement.
       </p>
     </Modal>
   );

@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:4175/globaltiers-website/",
+  "desktop": {
+    "windowMs": 3001,
+    "renderedSteps": 180,
+    "target": "60",
+    "longTasks": []
+  },
+  "mobile": {
+    "windowMs": 3000.2999999970198,
+    "renderedSteps": 91,
+    "target": "30",
+    "longTasks": []
+  },
+  "tooltip": {
+    "x": 728.1875,
+    "y": 301.84375,
+    "width": 214,
+    "height": 177.328125
+  },
+  "geometry": [
+    {
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 2560,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "failed": [],
+  "limits": "Finite headless render-step observations; not physical-device GPU frame times or long-session certification."
+}

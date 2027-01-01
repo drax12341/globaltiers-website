@@ -5,6 +5,8 @@ import {
   EMOTES,
   emoteFor,
   blendFactor,
+  CLIP_DURATION,
+  podiumEmote,
 } from "../src/characterMotion.ts";
 import { validateFeed } from "../src/model.ts";
 test("original emotes remain finite and bounded across long sessions", () => {
@@ -26,6 +28,49 @@ test("original emotes remain finite and bounded across long sessions", () => {
     }
     assert.equal(characterPose(10, emote, 0).x, 0);
   }
+});
+
+test("authored clips settle at neutral boundaries without joint snaps or continuous drift", () => {
+  const flatten = (p: ReturnType<typeof characterPose>) =>
+    Object.values(p).flat() as number[];
+  for (const emote of EMOTES) {
+    const rest = flatten(characterPose(0, emote));
+    const end = flatten(characterPose(CLIP_DURATION - 0.0001, emote));
+    assert.ok(rest.every((value, i) => Math.abs(value - end[i]) < 0.00001));
+    for (let t = 0; t < CLIP_DURATION; t += 0.037) {
+      const p = characterPose(t, emote);
+      assert.ok(flatten(p).every(Number.isFinite));
+      assert.ok(Math.abs(p.x) <= 0.81);
+      assert.ok(Math.max(...p.legs.map(Math.abs)) <= 0.39);
+      assert.ok(Math.max(...p.chest.map(Math.abs)) <= 0.21);
+    }
+  }
+  const celebration = characterPose(1.3, "victory");
+  assert.ok(
+    celebration.arms[2] < -2 && celebration.arms[3] > 2,
+    "raised arms rotate outward, not through the torso",
+  );
+});
+
+test("pearl action has one bounded release-flight-catch interval per clip", () => {
+  assert.equal(characterPose(1, "item").item, 0);
+  assert.ok(Math.abs(characterPose(1.95, "item").item - 0.5) < 0.00001);
+  assert.equal(characterPose(3, "item").item, 0);
+  assert.equal(characterPose(1.95, "wave").item, 0);
+  assert.equal(characterPose(1.95, "item", 0).item, 0);
+});
+test("the opening podium choreography includes a champion salute and an immediate item routine", () => {
+  assert.equal(podiumEmote(1, 0), "victory");
+  assert.equal(podiumEmote(2, 0), "item");
+  assert.ok(
+    EMOTES.includes(podiumEmote(1, -0.002)),
+    "a pre-frame time cannot select an undefined clip",
+  );
+  for (const rank of [1, 2, 3])
+    assert.equal(
+      new Set(EMOTES.map((_, i) => podiumEmote(rank, i * CLIP_DURATION))).size,
+      6,
+    );
 });
 test("emote selection is deterministic and cycles through all six routines", () => {
   const uuid = "abcdef1234567890abcdef1234567890";

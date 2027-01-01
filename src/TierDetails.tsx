@@ -46,17 +46,24 @@ export function TierDetails({
   const alreadyOpen = useRef(false);
   const closeSoon = () => {
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpen(false), 120);
+    timer.current = setTimeout(() => setOpen(false), 75);
   };
   const show = () => {
     if (timer.current) clearTimeout(timer.current);
-    if (!dismissed) setOpen(true);
+    if (!dismissed) {
+      dispatchEvent(new CustomEvent("gt:tier-details", { detail: id }));
+      setOpen(true);
+    }
   };
   useLayoutEffect(() => {
     if (!open) return;
+    const otherDetails = (event: Event) => {
+      if ((event as CustomEvent<string>).detail !== id) setOpen(false);
+    };
     const el = card.current,
       trigger = anchor.current;
     if (!el || !trigger) return;
+    addEventListener("gt:tier-details", otherDetails);
     const profileTiers = trigger.closest(".profile-tier-grid");
     const place = () => {
       const r = trigger.getBoundingClientRect();
@@ -131,6 +138,7 @@ export function TierDetails({
     modal?.addEventListener("close", modalClose);
     return () => {
       resize.disconnect();
+      removeEventListener("gt:tier-details", otherDetails);
       cancelAnimationFrame(measureFrame);
       dialogs.disconnect();
       document.removeEventListener("keydown", escape, true);
@@ -172,6 +180,7 @@ export function TierDetails({
         }}
         onFocus={() => {
           setDismissed(false);
+          dispatchEvent(new CustomEvent("gt:tier-details", { detail: id }));
           setOpen(true);
         }}
         onBlur={() => setOpen(false)}
@@ -186,6 +195,7 @@ export function TierDetails({
             onClick();
           } else {
             setDismissed(false);
+            dispatchEvent(new CustomEvent("gt:tier-details", { detail: id }));
             setOpen(true);
           }
         }}
@@ -213,34 +223,10 @@ export function TierDetails({
                   {gamemode.name} · {player.region}
                 </small>
               </span>
-              <span className="tier-kind">
-                {placement?.tier.startsWith("HT")
-                  ? "HIGH"
-                  : placement
-                    ? "LOW"
-                    : "—"}
-              </span>
             </header>
+            <p className="tier-details-player">{player.name}</p>
             {placement ? (
               <dl>
-                <div>
-                  <dt>Player</dt>
-                  <dd>{player.name}</dd>
-                </div>
-                <div>
-                  <dt>Gamemode</dt>
-                  <dd>{gamemode.name}</dd>
-                </div>
-                <div>
-                  <dt>Value</dt>
-                  <dd className="tier-detail-points">
-                    +{POINTS[placement.tier]} points
-                  </dd>
-                </div>
-                <div>
-                  <dt>Updated</dt>
-                  <dd>{date(placement.updatedAt)}</dd>
-                </div>
                 <div>
                   <dt>Last test</dt>
                   <dd>
@@ -277,9 +263,14 @@ export function TierDetails({
               <p>No published {gamemode.name} placement yet.</p>
             )}
             <footer>
-              {placement
-                ? "Verified GlobalTiers placement"
-                : "Official testing through Discord"}
+              {placement ? (
+                <>
+                  <b>+{POINTS[placement.tier]} points</b>
+                  <span>Updated {date(placement.updatedAt)}</span>
+                </>
+              ) : (
+                "Official testing through Discord"
+              )}
             </footer>
           </div>,
           anchor.current?.closest("dialog") || document.body,
